@@ -2113,7 +2113,7 @@ const lines = [
       });
     }
 
-    /**
+   /**
      * 13. スピニングリール検索 & 詳細描画
      */
     function populateSpinningControls() {
@@ -2131,9 +2131,7 @@ const lines = [
       updateSpinningModelDropdown();
     }
 
-
-
-function updateSpinningModelDropdown() {
+    function updateSpinningModelDropdown() {
       const brandVal = document.getElementById('spin-brand-select').value;
 
       const filtered = reelsDB.filter(r =>
