@@ -2134,259 +2134,231 @@ const lines = [
 
 
 function updateSpinningModelDropdown() {
-  const brandVal = document.getElementById('spin-brand-select').value;
+      const brandVal = document.getElementById('spin-brand-select').value;
 
-  const filtered = reelsDB.filter(r =>
-    r.type === 'spinning' &&
-    (brandVal === 'ALL' || r.brand === brandVal)
-  ).sort(compareModelNames);
+      const filtered = reelsDB.filter(r =>
+        r.type === 'spinning' &&
+        (brandVal === 'ALL' || r.brand === brandVal)
+      ).sort(compareModelNames);
 
-  const modelSelect = document.getElementById('spin-model-select');
-  const pillsContainer = document.getElementById('spin-quick-pills');
-  const matchCount = document.getElementById('spin-match-count');
+      const modelSelect = document.getElementById('spin-model-select');
+      const pillsContainer = document.getElementById('spin-quick-pills');
+      const matchCount = document.getElementById('spin-match-count');
 
-  matchCount.textContent = filtered.length;
+      matchCount.textContent = filtered.length;
 
-  if (filtered.length === 0) {
-    modelSelect.innerHTML = '<option value="">スピニングリールデータがありません</option>';
-    pillsContainer.innerHTML = '<span class="text-xs text-slate-500">該当なし</span>';
-    renderSpinningDetail(null);
-    return;
-  }
+      if (filtered.length === 0) {
+        modelSelect.innerHTML = '<option value="">スピニングリールデータがありません</option>';
+        pillsContainer.innerHTML = '<span class="text-xs text-slate-500">該当なし</span>';
+        renderSpinningDetail(null);
+        return;
+      }
 
-  // 機種名の先頭に「選択しない」を追加
-  modelSelect.innerHTML =
-    '<option value="">選択しない</option>' +
-    filtered.map(r =>
-      `<option value="${escapeHtml(r.id)}">${escapeHtml(r.model)}</option>`
-    ).join('');
+      modelSelect.innerHTML =
+        '<option value="">選択しない</option>' +
+        filtered.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.model)}</option>`).join('');
 
-  // 初期状態は機種未選択
-  if (!filtered.some(r => r.id === selectedSpinId)) {
-    selectedSpinId = '';
-  }
+      if (!filtered.some(r => r.id === selectedSpinId)) {
+        selectedSpinId = '';
+      }
 
-  modelSelect.value = selectedSpinId;
-
-  // クイック選択ボタン
-  pillsContainer.innerHTML = filtered.slice(0, 30).map(r => {
-    const active = r.id === selectedSpinId;
-
-    return `<button type="button"
-      data-select-spin="${escapeHtml(r.id)}"
-      class="px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border transition-all ${
-        active
-          ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200 font-semibold'
-          : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
-      }">
-      ${escapeHtml(r.model)}
-    </button>`;
-  }).join('');
-
-  // 未選択なら詳細を表示しない
-  const currentReel = filtered.find(r => r.id === selectedSpinId) || null;
-
-  // 詳細表示
-  renderSpinningDetail(currentReel);
-
-  // 候補機種のクリックイベント
-  pillsContainer.querySelectorAll('[data-select-spin]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      selectedSpinId = btn.getAttribute('data-select-spin');
-
-      // MODEL選択欄にも反映
       modelSelect.value = selectedSpinId;
 
-      // 選択状態と詳細情報を更新
-      updateSpinningModelDropdown();
-    });
-  });
-}
+      pillsContainer.innerHTML = filtered.slice(0, 30).map(r => {
+        const active = r.id === selectedSpinId;
 
-function renderSpinningDetail(reel) {
-console.log('スピニングNOTE確認:', reel?.note, reel);
-	const container = document.getElementById('spin-detail-container');
+        return `<button type="button"
+          data-select-spin="${escapeHtml(r.id)}"
+          class="px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border transition-all ${
+            active
+              ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200 font-semibold'
+              : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+          }">
+          ${escapeHtml(r.model)}
+        </button>`;
+      }).join('');
 
-  if (!reel) {
-    container.innerHTML = '<div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-10 text-center text-slate-400">スピニングリールデータがありません。</div>';
-    return;
-  }
+      const currentReel = filtered.find(r => r.id === selectedSpinId) || null;
+      renderSpinningDetail(currentReel);
 
-  // 巻取り長さ
-  const maxWind = calcMaxWinding(reel);
+      pillsContainer.querySelectorAll('[data-select-spin]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedSpinId = btn.getAttribute('data-select-spin');
+          modelSelect.value = selectedSpinId;
+          updateSpinningModelDropdown();
+        });
+      });
+    }
 
-  // ベアリング一覧
-  const rowsHtml = SPIN_BEARING_SLOTS.map(slot => {
-    const bb = reel.bearings ? reel.bearings[slot.key] : null;
-    const spec = findBearingSpec(bb);
+    function renderSpinningDetail(reel) {
+      const container = document.getElementById('spin-detail-container');
 
-    return `
-      <tr class="hover:bg-slate-850/70 transition-colors">
-        <td class="py-3.5 px-4">
-          <div class="flex items-center gap-2">
-            <span class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-400 font-mono text-[11px]">${escapeHtml(slot.code)}</span>
-            <div>
-              <div class="font-semibold text-slate-100 text-xs sm:text-sm">${escapeHtml(slot.label)}</div>
-              <div class="text-[11px] text-slate-400">${escapeHtml(slot.jp)}</div>
+      if (!reel) {
+        container.innerHTML = '<div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-8 text-center text-slate-400">スピニングリールデータがありません。</div>';
+        return;
+      }
+
+      const rowsHtml = SPIN_BEARING_SLOTS.map(slot => {
+        const bb = reel.bearings ? reel.bearings[slot.key] : null;
+        const spec = findBearingSpec(bb);
+
+        return `
+          <tr class="hover:bg-slate-850/70 transition-colors">
+            <td class="py-3 px-3 sm:px-4">
+              <div class="flex items-center gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-400 font-mono text-[11px]">${escapeHtml(slot.code)}</span>
+                <div>
+                  <div class="font-semibold text-slate-100 text-xs sm:text-sm">${escapeHtml(slot.label)}</div>
+                  <div class="text-[11px] text-slate-400">${escapeHtml(slot.jp)}</div>
+                </div>
+              </div>
+            </td>
+
+            <td class="py-3 px-3 sm:px-4 font-mono text-xs sm:text-sm whitespace-nowrap ${bb ? 'text-white font-semibold' : 'text-slate-600'}">
+              ${escapeHtml(formatBBDim(bb))}
+            </td>
+
+            <td class="py-3 px-3 sm:px-4 font-mono text-xs whitespace-nowrap">
+              ${spec ? `<span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">${escapeHtml(spec.jis)}</span>` : '—'}
+            </td>
+
+            <td class="py-3 px-3 sm:px-4 font-mono text-xs text-slate-200 whitespace-nowrap">
+              ${spec ? `${escapeHtml(spec.nskOpen)} / <span class="text-cyan-300">${escapeHtml(spec.nskZZ)}</span>` : '—'}
+            </td>
+
+            <td class="py-3 px-3 sm:px-4 font-mono text-xs text-slate-200 whitespace-nowrap">
+              ${spec ? `${escapeHtml(spec.nmbOpen)} / <span class="text-emerald-300">${escapeHtml(spec.nmbZZ)}</span>` : '—'}
+            </td>
+
+            <td class="py-3 px-3 sm:px-4 font-mono text-xs text-slate-300 whitespace-nowrap">
+              ${spec ? `${escapeHtml(spec.ntnOpen)} / ${escapeHtml(spec.ntnZZ)}` : '—'}
+            </td>
+          </tr>`;
+      }).join('');
+
+      const showValue = (value, unit = '') => {
+        return value !== null && value !== undefined && String(value).trim() !== ''
+          ? escapeHtml(String(value)) + unit
+          : '—';
+      };
+
+      const spinNoteDisplay = reel.note
+        ? formatMultilineHtml(reel.note)
+        : '<span class="text-slate-600">—</span>';
+
+      const spinNoteHtml = `
+        <div class="bg-slate-950/80 border border-emerald-500/25 rounded-xl px-3.5 sm:px-4 py-3 text-xs sm:text-sm text-slate-200 flex items-start gap-2.5">
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-[11px] font-bold shrink-0 mt-0.5">NOTE</span>
+          <span class="leading-relaxed">${spinNoteDisplay}</span>
+        </div>
+      `;
+
+      container.innerHTML = `
+        <!-- 機種基本情報 -->
+        <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-3.5 sm:p-6 shadow-xl space-y-4 sm:space-y-5">
+
+          <div class="pb-4 border-b border-slate-800">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-bold">
+                ${escapeHtml(reel.brand)}
+              </span>
+              <span class="text-xs font-mono text-slate-500">SPINNING REEL</span>
             </div>
+
+            <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">
+              ${escapeHtml(reel.model)}
+            </h3>
           </div>
-        </td>
 
-        <td class="py-3.5 px-4 font-mono text-xs sm:text-sm ${bb ? 'text-white font-semibold' : 'text-slate-600'}">
-          ${escapeHtml(formatBBDim(bb))}
-        </td>
+          <!-- 基本スペック7項目 -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3">
 
-        <td class="py-3.5 px-4 font-mono text-xs">
-          ${spec ? `<span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">${escapeHtml(spec.jis)}</span>` : '—'}
-        </td>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 sm:p-3.5">
+              <div class="text-[11px] font-mono text-slate-400">SPOOL SIZE</div>
+              <div class="text-lg font-mono font-bold text-white mt-0.5">
+                ${showValue(reel.spoolSize)}
+              </div>
+            </div>
 
-        <td class="py-3.5 px-4 font-mono text-xs text-slate-200">
-          ${spec ? `${escapeHtml(spec.nskOpen)} / <span class="text-cyan-300">${escapeHtml(spec.nskZZ)}</span>` : '—'}
-        </td>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 sm:p-3.5">
+              <div class="text-[11px] font-mono text-slate-400">SPOOL DIA</div>
+              <div class="text-lg font-mono font-bold text-white mt-0.5">
+                ${showValue(reel.spoolDia, ' mm')}
+              </div>
+            </div>
 
-        <td class="py-3.5 px-4 font-mono text-xs text-slate-200">
-          ${spec ? `${escapeHtml(spec.nmbOpen)} / <span class="text-emerald-300">${escapeHtml(spec.nmbZZ)}</span>` : '—'}
-        </td>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 sm:p-3.5">
+              <div class="text-[11px] font-mono text-slate-400">GEAR RATIO</div>
+              <div class="text-lg font-mono font-bold text-white mt-0.5">
+                ${reel.gearRatio != null && reel.gearRatio !== '' ? Number(reel.gearRatio).toFixed(1) + ':1' : '—'}
+              </div>
+            </div>
 
-        <td class="py-3.5 px-4 font-mono text-xs text-slate-300">
-          ${spec ? `${escapeHtml(spec.ntnOpen)} / ${escapeHtml(spec.ntnZZ)}` : '—'}
-        </td>
-      </tr>`;
-  }).join('');
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 sm:p-3.5">
+              <div class="text-[11px] font-mono text-emerald-400">WINDING LENGTH</div>
+              <div class="text-lg font-mono font-bold text-emerald-300 mt-0.5">
+                ${showValue(reel.windingLength, ' cm')}
+              </div>
+            </div>
 
-  // 数値・文字列の表示処理
-  const showValue = (value, unit = '') => {
-    return value !== null && value !== undefined && value !== ''
-      ? escapeHtml(String(value)) + unit
-      : '—';
-  };
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 sm:p-3.5">
+              <div class="text-[11px] font-mono text-cyan-400">FIXED HANDLE</div>
+              <div class="text-lg font-mono font-bold text-cyan-300 mt-0.5">
+                ${showValue(reel.fixedHandle)}
+              </div>
+            </div>
 
-// 糸巻き量（LINE CAPACITY）の後に常に表示する備考 NOTE（空のときは「—」）
-  const spinNoteDisplay = reel.note
-    ? escapeHtml(reel.note)
-    : '<span class="text-slate-600">—</span>';
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 sm:p-3.5">
+              <div class="text-[11px] font-mono text-pink-400">REEL WEIGHT</div>
+              <div class="text-lg font-mono font-bold text-pink-400 mt-0.5">
+                ${showValue(reel.reelWeight, ' g')}
+              </div>
+            </div>
 
-  const spinNoteHtml = `
-    <div class="bg-slate-950/80 border border-emerald-500/25 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-200 flex items-start gap-2.5">
-      <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-[11px] font-bold shrink-0 mt-0.5">NOTE</span>
-      <span class="whitespace-pre-line leading-relaxed">${spinNoteDisplay}</span>
-    </div>
-  `;
+            <!-- LINE CAPACITY（セル内改行を反映） -->
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 sm:p-3.5 col-span-2 lg:col-span-2">
+              <div class="text-[11px] font-mono text-yellow-400">LINE CAPACITY</div>
+              <div class="text-sm sm:text-base font-mono font-bold text-yellow-300 mt-1 leading-snug break-words">
+                ${formatMultilineHtml(reel.lineCapacity)}
+              </div>
+            </div>
 
-  container.innerHTML = `
-    <!-- 機種基本情報 -->
-    <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+          </div>
 
-      <div class="pb-4 border-b border-slate-800">
-        <div class="flex items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-bold">
-            ${escapeHtml(reel.brand)}
-          </span>
-          <span class="text-xs font-mono text-slate-500">SPINNING REEL</span>
+          ${spinNoteHtml}
+
         </div>
 
-        <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">
-          ${escapeHtml(reel.model)}
-        </h3>
-      </div>
+        <!-- ベアリング適合一覧 -->
+        <div class="bg-slate-900/95 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
 
-      <!-- 基本スペック7項目（REEL WEIGHT の直前に FIXED HANDLE を配置） -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+          <div class="px-4 sm:px-5 py-3.5 bg-slate-850 border-b border-slate-800">
+            <h4 class="text-xs sm:text-sm font-bold text-white">
+              スピニング 部位別ベアリング適合一覧
+            </h4>
+          </div>
 
-        <!-- Spool Size -->
-        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
-          <div class="text-[11px] font-mono text-slate-400">SPOOL SIZE</div>
-          <div class="text-lg font-mono font-bold text-white mt-0.5">
-            ${showValue(reel.spoolSize)}
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-800 bg-slate-950/60 text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                  <th class="py-3 px-3 sm:px-4">部位コード / 名称</th>
+                  <th class="py-3 px-3 sm:px-4">実測寸法 (外×内×幅)</th>
+                  <th class="py-3 px-3 sm:px-4">JIS呼び番号</th>
+                  <th class="py-3 px-3 sm:px-4">NSK (開放 / ZZ)</th>
+                  <th class="py-3 px-3 sm:px-4">Minebea (開放 / ZZ)</th>
+                  <th class="py-3 px-3 sm:px-4">NTN (開放 / ZZ)</th>
+                </tr>
+              </thead>
+
+              <tbody class="divide-y divide-slate-800/70">
+                ${rowsHtml}
+              </tbody>
+            </table>
           </div>
         </div>
-
-        <!-- Spool Dia -->
-        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
-          <div class="text-[11px] font-mono text-slate-400">SPOOL DIA</div>
-          <div class="text-lg font-mono font-bold text-white mt-0.5">
-            ${showValue(reel.spoolDia, ' mm')}
-          </div>
-        </div>
-
-        <!-- Gear Ratio -->
-        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
-          <div class="text-[11px] font-mono text-slate-400">GEAR RATIO</div>
-          <div class="text-lg font-mono font-bold text-white mt-0.5">
-            ${reel.gearRatio != null && reel.gearRatio !== '' ? Number(reel.gearRatio).toFixed(1) + ':1' : '—'}
-          </div>
-        </div>
-
-        <!-- Winding Length -->
-        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
-          <div class="text-[11px] font-mono text-emerald-400">WINDING LENGTH</div>
-          <div class="text-lg font-mono font-bold text-emerald-300 mt-0.5">
-            ${showValue(reel.windingLength, ' cm')}
-          </div>
-        </div>
-
-        <!-- Fixed Handle（REEL WEIGHT の前） -->
-        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
-          <div class="text-[11px] font-mono text-cyan-400">FIXED HANDLE</div>
-          <div class="text-lg font-mono font-bold text-cyan-300 mt-0.5">
-            ${showValue(reel.fixedHandle)}
-          </div>
-        </div>
-
-        <!-- Reel Weight -->
-        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
-          <div class="text-[11px] font-mono text-pink-400">REEL WEIGHT</div>
-          <div class="text-lg font-mono font-bold text-pink-400 mt-0.5">
-            ${showValue(reel.reelWeight, ' g')}
-          </div>
-        </div>
-
-        <!-- Line Capacity -->
-        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 sm:col-span-2 lg:col-span-2">
-          <div class="text-[11px] font-mono text-yellow-400">LINE CAPACITY</div>
-          <div class="text-sm font-mono font-bold text-yellow-300 mt-1 break-words">
-            ${showValue(reel.lineCapacity)}
-          </div>
-        </div>
-
-      </div>
-
-      <!-- 糸巻き量（LINE CAPACITY）の後に配置した備考 NOTE -->
-      ${spinNoteHtml}
-
-    </div>
-
-    <!-- ベアリング適合一覧 -->
-    <div class="bg-slate-900/95 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-
-      <div class="px-5 py-3.5 bg-slate-850 border-b border-slate-800">
-        <h4 class="text-xs sm:text-sm font-bold text-white">
-          スピニング 部位別ベアリング適合一覧
-        </h4>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="border-b border-slate-800 bg-slate-950/60 text-[11px] font-mono uppercase tracking-wider text-slate-400">
-              <th class="py-3 px-4">部位コード / 名称</th>
-              <th class="py-3 px-4">実測寸法 (外×内×幅)</th>
-              <th class="py-3 px-4">JIS呼び番号</th>
-              <th class="py-3 px-4">NSK (開放 / ZZ)</th>
-              <th class="py-3 px-4">Minebea (開放 / ZZ)</th>
-              <th class="py-3 px-4">NTN (開放 / ZZ)</th>
-            </tr>
-          </thead>
-
-          <tbody class="divide-y divide-slate-800/70">
-            ${rowsHtml}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  `;
-}
-
+      `;
+    }
 
 
     /**
