@@ -2411,11 +2411,11 @@ console.log('スピニングNOTE確認:', reel?.note, reel);
         </div>
 
         <!-- Line Capacity -->
-        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 sm:col-span-2 lg:col-span-2">
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 col-span-2">
           <div class="text-[11px] font-mono text-yellow-400">LINE CAPACITY</div>
-          <div class="text-sm font-mono font-bold text-yellow-300 mt-1 break-words">
-            ${showValue(reel.lineCapacity)}
-          </div>
+			<div class="text-sm font-mono font-bold text-yellow-300 mt-1 break-words whitespace-pre-line">
+			  ${showValue(reel.lineCapacity)}
+			</div>
         </div>
 
       </div>
