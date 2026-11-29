@@ -2589,15 +2589,28 @@ console.log('スピニングNOTE確認:', reel?.note, reel);
         localStorage.getItem(SPINNING_FORM_URL_KEY) ||
         DEFAULT_SPINNING_FORM_URL;
 
-      // ベイトリール用
-      document.getElementById('bait-google-form-btn').href = savedBaitFormUrl;
+		// ベイトリール用
+		const baitFormBtn = document.getElementById('bait-google-form-btn');
+		if (baitFormBtn) {
+		  baitFormBtn.href = savedBaitFormUrl;
+		}
+		
+		// スピニングリール用
+		const spinningFormBtn = document.getElementById('spinning-google-form-btn');
+		if (spinningFormBtn) {
+		  spinningFormBtn.href = savedSpinningFormUrl;
+		}
 
-      // スピニングリール用
-      document.getElementById('spinning-google-form-btn').href = savedSpinningFormUrl;
-
-      // ヘッダーの投稿リンクはベイト用を維持
-      document.getElementById('header-form-link').href = savedBaitFormUrl;
-	  document.getElementById('header-spinning-form-link').href = savedSpinningFormUrl;
+		// ヘッダーの投稿リンク
+		const headerFormLink = document.getElementById('header-form-link');
+		if (headerFormLink) {
+		  headerFormLink.href = savedBaitFormUrl;
+		}
+		
+		const headerSpinningFormLink = document.getElementById('header-spinning-form-link');
+		if (headerSpinningFormLink) {
+		  headerSpinningFormLink.href = savedSpinningFormUrl;
+		}
 
       // URLカスタマイズ入力欄
       document.getElementById('custom-bait-form-url-input').value = savedBaitFormUrl;
@@ -2615,7 +2628,7 @@ console.log('スピニングNOTE確認:', reel?.note, reel);
 	  isSyncUnlocked = false;
       applySyncLockUI();
 
-      loadDatabase();
+      await loadDatabase();
       refreshAllViews();
       initBearingLookup();
 
