@@ -165,7 +165,7 @@
 <a href="https://forms.gle/n1PSKUXYP8RxdFa77"
    target="_blank"
    rel="noopener noreferrer"
-   id="header--form-link"
+   id="header-spinning-form-link"
    class="px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-semibold flex items-center gap-1.5 transition-all">
   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -183,7 +183,7 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
           ベイトリール検索
         </button>
-        <button data-tab="" class="tab-btn group flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/30 whitespace-nowrap transition-all">
+        <button data-tab="spinning" class="tab-btn group flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/30 whitespace-nowrap transition-all">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           スピニング検索
         </button>
@@ -304,7 +304,7 @@
 <!-- =================================================================== -->
 <!-- TAB 2: スピニングリール検索・スペックビューア                         -->
 <!-- =================================================================== -->
-<section id="tab-" class="tab-panel hidden space-y-6">
+<section id="tab-spinning" class="tab-panel hidden space-y-6">
   <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
 
     <div class="pb-4 mb-4 border-b border-slate-800/80">
@@ -477,7 +477,7 @@
         <a href="https://forms.gle/n1PSKUXYP8RxdFa77"
            target="_blank"
            rel="noopener noreferrer"
-           id="-google-form-btn"
+           id="spinning-google-form-btn"
            class="px-5 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-slate-950 text-sm font-bold shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 transition-all">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -512,7 +512,7 @@
         <label class="block text-xs text-cyan-400 font-semibold mb-1">
           スピニングリール用フォームURL
         </label>
-        <input id="custom--form-url-input"
+        <input id="custom-spinning-form-url-input"
           type="url"
           placeholder="https://forms.gle/..."
           class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs font-mono text-white">
@@ -792,7 +792,7 @@ function doGet(e) {
 
       reels.push({
         id: 'spin-' + (idx + 5) + '-' + (brand + '-' + model).toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-        type: '',
+        type: 'spinning',
         brand: brand || '不明',
         model: model || '名称未設定',
 
@@ -1127,7 +1127,7 @@ function parseBB(outerVal, innerVal, widthVal) {
       },
       // スピニングリール
       {
-        id: 'unknown-mk1500s', type: '', brand: '不明 (OEM)', model: 'MK1500S',
+        id: 'unknown-mk1500s', type: 'spinning', brand: '不明 (OEM)', model: 'MK1500S',
         gearRatio: 5.2, windingLength: 65.3, spoolDia: 40.0, spoolWidth: 14.5, spoolWeightMain: null, spoolWeightSub: null,
         notes: '1500番シャロースプールスピニング・エリアトラウト/アジング向け',
         bearings: {
@@ -1137,7 +1137,7 @@ function parseBB(outerVal, innerVal, widthVal) {
         }
       },
       {
-        id: 'histar-aurora-2000s', type: '', brand: 'Histar', model: 'Aurora Air 2000S',
+        id: 'histar-aurora-2000s', type: 'spinning', brand: 'Histar', model: 'Aurora Air 2000S',
         gearRatio: 5.2, windingLength: 68.6, spoolDia: 42.0, spoolWidth: 15.0, spoolWeightMain: 21.5, spoolWeightSub: null,
         notes: 'カーボンローター採用軽量スピニング・ラインローラー2BB化対応',
         bearings: {
@@ -1167,17 +1167,17 @@ function parseBB(outerVal, innerVal, widthVal) {
 
 	const BAIT_FORM_URL_KEY = 'cdm_reel_bait_form_url';
 	const SPINNING_FORM_URL_KEY = 'cdm_reel_spinning_form_url';
-	
+
 	// 旧バージョンとの互換性
 	const LEGACY_FORM_URL_KEY = 'cdm_reel_google_form_url';
-	
+
 	// デフォルト投稿フォームURL
 	const DEFAULT_BAIT_FORM_URL = 'https://forms.gle/3mxGXzVExjvmWM3PA';
 	const DEFAULT_SPINNING_FORM_URL = 'https://forms.gle/n1PSKUXYP8RxdFa77';
 
     const DEFAULT_GAS_API_URL ='https://script.google.com/macros/s/AKfycbzY98CU7DuSaMUX7b3i9sbbxgVg8QbLDS8FrIybuMQ2EuqF5ZLkQ51uFXKeRYw0KVEJ/exec';
 
-	  
+
     let reelsDB = [];
     let selectedBaitId = '';
     let selectedSpinId = '';
@@ -1567,7 +1567,7 @@ console.log('スピニングNOTE受信確認:',
       note: reel.note
     }))
 );
-		  
+
 
         if (!data || !Array.isArray(data.reels) || data.reels.length === 0) {
           throw new Error('JSON内に有効なreels配列がありません');
@@ -1727,15 +1727,15 @@ console.log('スピニングNOTE受信確認:',
 		// 未選択なら詳細を表示しない
 		const currentReel = filtered.find(r => r.id === selectedBaitId) || null;
 		renderBaitDetail(currentReel);
-		
+
 		// 候補機種のクリックイベント
 		pillsContainer.querySelectorAll('[data-select-bait]').forEach(btn => {
 		  btn.addEventListener('click', () => {
 		    selectedBaitId = btn.getAttribute('data-select-bait');
-		
+
 		    // MODEL選択欄にも反映
 		    modelSelect.value = selectedBaitId;
-		
+
 		    // 選択状態と詳細情報を更新
 		    updateBaitModelDropdown();
 		  });
@@ -1770,7 +1770,7 @@ function formatSpoolWeight(value) {
 
 
 
-	  
+
 
 function renderBaitDetail(reel) {
 
@@ -1797,7 +1797,7 @@ const formatSpoolWeightDisplay = (value) => {
 
   return escapeHtml(formatted);
 };
-	
+
 
 // 空欄でも常に表示する NOTE ブロック（空のときは「—」）
   const baitNoteDisplay = reel.note
@@ -1912,6 +1912,7 @@ const formatSpoolWeightDisplay = (value) => {
 		  </div>
 		</div>
 
+
 		</div>
 		
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-3">
@@ -1978,17 +1979,17 @@ const formatSpoolWeightDisplay = (value) => {
 		container.querySelectorAll('.brake-type-auto-fit').forEach(el => {
 		  const maxFontSize = 20;
 		  const minFontSize = 8;
-		
+
 		  el.style.fontSize = maxFontSize + 'px';
-		
+
 		  while (
 		    el.scrollHeight > el.clientHeight + 1 ||
 		    el.scrollWidth > el.clientWidth + 1
 		  ) {
 		    const currentSize = parseFloat(el.style.fontSize);
-		
+
 		    if (currentSize <= minFontSize) break;
-		
+
 		    el.style.fontSize = Math.max(minFontSize, currentSize - 0.5) + 'px';
 		  }
 		});
@@ -1996,21 +1997,21 @@ const formatSpoolWeightDisplay = (value) => {
 		container.querySelectorAll('.line-capacity-auto-fit').forEach(el => {
 		  const maxFontSize = 20;
 		  const minFontSize = 8;
-		
+
 		  el.style.fontSize = maxFontSize + 'px';
-		
+
 		  while (
 		    el.scrollHeight > el.clientHeight + 1 ||
 		    el.scrollWidth > el.clientWidth + 1
 		  ) {
 		    const currentSize = parseFloat(el.style.fontSize);
-		
+
 		    if (currentSize <= minFontSize) break;
-		
+
 		    el.style.fontSize = Math.max(minFontSize, currentSize - 0.5) + 'px';
 		  }
 		});
-	
+
   document.getElementById('detail-compare-toggle').onclick = () => toggleCompareId(reel.id);
   document.getElementById('copy-reel-spec-btn').onclick = () => {
 const lines = [
@@ -2184,77 +2185,7 @@ function updateSpinningModelDropdown() {
 
   // 未選択なら詳細を表示しない
   const currentReel = filtered.find(r => r.id === selectedSpinId) || null;
-  
-  // 詳細表示
-  renderSpinningDetail(currentReel);
 
-  // 候補機種のクリックイベント
-  pillsContainer.querySelectorAll('[data-select-spin]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      selectedSpinId = btn.getAttribute('data-select-spin');
-
-      // MODEL選択欄にも反映
-      modelSelect.value = selectedSpinId;
-
-      // 選択状態と詳細情報を更新
-      updateSpinningModelDropdown();
-    });
-  });
-}
-
-function updateSpinningModelDropdown() {
-  const brandVal = document.getElementById('spin-brand-select').value;
-
-  const filtered = reelsDB.filter(r =>
-    r.type === 'spinning' &&
-    (brandVal === 'ALL' || r.brand === brandVal)
-  ).sort(compareModelNames);
-
-  const modelSelect = document.getElementById('spin-model-select');
-  const pillsContainer = document.getElementById('spin-quick-pills');
-  const matchCount = document.getElementById('spin-match-count');
-
-  matchCount.textContent = filtered.length;
-
-  if (filtered.length === 0) {
-    modelSelect.innerHTML = '<option value="">スピニングリールデータがありません</option>';
-    pillsContainer.innerHTML = '<span class="text-xs text-slate-500">該当なし</span>';
-    renderSpinningDetail(null);
-    return;
-  }
-
-  // 機種名の先頭に「選択しない」を追加
-  modelSelect.innerHTML =
-    '<option value="">選択しない</option>' +
-    filtered.map(r =>
-      `<option value="${escapeHtml(r.id)}">${escapeHtml(r.model)}</option>`
-    ).join('');
-
-  // 初期状態は機種未選択
-  if (!filtered.some(r => r.id === selectedSpinId)) {
-    selectedSpinId = '';
-  }
-
-  modelSelect.value = selectedSpinId;
-
-  // クイック選択ボタン
-  pillsContainer.innerHTML = filtered.slice(0, 30).map(r => {
-    const active = r.id === selectedSpinId;
-
-    return `<button type="button"
-      data-select-spin="${escapeHtml(r.id)}"
-      class="px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border transition-all ${
-        active
-          ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200 font-semibold'
-          : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
-      }">
-      ${escapeHtml(r.model)}
-    </button>`;
-  }).join('');
-
-  // 未選択なら詳細を表示しない
-  const currentReel = filtered.find(r => r.id === selectedSpinId) || null;
-  
   // 詳細表示
   renderSpinningDetail(currentReel);
 
@@ -2411,11 +2342,11 @@ console.log('スピニングNOTE確認:', reel?.note, reel);
         </div>
 
         <!-- Line Capacity -->
-        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 col-span-2">
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 sm:col-span-2 lg:col-span-2">
           <div class="text-[11px] font-mono text-yellow-400">LINE CAPACITY</div>
-			<div class="text-sm font-mono font-bold text-yellow-300 mt-1 break-words whitespace-pre-line">
-			  ${showValue(reel.lineCapacity)}
-			</div>
+          <div class="text-sm font-mono font-bold text-yellow-300 mt-1 break-words">
+            ${showValue(reel.lineCapacity)}
+          </div>
         </div>
 
       </div>
@@ -2589,28 +2520,15 @@ console.log('スピニングNOTE確認:', reel?.note, reel);
         localStorage.getItem(SPINNING_FORM_URL_KEY) ||
         DEFAULT_SPINNING_FORM_URL;
 
-		// ベイトリール用
-		const baitFormBtn = document.getElementById('bait-google-form-btn');
-		if (baitFormBtn) {
-		  baitFormBtn.href = savedBaitFormUrl;
-		}
-		
-		// スピニングリール用
-		const spinningFormBtn = document.getElementById('spinning-google-form-btn');
-		if (spinningFormBtn) {
-		  spinningFormBtn.href = savedSpinningFormUrl;
-		}
+      // ベイトリール用
+      document.getElementById('bait-google-form-btn').href = savedBaitFormUrl;
 
-		// ヘッダーの投稿リンク
-		const headerFormLink = document.getElementById('header-form-link');
-		if (headerFormLink) {
-		  headerFormLink.href = savedBaitFormUrl;
-		}
-		
-		const headerSpinningFormLink = document.getElementById('header-spinning-form-link');
-		if (headerSpinningFormLink) {
-		  headerSpinningFormLink.href = savedSpinningFormUrl;
-		}
+      // スピニングリール用
+      document.getElementById('spinning-google-form-btn').href = savedSpinningFormUrl;
+
+      // ヘッダーの投稿リンクはベイト用を維持
+      document.getElementById('header-form-link').href = savedBaitFormUrl;
+	  document.getElementById('header-spinning-form-link').href = savedSpinningFormUrl;
 
       // URLカスタマイズ入力欄
       document.getElementById('custom-bait-form-url-input').value = savedBaitFormUrl;
@@ -2621,14 +2539,14 @@ console.log('スピニングNOTE確認:', reel?.note, reel);
       localStorage.setItem(SPINNING_FORM_URL_KEY, savedSpinningFormUrl);
 
 
-		
-		
-		
-		
+
+
+
+
 	  isSyncUnlocked = false;
       applySyncLockUI();
 
-      await loadDatabase();
+      loadDatabase();
       refreshAllViews();
       initBearingLookup();
 
