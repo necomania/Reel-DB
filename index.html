@@ -248,34 +248,43 @@
               <option value="ALL">すべてのブランド</option>
             </select>
           </div>
-          <div class="lg:col-span-4">
-            <label for="bait-model-select" class="block text-xs font-medium text-slate-400 mb-1.5">Model(機種名)</label>
+          <div class="lg:col-span-3">
+            <label for="bait-model-select" class="block text-xs font-medium text-slate-400 mb-1.5">Model (機種名)</label>
             <select id="bait-model-select" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-cyan-500 transition-colors"></select>
           </div>
-          <div class="lg:col-span-3">
+          <div class="lg:col-span-2">
             <label for="bait-keyword" class="block text-xs font-medium text-slate-400 mb-1.5">キーワード検索</label>
             <div class="relative">
-              <input id="bait-keyword" type="text" placeholder="例: Aurora, 28mm, DC..." class="w-full bg-slate-950 border border-slate-700/80 rounded-xl pl-9 pr-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors">
+              <input id="bait-keyword" type="text" placeholder="例: Aurora, DC..." class="w-full bg-slate-950 border border-slate-700/80 rounded-xl pl-9 pr-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors">
               <svg class="w-4 h-4 text-slate-500 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
             </div>
           </div>
           <div class="lg:col-span-2">
-            <label for="bait-spool-filter" class="block text-xs font-medium text-slate-400 mb-1.5">スプール径</label>
-            <select id="bait-spool-filter" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors">
-              <option value="ALL">全サイズ</option>
-              <option value="28">28mm (BFS)</option>
-              <option value="30">30mm</option>
-              <option value="32">32mm</option>
-              <option value="34+">34mm以上</option>
+            <label for="bait-body-type-filter" class="block text-xs font-medium text-slate-400 mb-1.5">BodyType</label>
+            <select id="bait-body-type-filter" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors">
+              <option value="ALL">すべて</option>
+            </select>
+          </div>
+          <div class="lg:col-span-2">
+            <label for="bait-brake-type-filter" class="block text-xs font-medium text-slate-400 mb-1.5">BrakeType</label>
+            <select id="bait-brake-type-filter" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors">
+              <option value="ALL">すべて</option>
             </select>
           </div>
         </div>
 
-        <!-- クイックチップ＆候補リスト -->
+        <!-- SpoolFilter クイックチップ＆候補リスト -->
         <div class="mt-3.5 pt-3 border-t border-slate-800/70 flex flex-col gap-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[11px] font-mono text-slate-500 mr-1">FILTER:</span>
+              <span class="text-[11px] font-mono text-slate-400 mr-1">SpoolFilter:</span>
+              <select id="bait-spool-filter" class="hidden">
+                <option value="ALL">ALL</option>
+                <option value="28">28</option>
+                <option value="30">30</option>
+                <option value="32">32</option>
+                <option value="34+">34+</option>
+              </select>
               <button type="button" data-spool-chip="ALL" class="spool-chip px-2.5 py-1 rounded-lg text-xs font-mono border transition-all bg-cyan-500/20 border-cyan-400 text-cyan-300">All</button>
               <button type="button" data-spool-chip="28" class="spool-chip px-2.5 py-1 rounded-lg text-xs font-mono border transition-all bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200">28mm</button>
               <button type="button" data-spool-chip="30" class="spool-chip px-2.5 py-1 rounded-lg text-xs font-mono border transition-all bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200">30mm</button>
@@ -468,7 +477,7 @@
             </h2>
 
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              お手持ちのリールのスプール径・スプール重量・ギア比や、分解・ノギス実測によるベアリング寸法（外径×内径×幅）をGoogleフォームからお送りいただけます。送信内容は管理者が確認・整形したうえでデータベースへ反映されます。
+              お手持ちのリールのスプール径・スプール重量・ギア比や、分解・ノギス実測によるベアリング寸法（内径×外径×幅）をGoogleフォームからお送りいただけます。送信内容は管理者が確認・整形したうえでデータベースへ反映されます。
             </p>
           </div>
 
@@ -561,7 +570,7 @@
         <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-1.5">
           <div class="font-bold text-amber-400">3. ベアリング寸法</div>
           <p class="text-slate-400 leading-relaxed">
-            「外径 × 内径 × 幅 (mm)」の順でご記入ください。不明な部位は空欄のままで問題ありません。
+            「内径 × 外径 × 幅 (mm)」の順でご記入ください。不明な部位は空欄のままで問題ありません。
           </p>
         </div>
 
@@ -700,10 +709,10 @@
             <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
               <div class="font-bold text-cyan-400 flex items-center justify-between">
                 <span>シート名: DATA(ベイト)</span>
-                <span class="font-mono text-[11px] text-slate-500">C〜AO列 / 5行目以降</span>
+                <span class="font-mono text-[11px] text-slate-500">C〜AP列 / 5行目以降</span>
               </div>
               <p class="text-slate-400 leading-relaxed">
-                <span class="text-slate-200 font-mono">C:</span> Brand / <span class="text-slate-200 font-mono">D:</span> Model / <span class="text-slate-200 font-mono">E-J:</span> 基本スペック / <span class="text-slate-200 font-mono">K:</span> Brake Type / <span class="text-slate-200 font-mono">L:</span> Reel Weight / <span class="text-slate-200 font-mono">M:</span> Cast Weight / <span class="text-slate-200 font-mono">N-P:</span> Line Capacity 1〜3 / <span class="text-slate-200 font-mono">Q-AN:</span> 8部位ベアリング(外×内×幅) / <span class="text-slate-200 font-mono">AO:</span> 備考
+                <span class="text-slate-200 font-mono">C:</span> Brand / <span class="text-slate-200 font-mono">D:</span> Model / <span class="text-slate-200 font-mono">E:</span> BodyType / <span class="text-slate-200 font-mono">F-K:</span> 基本スペック / <span class="text-slate-200 font-mono">L:</span> Brake Type / <span class="text-slate-200 font-mono">M:</span> Reel Weight / <span class="text-slate-200 font-mono">N:</span> Cast Weight / <span class="text-slate-200 font-mono">O-Q:</span> Line Capacity 1〜3 / <span class="text-slate-200 font-mono">R-AO:</span> 8部位ベアリング(内×外×幅) / <span class="text-slate-200 font-mono">AP:</span> 備考
               </p>
             </div>
             <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
@@ -754,10 +763,11 @@ function doGet(e) {
 
   const reels = [];
 
-  // 1. DATA(ベイト): C列(3)〜AO列(41), 5行目以降（C列=Brand, D列=Model）
+  // 1. DATA(ベイト): C列(3)〜AP列(42), 5行目以降（C列=Brand, D列=Model, E列=BodyType）
   if (baitSheet && baitSheet.getLastRow() >= 5) {
     const numRows = baitSheet.getLastRow() - 4;
-    const values = baitSheet.getRange(5, 3, numRows, 39).getValues();
+    const lastCol = Math.max(baitSheet.getLastColumn(), 42);
+    const values = baitSheet.getRange(5, 3, numRows, lastCol - 2).getValues();
     values.forEach((row, idx) => {
       const brand = String(row[0] || '').trim();
       const model = String(row[1] || '').trim();
@@ -768,28 +778,29 @@ function doGet(e) {
         type: 'bait',
         brand: brand || '不明',
         model: model || '名称未設定',
-        gearRatio: parseNum(row[2]),
-        windingLength: parseNum(row[3]),
-        spoolDia: parseNum(row[4]),
-        spoolWidth: parseNum(row[5]),
-        spoolWeightMain: String(row[6] || '').trim(),
-        spoolWeightSub: String(row[7] || '').trim(),
-        brakeType: String(row[8] || '').trim(),
-        reelWeight: parseNum(row[9]),
-        castWeight: parseNum(row[10]),
-        lineCapacity1: String(row[11] || '').trim(),
-        lineCapacity2: String(row[12] || '').trim(),
-        lineCapacity3: String(row[13] || '').trim(),
-        note: String(row[14] || '').trim(),
+        bodyType: String(row[2] || '').trim(),
+        gearRatio: parseNum(row[3]),
+        windingLength: parseNum(row[4]),
+        spoolDia: parseNum(row[5]),
+        spoolWidth: parseNum(row[6]),
+        spoolWeightMain: String(row[7] || '').trim(),
+        spoolWeightSub: String(row[8] || '').trim(),
+        brakeType: String(row[9] || '').trim(),
+        reelWeight: parseNum(row[10]),
+        castWeight: parseNum(row[11]),
+        lineCapacity1: String(row[12] || '').trim(),
+        lineCapacity2: String(row[13] || '').trim(),
+        lineCapacity3: String(row[14] || '').trim(),
+        note: String(row[15] || '').trim(),
         bearings: {
-          spool:       parseBB(row[15], row[16], row[17]),
-          sideCover:   parseBB(row[18], row[19], row[20]),
-          pinionOuter: parseBB(row[21], row[22], row[23]),
-          clutchCam:   parseBB(row[24], row[25], row[26]),
-          handle:      parseBB(row[27], row[28], row[29]),
-          gearShaft:   parseBB(row[30], row[31], row[32]),
-          wormGear:    parseBB(row[33], row[34], row[35]),
-          wormCover:   parseBB(row[36], row[37], row[38])
+          spool:       parseBB(row[16], row[17], row[18]),
+          sideCover:   parseBB(row[19], row[20], row[21]),
+          pinionOuter: parseBB(row[22], row[23], row[24]),
+          clutchCam:   parseBB(row[25], row[26], row[27]),
+          handle:      parseBB(row[28], row[29], row[30]),
+          gearShaft:   parseBB(row[31], row[32], row[33]),
+          wormGear:    parseBB(row[34], row[35], row[36]),
+          wormCover:   parseBB(row[37], row[38], row[39])
         },
       });
     });
@@ -851,12 +862,12 @@ function parseNum(v) {
   return isNaN(n) ? null : n;
 }
 
-function parseBB(outerVal, innerVal, widthVal) {
-  const outer = parseNum(outerVal);
+function parseBB(innerVal, outerVal, widthVal) {
   const inner = parseNum(innerVal);
+  const outer = parseNum(outerVal);
   const width = parseNum(widthVal);
   if (!outer && !inner && !width) return null;
-  return { outer: outer, inner: inner, width: width };
+  return { inner: inner, outer: outer, width: width };
 }`;
 
     /**
@@ -1142,7 +1153,7 @@ function parseBB(outerVal, innerVal, widthVal) {
     /**
      * 6. 状態管理 & Storage Keys
      */
-    const STORAGE_KEY = 'cdm_reel_spec_db_v3';
+    const STORAGE_KEY = 'cdm_reel_spec_db_v4';
     const GAS_URL_KEY = 'cdm_reel_gas_webapp_url';
     const SYNC_META_KEY = 'cdm_reel_sync_meta';
 
@@ -1248,10 +1259,10 @@ function parseBB(outerVal, innerVal, widthVal) {
 
     function formatBBDim(bb) {
       if (!bb || (!bb.outer && !bb.inner && !bb.width)) return '—';
-      const o = bb.outer ?? '?';
       const i = bb.inner ?? '?';
+      const o = bb.outer ?? '?';
       const w = bb.width ?? '?';
-      return `${o} × ${i} × ${w} mm`;
+      return `${i} × ${o} × ${w} mm`;
     }
 
     function calcMaxWinding(reel) {
@@ -1350,12 +1361,12 @@ function parseBB(outerVal, innerVal, widthVal) {
       return isNaN(n) ? null : n;
     }
 
-    function parseBB(outerVal, innerVal, widthVal) {
-      const outer = parseNum(outerVal);
+    function parseBB(innerVal, outerVal, widthVal) {
       const inner = parseNum(innerVal);
+      const outer = parseNum(outerVal);
       const width = parseNum(widthVal);
       if (!outer && !inner && !width) return null;
-      return { outer, inner, width };
+      return { inner, outer, width };
     }
 
     function parseBaitSheetRows(rows) {
@@ -1372,30 +1383,31 @@ function parseBB(outerVal, innerVal, widthVal) {
           type: 'bait',
           brand: brand || '不明',
           model: model || '名称未設定',
-          gearRatio: parseNum(row[3]),
-          windingLength: parseNum(row[4]),
-          spoolDia: parseNum(row[5]),
-          spoolWidth: parseNum(row[6]),
-          spoolWeightMain: String(row[7] ?? '').trim(),
-          spoolWeightSub: String(row[8] ?? '').trim(),
-          brakeType: String(row[9] ?? '').trim(),
-          reelWeight: parseNum(row[10]),
-          castWeight: parseNum(row[11]),
-          lineCapacity1: String(row[12] ?? '').trim(),
-          lineCapacity2: String(row[13] ?? '').trim(),
-          lineCapacity3: String(row[14] ?? '').trim(),
-          note: String(row[15] ?? '').trim(),
+          bodyType: String(row[3] ?? '').trim(),
+          gearRatio: parseNum(row[4]),
+          windingLength: parseNum(row[5]),
+          spoolDia: parseNum(row[6]),
+          spoolWidth: parseNum(row[7]),
+          spoolWeightMain: String(row[8] ?? '').trim(),
+          spoolWeightSub: String(row[9] ?? '').trim(),
+          brakeType: String(row[10] ?? '').trim(),
+          reelWeight: parseNum(row[11]),
+          castWeight: parseNum(row[12]),
+          lineCapacity1: String(row[13] ?? '').trim(),
+          lineCapacity2: String(row[14] ?? '').trim(),
+          lineCapacity3: String(row[15] ?? '').trim(),
+          note: String(row[16] ?? '').trim(),
           bearings: {
-            spool:       parseBB(row[16], row[17], row[18]),
-            sideCover:   parseBB(row[19], row[20], row[21]),
-            pinionOuter: parseBB(row[22], row[23], row[24]),
-            clutchCam:   parseBB(row[25], row[26], row[27]),
-            handle:      parseBB(row[28], row[29], row[30]),
-            gearShaft:   parseBB(row[31], row[32], row[33]),
-            wormGear:    parseBB(row[34], row[35], row[36]),
-            wormCover:   parseBB(row[37], row[38], row[39])
+            spool:       parseBB(row[17], row[18], row[19]),
+            sideCover:   parseBB(row[20], row[21], row[22]),
+            pinionOuter: parseBB(row[23], row[24], row[25]),
+            clutchCam:   parseBB(row[26], row[27], row[28]),
+            handle:      parseBB(row[29], row[30], row[31]),
+            gearShaft:   parseBB(row[32], row[33], row[34]),
+            wormGear:    parseBB(row[35], row[36], row[37]),
+            wormCover:   parseBB(row[38], row[39], row[40])
           },
-          notes: String(row[40] ?? '').trim()
+          notes: String(row[41] ?? '').trim()
         });
       }
       return result;
@@ -1596,15 +1608,54 @@ function parseBB(outerVal, innerVal, widthVal) {
       );
     }
 
+    function populateBaitTypeFilters(baitReels) {
+      const bodySelect = document.getElementById('bait-body-type-filter');
+      const brakeSelect = document.getElementById('bait-brake-type-filter');
+
+      if (bodySelect) {
+        const prevBody = bodySelect.value;
+        const bodyTypes = [...new Set(
+          baitReels.map(r => String(r.bodyType ?? '').trim()).filter(Boolean)
+        )].sort((a, b) => a.localeCompare(b, 'ja'));
+
+        bodySelect.innerHTML =
+          '<option value="ALL">すべて</option>' +
+          bodyTypes.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+
+        if (prevBody && (prevBody === 'ALL' || bodyTypes.includes(prevBody))) {
+          bodySelect.value = prevBody;
+        }
+      }
+
+      if (brakeSelect) {
+        const prevBrake = brakeSelect.value;
+        const brakeTypes = [...new Set(
+          baitReels.map(r => String(r.brakeType ?? '').trim()).filter(Boolean)
+        )].sort((a, b) => a.localeCompare(b, 'ja'));
+
+        brakeSelect.innerHTML =
+          '<option value="ALL">すべて</option>' +
+          brakeTypes.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+
+        if (prevBrake && (prevBrake === 'ALL' || brakeTypes.includes(prevBrake))) {
+          brakeSelect.value = prevBrake;
+        }
+      }
+    }
+
     function getFilteredBaitReels() {
       const brandVal = document.getElementById('bait-brand-select').value;
       const kw = document.getElementById('bait-keyword').value.trim().toLowerCase();
       const spoolVal = document.getElementById('bait-spool-filter').value;
+      const bodyVal = document.getElementById('bait-body-type-filter')?.value ?? 'ALL';
+      const brakeVal = document.getElementById('bait-brake-type-filter')?.value ?? 'ALL';
 
       return reelsDB.filter(r => {
         if (r.type !== 'bait') return false;
         if (brandVal !== 'ALL' && r.brand !== brandVal) return false;
         if (onlyWithBearings && !hasAnyBearingData(r)) return false;
+
+        // SpoolFilter
         if (spoolVal !== 'ALL') {
           const d = Number(r.spoolDia);
           if (!d) return false;
@@ -1613,8 +1664,19 @@ function parseBB(outerVal, innerVal, widthVal) {
           if (spoolVal === '32' && Math.round(d) !== 32) return false;
           if (spoolVal === '34+' && d < 33.5) return false;
         }
+
+        // BodyType
+        if (bodyVal !== 'ALL' && String(r.bodyType ?? '').trim() !== bodyVal) {
+          return false;
+        }
+
+        // BrakeType
+        if (brakeVal !== 'ALL' && String(r.brakeType ?? '').trim() !== brakeVal) {
+          return false;
+        }
+
         if (kw) {
-          const hay = `${r.brand} ${r.model} ${r.spoolDia || ''}mm ${r.notes || ''} ${r.note || ''}`.toLowerCase();
+          const hay = `${r.brand} ${r.model} ${r.bodyType || ''} ${r.brakeType || ''} ${r.spoolDia || ''}mm ${r.notes || ''} ${r.note || ''}`.toLowerCase();
           if (!hay.includes(kw)) return false;
         }
         return true;
@@ -1636,6 +1698,8 @@ function parseBB(outerVal, innerVal, widthVal) {
       if (prevBrand && (prevBrand === 'ALL' || brands.includes(prevBrand))) {
         brandSelect.value = prevBrand;
       }
+
+      populateBaitTypeFilters(baitReels);
       updateBaitModelDropdown();
     }
 
@@ -1776,7 +1840,13 @@ function parseBB(outerVal, innerVal, widthVal) {
                 <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-bold">${escapeHtml(reel.brand)}</span>
                 <span class="text-xs font-mono text-slate-500">BAITCASTING</span>
               </div>
-              <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">${escapeHtml(reel.model)}</h3>
+              <div class="flex flex-wrap items-center gap-2.5 mt-1">
+                <h3 class="text-xl sm:text-2xl font-bold text-white">${escapeHtml(reel.model)}</h3>
+                ${reel.bodyType && String(reel.bodyType).trim() !== ''
+                  ? `<span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-semibold">${escapeHtml(reel.bodyType)}</span>`
+                  : `<span class="px-2.5 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-500 text-xs font-mono">—</span>`
+                }
+              </div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" id="detail-compare-toggle" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
@@ -1863,14 +1933,14 @@ function parseBB(outerVal, innerVal, widthVal) {
           <div class="bg-slate-900/95 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
             <div class="px-4 sm:px-5 py-3.5 bg-slate-850 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <h4 class="text-xs sm:text-sm font-bold text-white">部位別ベアリング寸法 ＆ 互換メーカー品番自動照合</h4>
-              <span class="text-[11px] text-slate-400">寸法表記: 外径(D) × 内径(d) × 幅(B)</span>
+              <span class="text-[11px] text-slate-400">寸法表記: 内径(d) × 外径(D) × 幅(B)</span>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse">
                 <thead>
                   <tr class="border-b border-slate-800 bg-slate-950/60 text-[11px] font-mono uppercase tracking-wider text-slate-400">
                     <th class="py-3 px-3 sm:px-4">部位コード / 名称</th>
-                    <th class="py-3 px-3 sm:px-4">実測寸法 (外×内×幅)</th>
+                    <th class="py-3 px-3 sm:px-4">実測寸法 (内×外×幅)</th>
                     <th class="py-3 px-3 sm:px-4">JIS呼び番号</th>
                     <th class="py-3 px-3 sm:px-4">NSK (開放 / ZZ)</th>
                     <th class="py-3 px-3 sm:px-4">Minebea (開放 / ZZ)</th>
@@ -1962,6 +2032,8 @@ function parseBB(outerVal, innerVal, widthVal) {
         </th>`).join('');
 
       const metricRows = [
+        { label: 'ボディタイプ', fn: r => r.bodyType || '—' },
+        { label: 'ブレーキタイプ', fn: r => r.brakeType || '—' },
         { label: 'ギア比', fn: r => r.gearRatio ? `${Number(r.gearRatio).toFixed(1)}:1` : '—' },
         { label: '最大巻上長', fn: r => calcMaxWinding(r) !== '—' ? `${calcMaxWinding(r)} cm` : '—' },
         { label: 'スプール径 × 幅', fn: r => `${r.spoolDia || '—'} × ${r.spoolWidth || '—'} mm` },
@@ -2214,10 +2286,11 @@ function parseBB(outerVal, innerVal, widthVal) {
         <!-- ベアリング適合一覧 -->
         <div class="bg-slate-900/95 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
 
-          <div class="px-4 sm:px-5 py-3.5 bg-slate-850 border-b border-slate-800">
+          <div class="px-4 sm:px-5 py-3.5 bg-slate-850 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <h4 class="text-xs sm:text-sm font-bold text-white">
               スピニング 部位別ベアリング適合一覧
             </h4>
+            <span class="text-[11px] text-slate-400">寸法表記: 内径(d) × 外径(D) × 幅(B)</span>
           </div>
 
           <div class="overflow-x-auto">
@@ -2225,7 +2298,7 @@ function parseBB(outerVal, innerVal, widthVal) {
               <thead>
                 <tr class="border-b border-slate-800 bg-slate-950/60 text-[11px] font-mono uppercase tracking-wider text-slate-400">
                   <th class="py-3 px-3 sm:px-4">部位コード / 名称</th>
-                  <th class="py-3 px-3 sm:px-4">実測寸法 (外×内×幅)</th>
+                  <th class="py-3 px-3 sm:px-4">実測寸法 (内×外×幅)</th>
                   <th class="py-3 px-3 sm:px-4">JIS呼び番号</th>
                   <th class="py-3 px-3 sm:px-4">NSK (開放 / ZZ)</th>
                   <th class="py-3 px-3 sm:px-4">Minebea (開放 / ZZ)</th>
@@ -2432,6 +2505,8 @@ function parseBB(outerVal, innerVal, widthVal) {
         updateBaitModelDropdown();
       });
       document.getElementById('bait-keyword').addEventListener('input', updateBaitModelDropdown);
+      document.getElementById('bait-body-type-filter').addEventListener('change', updateBaitModelDropdown);
+      document.getElementById('bait-brake-type-filter').addEventListener('change', updateBaitModelDropdown);
       document.getElementById('bait-spool-filter').addEventListener('change', (e) => {
         const val = e.target.value;
         document.querySelectorAll('.spool-chip').forEach(chip => {
@@ -2471,6 +2546,8 @@ function parseBB(outerVal, innerVal, widthVal) {
         document.getElementById('bait-brand-select').value = 'ALL';
         document.getElementById('bait-keyword').value = '';
         document.getElementById('bait-spool-filter').value = 'ALL';
+        document.getElementById('bait-body-type-filter').value = 'ALL';
+        document.getElementById('bait-brake-type-filter').value = 'ALL';
         onlyWithBearings = false;
         document.querySelectorAll('.spool-chip').forEach(c => {
           const isAll = c.getAttribute('data-spool-chip') === 'ALL';
@@ -2616,7 +2693,7 @@ function parseBB(outerVal, innerVal, widthVal) {
 
       document.getElementById('export-csv-btn').addEventListener('click', () => {
         if (!isSyncUnlocked) return;
-        const headers = ['type', 'brand', 'model', 'gearRatio', 'windingLength', 'spoolDia', 'spoolWidth', 'spoolWeightMain', 'spoolWeightSub', 'brakeType', 'reelWeight', 'castWeight', 'lineCapacity1', 'lineCapacity2', 'lineCapacity3', 'notes'];
+        const headers = ['type', 'brand', 'model', 'bodyType', 'gearRatio', 'windingLength', 'spoolDia', 'spoolWidth', 'spoolWeightMain', 'spoolWeightSub', 'brakeType', 'reelWeight', 'castWeight', 'lineCapacity1', 'lineCapacity2', 'lineCapacity3', 'notes'];
         const csvLines = [headers.join(',')].concat(
           reelsDB.map(r => headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','))
         );
