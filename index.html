@@ -40,6 +40,17 @@
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Bearing lookup: sticky top header row + sticky first dimension column */
+    .bearing-lookup-scroll { position: relative; overscroll-behavior: contain; }
+    .bearing-lookup-table { border-collapse: separate; border-spacing: 0; }
+    .bearing-lookup-table thead th { position: sticky; top: 0; z-index: 20; background: #020617; box-shadow: 0 1px 0 rgba(51,65,85,.75); }
+    .bearing-lookup-table thead th:first-child { left: 0; z-index: 30; min-width: 155px; }
+    .bearing-lookup-table tbody td:first-child { position: sticky; left: 0; z-index: 10; background: #0f172a; box-shadow: 1px 0 0 rgba(51,65,85,.65); }
+    @media (max-width: 640px) {
+      .bearing-lookup-table thead th:first-child, .bearing-lookup-table tbody td:first-child { min-width: 145px; }
+      .bearing-lookup-table thead th { white-space: normal; line-height: 1.35; }
+    }
+
     /* 候補機種の横スクロール案内はPCのマウス操作環境のみ表示 */
     .bait-scroll-hint { display: none; }
     @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
@@ -457,17 +468,17 @@
           <span class="text-xs sm:text-sm font-semibold text-slate-200">適合ベアリング規格一覧</span>
           <span class="text-xs font-mono text-cyan-400">該当: <strong id="bb-result-count">0</strong> 件</span>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
+        <div class="bearing-lookup-scroll overflow-auto max-h-[72vh]">
+          <table class="bearing-lookup-table w-full min-w-[1050px] text-left border-collapse">
             <thead>
-              <tr class="border-b border-slate-800 bg-slate-950/60 text-sm font-mono uppercase tracking-wider text-slate-400">
-                <th class="py-3 px-3 sm:px-4">寸法 (内×外×幅)</th>
-                <th class="py-3 px-3 sm:px-4">JIS呼び記号</th>
-                <th class="py-3 px-3 sm:px-4">NMB呼び記号 (開放 / ZZ)</th>
-                <th class="py-3 px-3 sm:px-4">NSK (開放 / ZZ)</th>
-                <th class="py-3 px-3 sm:px-4">Minebea NMB (開放 / ZZ)</th>
-                <th class="py-3 px-3 sm:px-4">NTN (開放 / ZZ)</th>
-                <th class="py-3 px-3 sm:px-4">主な使用箇所・備考</th>
+              <tr class="border-b border-slate-800 bg-slate-950 text-sm font-mono uppercase tracking-wider text-slate-400">
+                <th class="bearing-lookup-sticky-corner py-3 px-3 sm:px-4 sticky z-30 bg-slate-950" style="top:0">寸法 (内×外×幅)</th>
+                <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950" style="top:0">JIS呼び記号</th>
+                <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950" style="top:0">NMB呼び記号 (開放 / ZZ)</th>
+                <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950" style="top:0">NSK (開放 / ZZ)</th>
+                <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950" style="top:0">Minebea NMB (開放 / ZZ)</th>
+                <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950" style="top:0">NTN (開放 / ZZ)</th>
+                <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950" style="top:0">主な使用箇所・備考</th>
               </tr>
             </thead>
             <tbody id="bb-table-body" class="divide-y divide-slate-800/70 text-xs sm:text-sm"></tbody>
@@ -2194,7 +2205,7 @@ const BEARING_STANDARDS = [{"d":1.0,"D":3.0,"B":1.0,"nskOpen":"681","nmbOpen":"L
 
         tbody.innerHTML = matches.map(b => `
           <tr class="hover:bg-slate-850/70 transition-colors">
-            <td class="py-3 px-3 sm:px-4 font-mono font-bold text-white whitespace-nowrap"><div class="inline-flex flex-col gap-0.5"><span class="text-base">${b.d} × ${b.D} × ${b.B}</span><span class="text-xs text-slate-500 font-normal">内径 × 外径 × 幅 (mm)</span></div></td>
+            <td class="bearing-lookup-sticky-left py-3 px-3 sm:px-4 font-mono font-bold text-white whitespace-nowrap"><div class="inline-flex flex-col gap-0.5"><span class="text-base">${b.d} × ${b.D} × ${b.B}</span><span class="text-xs text-slate-500 font-normal">内径 × 外径 × 幅 (mm)</span></div></td>
             <td class="py-3 px-3 sm:px-4 font-mono whitespace-nowrap"><div class="flex flex-col gap-1"><span class="text-xs text-slate-500">開放</span><span class="inline-flex w-fit px-2 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-200 font-semibold">${escapeHtml(b.jisOpen || '—')}</span><span class="text-xs text-slate-500 mt-1">シールド</span><span class="inline-flex w-fit px-2 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-200 font-semibold">${escapeHtml(b.jisZZ || '—')}</span></div></td>
             <td class="py-3 px-3 sm:px-4 font-mono text-slate-200 whitespace-nowrap"><div class="flex flex-col gap-1"><span class="text-xs text-slate-500">開放</span><span class="inline-flex w-fit px-2 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">${escapeHtml(b.nmbSymOpen || '—')}</span><span class="text-xs text-slate-500 mt-1">シールド</span><span class="inline-flex w-fit px-2 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">${escapeHtml(b.nmbSymZZ || '—')}</span></div></td>
             <td class="py-3 px-3 sm:px-4 font-mono text-slate-200 whitespace-nowrap"><div class="flex flex-col gap-1"><span class="text-xs text-slate-500">開放</span><span>${escapeHtml(b.nskOpen || '—')}</span><span class="text-xs text-slate-500 mt-1">シールド</span><span class="text-cyan-300 font-semibold">${escapeHtml(b.nskZZ || '—')}</span></div></td>
@@ -2568,6 +2579,15 @@ const BEARING_STANDARDS = [{"d":1.0,"D":3.0,"B":1.0,"nskOpen":"681","nmbOpen":"L
           showToast('初期プリセットデータにリセットしました', 'info');
         });
       });
+
+      // Keep the bearing lookup column headings pinned below the main sticky header.
+      const updateStickyBearingHeaderOffset = () => {
+        const appHeader = document.querySelector('header.sticky');
+        const headerHeight = appHeader ? Math.ceil(appHeader.getBoundingClientRect().height) : 0;
+        document.documentElement.style.setProperty('--sticky-header-offset', `${headerHeight}px`);
+      };
+      updateStickyBearingHeaderOffset();
+      window.addEventListener('resize', updateStickyBearingHeaderOffset, { passive: true });
 
       syncFromGasApi(DEFAULT_GAS_API_URL, true);
 
