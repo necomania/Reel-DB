@@ -311,14 +311,14 @@
             </div>
           </div>
           <div class="flex flex-col gap-2.5 pl-1">
-            <div class="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-3">
-              <span class="text-sm font-mono text-slate-500 w-24 shrink-0 pt-1">BodyType:</span>
-              <div id="bait-body-filter-chips" class="flex flex-wrap gap-1.5"></div>
+            <div class="flex flex-wrap items-start gap-x-1.5 sm:gap-x-3 gap-y-1.5">
+              <span class="text-sm font-mono text-slate-500 w-auto sm:w-24 shrink-0 pt-1">BodyType:</span>
+              <div id="bait-body-filter-chips" class="contents"></div>
               <select id="bait-body-filter" class="hidden"><option value="ALL">すべて</option></select>
             </div>
-            <div class="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-3">
-              <span class="text-sm font-mono text-slate-500 w-24 shrink-0 pt-1">BrakeType:</span>
-              <div id="bait-brake-filter-chips" class="flex flex-wrap gap-1.5"></div>
+            <div class="flex flex-wrap items-start gap-x-1.5 sm:gap-x-3 gap-y-1.5">
+              <span class="text-sm font-mono text-slate-500 w-auto sm:w-24 shrink-0 pt-1">BrakeType:</span>
+              <div id="bait-brake-filter-chips" class="contents"></div>
               <select id="bait-brake-filter" class="hidden"><option value="ALL">すべて</option></select>
             </div>
           </div>
@@ -411,7 +411,7 @@
               <span class="w-2 h-5 bg-cyan-400 rounded-full inline-block"></span>
               ミニチュアベアリング 寸法逆引き検索
             </h2>
-            <p class="text-xs text-slate-400 mt-0.5">寸法・JIS／NMB呼び記号・メーカー品番で検索（開放／シールド切替対応）</p>
+            <p class="text-xs text-slate-400 mt-0.5">寸法・JIS／NMB呼び記号・メーカー品番で検索（オープン／シールド切替対応）</p>
           </div>
           <button id="bb-reset-btn" class="self-start sm:self-auto px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-medium transition-colors">条件をリセット</button>
         </div>
@@ -438,7 +438,7 @@
           <div>
             <label for="bb-type-select" class="block text-xs font-semibold text-violet-400 mb-1.5">種類</label>
             <select id="bb-type-select" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-violet-400">
-              <option value="all">開放・シールド両方</option><option value="open">開放型</option><option value="zz">シールド（ZZ）</option>
+              <option value="all">オープン・シールド両方</option><option value="open">オープン型</option><option value="zz">シールド（ZZ）</option>
             </select>
           </div>
           <div>
@@ -470,17 +470,39 @@
         </div>
         <div class="bearing-lookup-scroll overflow-auto max-h-[72vh]">
           <table class="bearing-lookup-table w-full min-w-[1050px] text-left border-collapse">
-            <thead>
-              <tr class="border-b border-slate-800 bg-slate-950 text-sm font-mono uppercase tracking-wider text-slate-400">
-                <th class="bearing-lookup-sticky-corner py-3 px-3 sm:px-4 sticky z-30 bg-slate-950" style="top:0">寸法 (内×外×幅)</th>
-                <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950" style="top:0">JIS呼び記号</th>
-                <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950" style="top:0">NMB呼び記号 (開放 / ZZ)</th>
-                <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950" style="top:0">NSK (開放 / ZZ)</th>
-                <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950" style="top:0">Minebea NMB (開放 / ZZ)</th>
-                <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950" style="top:0">NTN (開放 / ZZ)</th>
-                <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950" style="top:0">主な使用箇所・備考</th>
-              </tr>
-            </thead>
+
+<thead>
+  <tr class="border-b border-slate-800 bg-slate-950 text-sm font-mono uppercase tracking-wider">
+    <th class="bearing-lookup-sticky-corner py-3 px-3 sm:px-4 sticky z-30 bg-slate-950 text-slate-400" style="top:0">
+      寸法 (内×外×幅)
+    </th>
+
+    <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950 text-pink-300" style="top:0">
+      JIS呼び記号
+    </th>
+
+    <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950 text-cyan-300" style="top:0">
+      NMB呼び記号
+    </th>
+
+    <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950 text-orange-300" style="top:0">
+      NSK
+    </th>
+
+    <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950 text-emerald-300" style="top:0">
+      Minebea NMB
+    </th>
+
+    <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950 text-red-300" style="top:0">
+      NTN
+    </th>
+
+    <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950 text-slate-400" style="top:0">
+      主な使用箇所・備考
+    </th>
+  </tr>
+</thead>
+
             <tbody id="bb-table-body" class="divide-y divide-slate-800/70 text-xs sm:text-sm"></tbody>
           </table>
         </div>
@@ -766,8 +788,15 @@
   <footer class="border-t border-slate-800/80 bg-slate-950 py-5 mt-8">
     <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <p>中華リールスペック表 (仮) Web Database &mdash; Private Google Sheets Sync & Bearing Cross-Reference</p>
-      <p class="font-mono">LocalStorage Cached &bull; Zero Public Sheet Exposure</p>
+      	<p class="mt-3 text-center text-[11px] font-mono tracking-wider text-slate-600">
+      Created by <span class="text-slate-400">necomania</span>
+    </p>
+	<p class="font-mono">LocalStorage Cached &bull; Zero Public Sheet Exposure</p>
+	<p class="mt-3 text-center text-[11px] font-mono tracking-wider text-slate-600">
+      Created by <span class="text-slate-400">necomania</span>
+    </p>
     </div>
+
   </footer>
 
   <!-- ===================================================================== -->
@@ -898,11 +927,138 @@ function parseBB(innerVal, outerVal, widthVal) {
   return { outer: outer, inner: inner, width: width };
 }`;
 
-    /**
-     * 2. ミニチュアベアリング規格データベース
-     */
-const BEARING_STANDARDS = [{"d":1.0,"D":3.0,"B":1.0,"nskOpen":"681","nmbOpen":"L-310","ntnOpen":"681","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-310","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":1.0,"D":3.0,"B":1.5,"nskOpen":"MR 31","nmbOpen":"L-310W51","ntnOpen":"","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":1.0,"D":4.0,"B":1.6,"nskOpen":"691","nmbOpen":"R-410","ntnOpen":"691","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"R-410","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":1.0,"D":4.0,"B":2.3,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":1.2,"D":4.0,"B":1.8,"nskOpen":"MR 41X","nmbOpen":"R-412","ntnOpen":"BC 1.2-4","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"R-412","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":1.2,"D":4.0,"B":2.5,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":1.5,"D":4.0,"B":1.2,"nskOpen":"681X","nmbOpen":"L-415","ntnOpen":"68/1.5","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-415","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":1.5,"D":4.0,"B":1.8,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":1.5,"D":4.0,"B":2.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"681XZZ","nmbZZ":"L-415ZZ","ntnZZ":"W68/1.5SSA","nmbSymOpen":"","nmbSymZZ":"L-415X5ZZ","jisOpen":"","jisZZ":"","note":""},{"d":1.5,"D":4.0,"B":2.5,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"","nmbZZ":"L-415ZZW52","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":1.5,"D":5.0,"B":2.0,"nskOpen":"691X","nmbOpen":"R-515","ntnOpen":"","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"R-515","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":1.5,"D":5.0,"B":2.5,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"","nmbZZ":"R-515ZZY52","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":1.5,"D":5.0,"B":2.6,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"691XZZ","nmbZZ":"R-515ZZ","ntnZZ":"W69/1.5SSA","nmbSymOpen":"","nmbSymZZ":"R-515ZZ","jisOpen":"","jisZZ":"","note":""},{"d":1.5,"D":6.0,"B":2.5,"nskOpen":"601X","nmbOpen":"R-615","ntnOpen":"60/1.5","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"R-615","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":1.5,"D":6.0,"B":3.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"601XZZ","nmbZZ":"R-615ZZ","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"R-615ZZ","jisOpen":"","jisZZ":"","note":""},{"d":2.0,"D":4.0,"B":1.2,"nskOpen":"","nmbOpen":"","ntnOpen":"672","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":2.0,"D":4.0,"B":2.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"","nmbZZ":"","ntnZZ":"672ZZ","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":2.0,"D":5.0,"B":1.5,"nskOpen":"682","nmbOpen":"L-520","ntnOpen":"682","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-520","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":2.0,"D":5.0,"B":2.0,"nskOpen":"MR 52","nmbOpen":"L-520W02","ntnOpen":"BC2-5","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":2.0,"D":5.0,"B":2.3,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"682ZZ","nmbZZ":"L-520ZZ","ntnZZ":"W682SSA","nmbSymOpen":"","nmbSymZZ":"L-520ZZ","jisOpen":"","jisZZ":"","note":""},{"d":2.0,"D":5.0,"B":2.5,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"MR 52ZZ","nmbZZ":"L-520ZZW52","ntnZZ":"WBC2-5SSA","nmbSymOpen":"L-520W52","nmbSymZZ":"L-520ZZW52","jisOpen":"","jisZZ":"","note":""},{"d":2.0,"D":6.0,"B":2.3,"nskOpen":"692","nmbOpen":"R-620","ntnOpen":"692","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"R-620","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":2.0,"D":6.0,"B":2.5,"nskOpen":"MR 62","nmbOpen":"R-620W52","ntnOpen":"BC2-6","nskZZ":"MR 62ZZ","nmbZZ":"R-620ZZY52","ntnZZ":"","nmbSymOpen":"R-620W52","nmbSymZZ":"R-620ZZY52","jisOpen":"","jisZZ":"","note":""},{"d":2.0,"D":6.0,"B":3.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"692ZZ","nmbZZ":"R-620ZZ","ntnZZ":"W692SSA","nmbSymOpen":"","nmbSymZZ":"R-620ZZ","jisOpen":"","jisZZ":"","note":""},{"d":2.0,"D":7.0,"B":2.5,"nskOpen":"MR72","nmbOpen":"R-720Y52","ntnOpen":"BC2-7","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":2.0,"D":7.0,"B":2.8,"nskOpen":"602","nmbOpen":"R-720","ntnOpen":"602","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"R-720","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":2.0,"D":7.0,"B":3.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"MR 72ZZ","nmbZZ":"R-720ZZY03","ntnZZ":"WBC2-7ZZ","nmbSymOpen":"","nmbSymZZ":"R-720ZZY03","jisOpen":"","jisZZ":"","note":""},{"d":2.0,"D":7.0,"B":3.5,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"602ZZ","nmbZZ":"R-720ZZ","ntnZZ":"W602ZZA","nmbSymOpen":"","nmbSymZZ":"R-720ZZ","jisOpen":"","jisZZ":"","note":""},{"d":2.5,"D":5.0,"B":1.5,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":2.5,"D":5.0,"B":2.3,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":2.5,"D":6.0,"B":1.8,"nskOpen":"682X","nmbOpen":"L-625","ntnOpen":"68/2.5","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-625","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":2.5,"D":6.0,"B":2.5,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":2.5,"D":6.0,"B":2.6,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"682XZZ","nmbZZ":"L-625ZZ","ntnZZ":"W68/2.5ZZA","nmbSymOpen":"","nmbSymZZ":"L-625ZZ","jisOpen":"","jisZZ":"","note":""},{"d":2.5,"D":6.0,"B":3.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":2.5,"D":7.0,"B":2.5,"nskOpen":"692X","nmbOpen":"R-725","ntnOpen":"69/2.5","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"R-725","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":2.5,"D":7.0,"B":3.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"","nmbZZ":"R-725ZZY03","ntnZZ":"WBC2.5-7ZZA","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":2.5,"D":7.0,"B":3.5,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"692XZZ","nmbZZ":"R-725ZZ","ntnZZ":"W69/2.5SSA","nmbSymOpen":"","nmbSymZZ":"R-725ZZ","jisOpen":"","jisZZ":"","note":""},{"d":2.5,"D":8.0,"B":2.5,"nskOpen":"MR 82X","nmbOpen":"R-825Y52","ntnOpen":"BC2.5-8","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":2.5,"D":8.0,"B":2.8,"nskOpen":"602X","nmbOpen":"R-825","ntnOpen":"60/2.5","nskZZ":"MR82XZZ","nmbZZ":"R-825ZZY82","ntnZZ":"WBC2.5-8ZZA","nmbSymOpen":"R-825","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":2.5,"D":8.0,"B":4.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"602XZZ","nmbZZ":"R-825ZZ","ntnZZ":"W60/2.5ZZA","nmbSymOpen":"","nmbSymZZ":"R-825ZZ","jisOpen":"","jisZZ":"","note":""},{"d":3.0,"D":6.0,"B":2.0,"nskOpen":"MR 63","nmbOpen":"L-630","ntnOpen":"673","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-630","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":3.0,"D":6.0,"B":2.5,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"MR 63ZZ","nmbZZ":"L-630ZZ","ntnZZ":"WA673SSA","nmbSymOpen":"","nmbSymZZ":"L-630ZZ","jisOpen":"","jisZZ":"","note":""},{"d":3.0,"D":7.0,"B":2.0,"nskOpen":"683","nmbOpen":"L-730","ntnOpen":"683","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-730","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":3.0,"D":7.0,"B":3.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"683ZZ","nmbZZ":"L-730ZZ","ntnZZ":"W683ZZA","nmbSymOpen":"","nmbSymZZ":"L-730ZZ","jisOpen":"","jisZZ":"","note":""},{"d":3.0,"D":8.0,"B":2.5,"nskOpen":"MR 83","nmbOpen":"R-830Y52","ntnOpen":"BC3-8","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":3.0,"D":8.0,"B":3.0,"nskOpen":"693","nmbOpen":"R-830","ntnOpen":"693","nskZZ":"","nmbZZ":"R-830ZZY03","ntnZZ":"","nmbSymOpen":"R-830","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":3.0,"D":8.0,"B":3.5,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":3.0,"D":8.0,"B":4.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"693ZZ","nmbZZ":"R-830ZZ","ntnZZ":"W693ZZ","nmbSymOpen":"","nmbSymZZ":"R-830ZZ","jisOpen":"","jisZZ":"","note":""},{"d":3.0,"D":9.0,"B":2.5,"nskOpen":"MR 93","nmbOpen":"R-930Y52","ntnOpen":"BC3-9","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"R-930Y52","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":3.0,"D":9.0,"B":3.0,"nskOpen":"603","nmbOpen":"R-930","ntnOpen":"603","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"R-930","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":3.0,"D":9.0,"B":4.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"MR 93ZZ","nmbZZ":"R-930ZZY04","ntnZZ":"WBC3-9ZZA","nmbSymOpen":"","nmbSymZZ":"R-930ZZY04","jisOpen":"","jisZZ":"","note":""},{"d":3.0,"D":9.0,"B":5.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"603ZZ","nmbZZ":"R-930ZZ","ntnZZ":"W603ZZA","nmbSymOpen":"","nmbSymZZ":"R-930ZZ","jisOpen":"","jisZZ":"","note":""},{"d":3.0,"D":10.0,"B":3.5,"nskOpen":"","nmbOpen":"R-1030Y53","ntnOpen":"","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":3.0,"D":10.0,"B":4.0,"nskOpen":"623","nmbOpen":"R-1030","ntnOpen":"623","nskZZ":"623ZZ","nmbZZ":"R-1030ZZ","ntnZZ":"623ZZA","nmbSymOpen":"R-1030","nmbSymZZ":"R-1030ZZ","jisOpen":"","jisZZ":"","note":""},{"d":3.0,"D":13.0,"B":5.0,"nskOpen":"633","nmbOpen":"","ntnOpen":"633","nskZZ":"633ZZ","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":4.0,"D":7.0,"B":2.0,"nskOpen":"MR 74","nmbOpen":"L-740","ntnOpen":"674","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-740","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":4.0,"D":7.0,"B":2.5,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"MR 74ZZ","nmbZZ":"L-740ZZ","ntnZZ":"WA674SSA","nmbSymOpen":"","nmbSymZZ":"L-740ZZ","jisOpen":"","jisZZ":"","note":""},{"d":4.0,"D":8.0,"B":2.0,"nskOpen":"MR 84","nmbOpen":"L-840","ntnOpen":"BC4-8","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-840","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":4.0,"D":8.0,"B":3.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"MR 84ZZ","nmbZZ":"L-840ZZ","ntnZZ":"WBC4-8ZZ","nmbSymOpen":"","nmbSymZZ":"L-840ZZ","jisOpen":"","jisZZ":"","note":""},{"d":4.0,"D":9.0,"B":2.5,"nskOpen":"684","nmbOpen":"L-940","ntnOpen":"684","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-940","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":4.0,"D":9.0,"B":4.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"684ZZ","nmbZZ":"L-940ZZ","ntnZZ":"W684ZZ","nmbSymOpen":"","nmbSymZZ":"L-940ZZ","jisOpen":"","jisZZ":"","note":""},{"d":4.0,"D":10.0,"B":3.0,"nskOpen":"MR 104","nmbOpen":"L-1040","ntnOpen":"BC4-10","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-1040X2","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":4.0,"D":10.0,"B":4.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"MR 104ZZ","nmbZZ":"L-1040ZZ","ntnZZ":"WBC4-10ZZ","nmbSymOpen":"","nmbSymZZ":"L-1040X2ZZ","jisOpen":"","jisZZ":"","note":""},{"d":4.0,"D":11.0,"B":3.5,"nskOpen":"","nmbOpen":"R-1140Y53","ntnOpen":"","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":4.0,"D":11.0,"B":4.0,"nskOpen":"694","nmbOpen":"R-1140","ntnOpen":"694","nskZZ":"694ZZ","nmbZZ":"R-1140ZZ","ntnZZ":"694ZZ","nmbSymOpen":"R-1140","nmbSymZZ":"R-1140ZZ","jisOpen":"","jisZZ":"","note":""},{"d":4.0,"D":12.0,"B":4.0,"nskOpen":"604","nmbOpen":"R-1240","ntnOpen":"604","nskZZ":"604ZZ","nmbZZ":"R-1240ZZ","ntnZZ":"604ZZ","nmbSymOpen":"R-1240","nmbSymZZ":"R-1240KK1","jisOpen":"","jisZZ":"","note":""},{"d":4.0,"D":13.0,"B":5.0,"nskOpen":"624","nmbOpen":"R-1340","ntnOpen":"624","nskZZ":"624ZZ","nmbZZ":"R-1340ZZ","ntnZZ":"624ZZ","nmbSymOpen":"R-1340","nmbSymZZ":"R-1340KK","jisOpen":"","jisZZ":"","note":""},{"d":4.0,"D":16.0,"B":5.0,"nskOpen":"634","nmbOpen":"R-1640","ntnOpen":"634","nskZZ":"634ZZ","nmbZZ":"R-1640ZZ","ntnZZ":"634ZZ","nmbSymOpen":"R-1640","nmbSymZZ":"R-1640HH","jisOpen":"","jisZZ":"","note":""},{"d":5.0,"D":8.0,"B":2.0,"nskOpen":"MR 85","nmbOpen":"L-850","ntnOpen":"675","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-850","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":5.0,"D":8.0,"B":2.5,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"MR 85ZZ","nmbZZ":"L-850ZZ","ntnZZ":"WA675ZZ","nmbSymOpen":"","nmbSymZZ":"L-850ZZ","jisOpen":"","jisZZ":"","note":""},{"d":5.0,"D":9.0,"B":2.5,"nskOpen":"MR 95","nmbOpen":"L-950","ntnOpen":"BC5-9","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-950","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":5.0,"D":9.0,"B":3.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"MR 95ZZ","nmbZZ":"L-950ZZ","ntnZZ":"WBC5-9ZZA","nmbSymOpen":"","nmbSymZZ":"L-950ZZ","jisOpen":"","jisZZ":"","note":""},{"d":5.0,"D":10.0,"B":3.0,"nskOpen":"MR 105","nmbOpen":"L-1050","ntnOpen":"BC5-10","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-1050","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":5.0,"D":10.0,"B":4.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"MR 105ZZ","nmbZZ":"L-1050ZZ","ntnZZ":"WBC5-10ZZ","nmbSymOpen":"","nmbSymZZ":"L-1050ZZ","jisOpen":"","jisZZ":"","note":""},{"d":5.0,"D":11.0,"B":3.0,"nskOpen":"685","nmbOpen":"L-1150","ntnOpen":"685","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-1150","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":5.0,"D":11.0,"B":4.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"","nmbZZ":"L-1150ZZY04","ntnZZ":"WBC5-11ZZ","nmbSymOpen":"","nmbSymZZ":"L-1150ZZY04","jisOpen":"","jisZZ":"","note":""},{"d":5.0,"D":11.0,"B":5.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"685ZZ","nmbZZ":"L-1150ZZ","ntnZZ":"W685ZZA","nmbSymOpen":"","nmbSymZZ":"L-1150ZZ","jisOpen":"","jisZZ":"","note":""},{"d":5.0,"D":13.0,"B":4.0,"nskOpen":"695","nmbOpen":"R-1350","ntnOpen":"695","nskZZ":"695ZZ","nmbZZ":"R-1350ZZ","ntnZZ":"695ZZ","nmbSymOpen":"R-1350","nmbSymZZ":"R-1350ZZ","jisOpen":"","jisZZ":"","note":""},{"d":5.0,"D":13.0,"B":5.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"","nmbZZ":"R-1350ZZW05","ntnZZ":"WBC5-13ZZ","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":5.0,"D":14.0,"B":5.0,"nskOpen":"605","nmbOpen":"R-1450","ntnOpen":"605","nskZZ":"605ZZ","nmbZZ":"R-1450ZZ","ntnZZ":"605ZZ","nmbSymOpen":"R-1450","nmbSymZZ":"R-1450ZZ","jisOpen":"","jisZZ":"","note":""},{"d":5.0,"D":16.0,"B":5.0,"nskOpen":"625","nmbOpen":"R-1650","ntnOpen":"625","nskZZ":"625ZZ","nmbZZ":"R-1650ZZ","ntnZZ":"625ZZ","nmbSymOpen":"R-1650","nmbSymZZ":"R-1650HH","jisOpen":"","jisZZ":"","note":""},{"d":5.0,"D":19.0,"B":6.0,"nskOpen":"635","nmbOpen":"R-1950","ntnOpen":"635","nskZZ":"635ZZ","nmbZZ":"R-1950ZZ","ntnZZ":"635ZZ","nmbSymOpen":"R-1950","nmbSymZZ":"R-1950ZZ","jisOpen":"635","jisZZ":"635ZZ","note":""},{"d":6.0,"D":10.0,"B":2.5,"nskOpen":"MR 106","nmbOpen":"L-1060","ntnOpen":"676","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-1060","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":6.0,"D":10.0,"B":3.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"MR 106ZZ","nmbZZ":"L-1060ZZ","ntnZZ":"WA676ZZ","nmbSymOpen":"","nmbSymZZ":"L-1060ZZ","jisOpen":"","jisZZ":"","note":""},{"d":6.0,"D":12.0,"B":3.0,"nskOpen":"MR 126","nmbOpen":"L-1260","ntnOpen":"BC6-12","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-1260","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":6.0,"D":12.0,"B":4.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"MR 126ZZ","nmbZZ":"L-1260ZZ","ntnZZ":"WBC6-12ZZA","nmbSymOpen":"","nmbSymZZ":"L-1260ZZ","jisOpen":"","jisZZ":"","note":""},{"d":6.0,"D":13.0,"B":3.5,"nskOpen":"686","nmbOpen":"L-1360","ntnOpen":"686","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-1360","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":6.0,"D":13.0,"B":5.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"686ZZ","nmbZZ":"L-1360ZZ","ntnZZ":"W686ZZ","nmbSymOpen":"","nmbSymZZ":"L-1360ZZ","jisOpen":"","jisZZ":"","note":""},{"d":6.0,"D":15.0,"B":5.0,"nskOpen":"696","nmbOpen":"R-1560","ntnOpen":"696","nskZZ":"696ZZ","nmbZZ":"R-1560ZZ","ntnZZ":"696ZZ","nmbSymOpen":"R-1560X2","nmbSymZZ":"R-1560X13KK","jisOpen":"","jisZZ":"","note":""},{"d":6.0,"D":16.0,"B":5.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":6.0,"D":16.0,"B":6.0,"nskOpen":"","nmbOpen":"","ntnOpen":"BC6-16","nskZZ":"","nmbZZ":"","ntnZZ":"BC6-16ZZ","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":6.0,"D":17.0,"B":6.0,"nskOpen":"606","nmbOpen":"R-1760","ntnOpen":"606","nskZZ":"606ZZ","nmbZZ":"R-1760ZZ","ntnZZ":"606ZZ","nmbSymOpen":"R-1760X2","nmbSymZZ":"R-1760X2ZZ","jisOpen":"","jisZZ":"","note":""},{"d":6.0,"D":19.0,"B":6.0,"nskOpen":"626","nmbOpen":"R-1960","ntnOpen":"626","nskZZ":"626ZZ","nmbZZ":"R-1960ZZ","ntnZZ":"626ZZ","nmbSymOpen":"R-1960","nmbSymZZ":"R-1960ZZ","jisOpen":"626","jisZZ":"626ZZ","note":""},{"d":6.0,"D":22.0,"B":7.0,"nskOpen":"636","nmbOpen":"","ntnOpen":"","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":7.0,"D":11.0,"B":2.5,"nskOpen":"MR 117","nmbOpen":"L-1170","ntnOpen":"677","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-1170","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":7.0,"D":11.0,"B":3.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"MR 117ZZ","nmbZZ":"L-1170ZZ","ntnZZ":"WA677ZZ","nmbSymOpen":"","nmbSymZZ":"L-1170ZZ","jisOpen":"","jisZZ":"","note":""},{"d":7.0,"D":13.0,"B":3.0,"nskOpen":"MR 137","nmbOpen":"L-1370","ntnOpen":"BC7-13","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-1370","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":7.0,"D":13.0,"B":4.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"MR 137ZZ","nmbZZ":"L-1370ZZ","ntnZZ":"WBC7-13ZZA","nmbSymOpen":"","nmbSymZZ":"L-1370ZZ","jisOpen":"","jisZZ":"","note":""},{"d":7.0,"D":14.0,"B":3.5,"nskOpen":"687","nmbOpen":"L-1470","ntnOpen":"687","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-1470","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":7.0,"D":14.0,"B":5.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"687ZZ","nmbZZ":"L-1470ZZ","ntnZZ":"W687ZZ","nmbSymOpen":"","nmbSymZZ":"L-1470KK","jisOpen":"","jisZZ":"","note":""},{"d":7.0,"D":17.0,"B":5.0,"nskOpen":"697","nmbOpen":"","ntnOpen":"697","nskZZ":"697ZZ","nmbZZ":"","ntnZZ":"697ZZ","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":7.0,"D":19.0,"B":6.0,"nskOpen":"607","nmbOpen":"R-1970","ntnOpen":"607","nskZZ":"607ZZ","nmbZZ":"R-1970ZZ","ntnZZ":"607ZZ","nmbSymOpen":"R-1970","nmbSymZZ":"R-1970ZZ","jisOpen":"607","jisZZ":"607ZZ","note":""},{"d":7.0,"D":22.0,"B":7.0,"nskOpen":"627","nmbOpen":"R-2270","ntnOpen":"627","nskZZ":"627ZZ","nmbZZ":"R-2270ZZ","ntnZZ":"627ZZ","nmbSymOpen":"R-2270","nmbSymZZ":"R-2270HH","jisOpen":"627","jisZZ":"627ZZ","note":""},{"d":7.0,"D":26.0,"B":9.0,"nskOpen":"637","nmbOpen":"","ntnOpen":"637","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":8.0,"D":12.0,"B":2.5,"nskOpen":"MR 128","nmbOpen":"L-1280","ntnOpen":"678","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-1280","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":8.0,"D":12.0,"B":3.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":8.0,"D":12.0,"B":3.5,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"MR 128ZZ","nmbZZ":"L-1280ZZ","ntnZZ":"W678ZZ","nmbSymOpen":"","nmbSymZZ":"L-1280ZZ","jisOpen":"","jisZZ":"","note":""},{"d":8.0,"D":14.0,"B":3.5,"nskOpen":"MR 148","nmbOpen":"L-1480","ntnOpen":"BC8-14","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-1480","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":8.0,"D":14.0,"B":4.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"MR 148ZZ","nmbZZ":"L-1480ZZ","ntnZZ":"WBC8-14ZZ","nmbSymOpen":"","nmbSymZZ":"L-1480ZZ","jisOpen":"","jisZZ":"","note":""},{"d":8.0,"D":16.0,"B":4.0,"nskOpen":"688","nmbOpen":"L-1680","ntnOpen":"688","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-1680","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":8.0,"D":16.0,"B":5.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"688ZZ","nmbZZ":"L-1680ZZ","ntnZZ":"W688ZZ","nmbSymOpen":"","nmbSymZZ":"L-1680KK","jisOpen":"","jisZZ":"","note":""},{"d":8.0,"D":19.0,"B":6.0,"nskOpen":"698","nmbOpen":"R-1980","ntnOpen":"698","nskZZ":"698ZZ","nmbZZ":"R-1980ZZ","ntnZZ":"698ZZ","nmbSymOpen":"R-1980","nmbSymZZ":"R-1980KK","jisOpen":"","jisZZ":"","note":""},{"d":8.0,"D":22.0,"B":7.0,"nskOpen":"608","nmbOpen":"R-2280","ntnOpen":"608","nskZZ":"608ZZ","nmbZZ":"R-2280ZZ","ntnZZ":"608ZZ","nmbSymOpen":"R-2280","nmbSymZZ":"R-2280HH","jisOpen":"608","jisZZ":"608ZZ","note":""},{"d":8.0,"D":24.0,"B":8.0,"nskOpen":"628","nmbOpen":"","ntnOpen":"628","nskZZ":"628ZZ","nmbZZ":"","ntnZZ":"628ZZ","nmbSymOpen":"","nmbSymZZ":"R-2480KK","jisOpen":"","jisZZ":"","note":""},{"d":8.0,"D":28.0,"B":9.0,"nskOpen":"638","nmbOpen":"","ntnOpen":"638","nskZZ":"638ZZ","nmbZZ":"","ntnZZ":"638ZZ","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":9.0,"D":14.0,"B":3.0,"nskOpen":"","nmbOpen":"","ntnOpen":"679","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":9.0,"D":14.0,"B":4.5,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"","nmbZZ":"","ntnZZ":"W679ZZA","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":9.0,"D":17.0,"B":4.0,"nskOpen":"689","nmbOpen":"L-1790","ntnOpen":"689","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-1790","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":9.0,"D":17.0,"B":5.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"689ZZ","nmbZZ":"L-1790ZZ","ntnZZ":"W689ZZ","nmbSymOpen":"","nmbSymZZ":"L-1790ZZ","jisOpen":"","jisZZ":"","note":""},{"d":9.0,"D":20.0,"B":6.0,"nskOpen":"699","nmbOpen":"L-2090","ntnOpen":"699","nskZZ":"699ZZ","nmbZZ":"L-2090ZZ","ntnZZ":"699ZZ","nmbSymOpen":"L-2090","nmbSymZZ":"L-2090KK","jisOpen":"","jisZZ":"","note":""},{"d":9.0,"D":24.0,"B":7.0,"nskOpen":"609","nmbOpen":"","ntnOpen":"609","nskZZ":"609ZZ","nmbZZ":"","ntnZZ":"609ZZ","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":9.0,"D":26.0,"B":8.0,"nskOpen":"629","nmbOpen":"","ntnOpen":"629","nskZZ":"629ZZ","nmbZZ":"","ntnZZ":"629ZZ","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"629","jisZZ":"629ZZ","note":""},{"d":9.0,"D":30.0,"B":10.0,"nskOpen":"639","nmbOpen":"","ntnOpen":"639","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":10.0,"D":15.0,"B":3.0,"nskOpen":"","nmbOpen":"A-1510","ntnOpen":"","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":10.0,"D":15.0,"B":4.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"","nmbZZ":"A-1510ZZ","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"","jisOpen":"","jisZZ":"","note":""},{"d":10.0,"D":19.0,"B":5.0,"nskOpen":"6800","nmbOpen":"L-1910","ntnOpen":"6800","nskZZ":"","nmbZZ":"","ntnZZ":"","nmbSymOpen":"L-1910","nmbSymZZ":"L-1910KKY05","jisOpen":"","jisZZ":"","note":""},{"d":10.0,"D":19.0,"B":7.0,"nskOpen":"","nmbOpen":"","ntnOpen":"","nskZZ":"63800ZZ","nmbZZ":"L-1910ZZ","ntnZZ":"","nmbSymOpen":"","nmbSymZZ":"L-1910ZZ","jisOpen":"","jisZZ":"","note":""}];
-
+/**
+ * 2. ミニチュアベアリング規格データベース
+ */
+const BEARING_STANDARDS = [
+  { d: 1.0, D: 3.0, B: 1.0, nskOpen: '681',    nmbOpen: 'L-310',    ntnOpen: '681',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-310',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 1.0, D: 3.0, B: 1.5, nskOpen: 'MR 31',  nmbOpen: 'L-310W51', nntnOpen: '',       nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 1.0, D: 4.0, B: 1.6, nskOpen: '691',    nmbOpen: 'R-410',    ntnOpen: '691',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-410',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 1.0, D: 4.0, B: 2.3, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 1.2, D: 4.0, B: 1.8, nskOpen: 'MR 41X', nmbOpen: 'R-412',    ntnOpen: 'BC 1.2-4', nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-412',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 1.2, D: 4.0, B: 2.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 1.5, D: 4.0, B: 1.2, nskOpen: '681X',   nmbOpen: 'L-415',    ntnOpen: '68/1.5',   nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-415',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 1.5, D: 4.0, B: 1.8, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 1.5, D: 4.0, B: 2.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '681XZZ',   nmbZZ: 'L-415ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-415X5ZZ',      jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 1.5, D: 4.0, B: 2.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: 'L-415ZZW52', nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 1.5, D: 5.0, B: 2.0, nskOpen: '691X',   nmbOpen: 'R-515',    ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-515',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 1.5, D: 5.0, B: 2.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: 'R-515ZZY52', nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 1.5, D: 5.0, B: 2.6, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '691XZZ',   nmbZZ: 'R-515ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-515ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 1.5, D: 6.0, B: 2.5, nskOpen: '601X',   nmbOpen: 'R-615',    ntnOpen: '60/1.5',   nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-615',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 1.5, D: 6.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '601XZZ',   nmbZZ: 'R-615ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-615ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.0, D: 4.0, B: 1.2, nskOpen: '',       nmbOpen: '',         ntnOpen: '672',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.0, D: 4.0, B: 2.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.0, D: 5.0, B: 1.5, nskOpen: '682',    nmbOpen: 'L-520',    ntnOpen: '682',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-520',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.0, D: 5.0, B: 2.0, nskOpen: 'MR 52',  nmbOpen: 'L-520W02', nntnOpen: 'BC2-5',    nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.0, D: 5.0, B: 2.3, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '682ZZ',    nmbZZ: 'L-520ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-520ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.0, D: 5.0, B: 2.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 52ZZ',  nmbZZ: 'L-520ZZW52', nmbSymOpen: 'L-520W52',nmbSymZZ: 'L-520ZZW52',      jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.0, D: 6.0, B: 2.3, nskOpen: '692',    nmbOpen: 'R-620',    ntnOpen: '692',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-620',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.0, D: 6.0, B: 2.5, nskOpen: 'MR 62',  nmbOpen: 'R-620W52', nntnOpen: 'BC2-6',    nskZZ: 'MR 62ZZ',  nmbZZ: 'R-620ZZY52', nmbSymOpen: 'R-620W52',nmbSymZZ: 'R-620ZZY52',      jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.0, D: 6.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '692ZZ',    nmbZZ: 'R-620ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-620ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.0, D: 7.0, B: 2.5, nskOpen: 'MR72',   nmbOpen: 'R-720Y52', nntnOpen: 'BC2-7',    nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.0, D: 7.0, B: 2.8, nskOpen: '602',    nmbOpen: 'R-720',    ntnOpen: '602',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-720',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.0, D: 7.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 72ZZ',  nmbZZ: 'R-720ZZY03', nmbSymOpen: '',        nmbSymZZ: 'R-720ZZY03',      jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.0, D: 7.0, B: 3.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '602ZZ',    nmbZZ: 'R-720ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-720ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.5, D: 5.0, B: 1.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.5, D: 5.0, B: 2.3, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.5, D: 6.0, B: 1.8, nskOpen: '682X',   nmbOpen: 'L-625',    ntnOpen: '68/2.5',   nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-625',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.5, D: 6.0, B: 2.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.5, D: 6.0, B: 2.6, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '682XZZ',   nmbZZ: 'L-625ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-625ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.5, D: 6.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.5, D: 7.0, B: 2.5, nskOpen: '692X',   nmbOpen: 'R-725',    ntnOpen: '69/2.5',   nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-725',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.5, D: 7.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: 'R-725ZZY03', nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.5, D: 7.0, B: 3.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '692XZZ',   nmbZZ: 'R-725ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-725ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.5, D: 8.0, B: 2.5, nskOpen: 'MR 82X', nmbOpen: 'R-825Y52', nntnOpen: 'BC2.5-8',  nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.5, D: 8.0, B: 2.8, nskOpen: '602X',   nmbOpen: 'R-825',    ntnOpen: '60/2.5',   nskZZ: 'MR82XZZ',  nmbZZ: 'R-825ZZY82', nmbSymOpen: 'R-825',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.5, D: 8.0, B: 4.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '602XZZ',   nmbZZ: 'R-825ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-825ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 3.0, D: 6.0, B: 2.0, nskOpen: 'MR 63',  nmbOpen: 'L-630',    ntnOpen: '673',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-630',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 3.0, D: 6.0, B: 2.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 63ZZ',  nmbZZ: 'L-630ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-630ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 3.0, D: 7.0, B: 2.0, nskOpen: '683',    nmbOpen: 'L-730',    ntnOpen: '683',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-730',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 3.0, D: 7.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '683ZZ',    nmbZZ: 'L-730ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-730ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 3.0, D: 8.0, B: 2.5, nskOpen: 'MR 83',  nmbOpen: 'R-830Y52', nntnOpen: 'BC3-8',    nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 3.0, D: 8.0, B: 3.0, nskOpen: '693',    nmbOpen: 'R-830',    ntnOpen: '693',      nskZZ: '',         nmbZZ: 'R-830ZZY03', nmbSymOpen: 'R-830',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 3.0, D: 8.0, B: 3.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 3.0, D: 8.0, B: 4.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '693ZZ',    nmbZZ: 'R-830ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-830ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 3.0, D: 9.0, B: 2.5, nskOpen: 'MR 93',  nmbOpen: 'R-930Y52', nntnOpen: 'BC3-9',    nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-930Y52',nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 3.0, D: 9.0, B: 3.0, nskOpen: '603',    nmbOpen: 'R-930',    ntnOpen: '603',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-930',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 3.0, D: 9.0, B: 4.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 93ZZ',  nmbZZ: 'R-930ZZY04', nmbSymOpen: '',        nmbSymZZ: 'R-930ZZY04',      jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 3.0, D: 9.0, B: 5.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '603ZZ',    nmbZZ: 'R-930ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-930ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 3.0, D: 10.0, B: 3.5, nskOpen: '',      nmbOpen: 'R-1030Y53',ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 3.0, D: 10.0, B: 4.0, nskOpen: '623',   nmbOpen: 'R-1030',   ntnOpen: '623',      nskZZ: '623ZZ',    nmbZZ: 'R-1030ZZ',    nmbSymOpen: 'R-1030',  nmbSymZZ: 'R-1030ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 3.0, D: 13.0, B: 5.0, nskOpen: '633',   nmbOpen: '',         ntnOpen: '633',      nskZZ: '633ZZ',    nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 4.0, D: 7.0, B: 2.0, nskOpen: 'MR 74',  nmbOpen: 'L-740',    ntnOpen: '674',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-740',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 4.0, D: 7.0, B: 2.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 74ZZ',  nmbZZ: 'L-740ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-740ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 4.0, D: 8.0, B: 2.0, nskOpen: 'MR 84',  nmbOpen: 'L-840',    ntnOpen: 'BC4-8',    nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-840',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 4.0, D: 8.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 84ZZ',  nmbZZ: 'L-840ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-840ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 4.0, D: 9.0, B: 2.5, nskOpen: '684',    nmbOpen: 'L-940',    ntnOpen: '684',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-940',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 4.0, D: 9.0, B: 4.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '684ZZ',    nmbZZ: 'L-940ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-940ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 4.0, D: 10.0, B: 3.0, nskOpen: 'MR 104',nmbOpen: 'L-1040',   ntnOpen: 'BC4-10',   nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1040X2',nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 4.0, D: 10.0, B: 4.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 104ZZ', nmbZZ: 'L-1040ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1040X2ZZ',     jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 4.0, D: 11.0, B: 3.5, nskOpen: '',      nmbOpen: 'R-1140Y53',ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 4.0, D: 11.0, B: 4.0, nskOpen: '694',   nmbOpen: 'R-1140',   ntnOpen: '694',      nskZZ: '694ZZ',    nmbZZ: 'R-1140ZZ',    nmbSymOpen: 'R-1140',  nmbSymZZ: 'R-1140ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 4.0, D: 12.0, B: 4.0, nskOpen: '604',   nmbOpen: 'R-1240',   ntnOpen: '604',      nskZZ: '604ZZ',    nmbZZ: 'R-1240ZZ',    nmbSymOpen: 'R-1240',  nmbSymZZ: 'R-1240KK1',      jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 4.0, D: 13.0, B: 5.0, nskOpen: '624',   nmbOpen: 'R-1340',   ntnOpen: '624',      nskZZ: '624ZZ',    nmbZZ: 'R-1340ZZ',    nmbSymOpen: 'R-1340',  nmbSymZZ: 'R-1340KK',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 4.0, D: 16.0, B: 5.0, nskOpen: '634',   nmbOpen: 'R-1640',   ntnOpen: '634',      nskZZ: '634ZZ',    nmbZZ: 'R-1640ZZ',    nmbSymOpen: 'R-1640',  nmbSymZZ: 'R-1640HH',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 5.0, D: 8.0, B: 2.0, nskOpen: 'MR 85',  nmbOpen: 'L-850',    ntnOpen: '675',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-850',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 5.0, D: 8.0, B: 2.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 85ZZ',  nmbZZ: 'L-850ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-850ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 5.0, D: 9.0, B: 2.5, nskOpen: 'MR 95',  nmbOpen: 'L-950',    ntnOpen: 'BC5-9',    nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-950',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 5.0, D: 9.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 95ZZ',  nmbZZ: 'L-950ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-950ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 5.0, D: 10.0, B: 3.0, nskOpen: 'MR 105',nmbOpen: 'L-1050',   ntnOpen: 'BC5-10',   nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1050',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 5.0, D: 10.0, B: 4.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 105ZZ', nmbZZ: 'L-1050ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1050ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 5.0, D: 11.0, B: 3.0, nskOpen: '685',   nmbOpen: 'L-1150',   ntnOpen: '685',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1150',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 5.0, D: 11.0, B: 4.0, nskOpen: '',      nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: 'L-1150ZZY04', nmbSymOpen: '',        nmbSymZZ: 'L-1150ZZY04',    jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 5.0, D: 11.0, B: 5.0, nskOpen: '',      nmbOpen: '',         ntnOpen: '',         nskZZ: '685ZZ',    nmbZZ: 'L-1150ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1150ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 5.0, D: 13.0, B: 4.0, nskOpen: '695',   nmbOpen: 'R-1350',   ntnOpen: '695',      nskZZ: '695ZZ',    nmbZZ: 'R-1350ZZ',    nmbSymOpen: 'R-1350',  nmbSymZZ: 'R-1350ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 5.0, D: 13.0, B: 5.0, nskOpen: '',      nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: 'R-1350ZZW05', nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 5.0, D: 14.0, B: 5.0, nskOpen: '605',   nmbOpen: 'R-1450',   ntnOpen: '605',      nskZZ: '605ZZ',    nmbZZ: 'R-1450ZZ',    nmbSymOpen: 'R-1450',  nmbSymZZ: 'R-1450ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 5.0, D: 16.0, B: 5.0, nskOpen: '625',   nmbOpen: 'R-1650',   ntnOpen: '625',      nskZZ: '625ZZ',    nmbZZ: 'R-1650ZZ',    nmbSymOpen: 'R-1650',  nmbSymZZ: 'R-1650HH',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 5.0, D: 19.0, B: 6.0, nskOpen: '635',   nmbOpen: 'R-1950',   ntnOpen: '635',      nskZZ: '635ZZ',    nmbZZ: 'R-1950ZZ',    nmbSymOpen: 'R-1950',  nmbSymZZ: 'R-1950ZZ',       jisOpen: '635', jisZZ: '635ZZ', note: '' },
+  { d: 6.0, D: 10.0, B: 2.5, nskOpen: 'MR 106',nmbOpen: 'L-1060',   ntnOpen: '676',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1060',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 6.0, D: 10.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 106ZZ', nmbZZ: 'L-1060ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1060ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 6.0, D: 12.0, B: 3.0, nskOpen: 'MR 126',nmbOpen: 'L-1260',   ntnOpen: 'BC6-12',   nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1260',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 6.0, D: 12.0, B: 4.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 126ZZ', nmbZZ: 'L-1260ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1260ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 6.0, D: 13.0, B: 3.5, nskOpen: '686',   nmbOpen: 'L-1360',   ntnOpen: '686',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1360',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 6.0, D: 13.0, B: 5.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '686ZZ',    nmbZZ: 'L-1360ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1360ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 6.0, D: 15.0, B: 5.0, nskOpen: '696',   nmbOpen: 'R-1560',   ntnOpen: '696',      nskZZ: '696ZZ',    nmbZZ: 'R-1560ZZ',    nmbSymOpen: 'R-1560X2',nmbSymZZ: 'R-1560X13KK',    jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 6.0, D: 16.0, B: 5.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 6.0, D: 16.0, B: 6.0, nskOpen: '',       nmbOpen: '',         ntnOpen: 'BC6-16',   nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 6.0, D: 17.0, B: 6.0, nskOpen: '606',   nmbOpen: 'R-1760',   ntnOpen: '606',      nskZZ: '606ZZ',    nmbZZ: 'R-1760ZZ',    nmbSymOpen: 'R-1760X2',nmbSymZZ: 'R-1760X2ZZ',     jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 6.0, D: 19.0, B: 6.0, nskOpen: '626',   nmbOpen: 'R-1960',   ntnOpen: '626',      nskZZ: '626ZZ',    nmbZZ: 'R-1960ZZ',    nmbSymOpen: 'R-1960',  nmbSymZZ: 'R-1960ZZ',       jisOpen: '626', jisZZ: '626ZZ', note: '' },
+  { d: 6.0, D: 22.0, B: 7.0, nskOpen: '636',   nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 7.0, D: 11.0, B: 2.5, nskOpen: 'MR 117',nmbOpen: 'L-1170',   ntnOpen: '677',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1170',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 7.0, D: 11.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 117ZZ', nmbZZ: 'L-1170ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1170ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 7.0, D: 13.0, B: 3.0, nskOpen: 'MR 137',nmbOpen: 'L-1370',   ntnOpen: 'BC7-13',   nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1370',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 7.0, D: 13.0, B: 4.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 137ZZ', nmbZZ: 'L-1370ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1370ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 7.0, D: 14.0, B: 3.5, nskOpen: '687',   nmbOpen: 'L-1470',   ntnOpen: '687',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1470',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 7.0, D: 14.0, B: 5.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '687ZZ',    nmbZZ: 'L-1470ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1470KK',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 7.0, D: 17.0, B: 5.0, nskOpen: '697',   nmbOpen: '',         ntnOpen: '697',      nskZZ: '697ZZ',    nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 7.0, D: 19.0, B: 6.0, nskOpen: '607',   nmbOpen: 'R-1970',   ntnOpen: '607',      nskZZ: '607ZZ',    nmbZZ: 'R-1970ZZ',    nmbSymOpen: 'R-1970',  nmbSymZZ: 'R-1970ZZ',       jisOpen: '607', jisZZ: '607ZZ', note: '' },
+  { d: 7.0, D: 22.0, B: 7.0, nskOpen: '627',   nmbOpen: 'R-2270',   ntnOpen: '627',      nskZZ: '627ZZ',    nmbZZ: 'R-2270ZZ',    nmbSymOpen: 'R-2270',  nmbSymZZ: 'R-2270HH',       jisOpen: '627', jisZZ: '627ZZ', note: '' },
+  { d: 7.0, D: 26.0, B: 9.0, nskOpen: '637',   nmbOpen: '',         ntnOpen: '637',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 8.0, D: 12.0, B: 2.5, nskOpen: 'MR 128',nmbOpen: 'L-1280',   ntnOpen: '678',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1280',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 8.0, D: 12.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 8.0, D: 12.0, B: 3.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 128ZZ', nmbZZ: 'L-1280ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1280ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 8.0, D: 14.0, B: 3.5, nskOpen: 'MR 148',nmbOpen: 'L-1480',   ntnOpen: 'BC8-14',   nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1480',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 8.0, D: 14.0, B: 4.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 148ZZ', nmbZZ: 'L-1480ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1480ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 8.0, D: 16.0, B: 4.0, nskOpen: '688',   nmbOpen: 'L-1680',   ntnOpen: '688',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1680',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 8.0, D: 16.0, B: 5.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '688ZZ',    nmbZZ: 'L-1680ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1680KK',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 8.0, D: 19.0, B: 6.0, nskOpen: '698',   nmbOpen: 'R-1980',   ntnOpen: '698',      nskZZ: '698ZZ',    nmbZZ: 'R-1980ZZ',    nmbSymOpen: 'R-1980',  nmbSymZZ: 'R-1980KK',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 8.0, D: 22.0, B: 7.0, nskOpen: '608',   nmbOpen: 'R-2280',   ntnOpen: '608',      nskZZ: '608ZZ',    nmbZZ: 'R-2280ZZ',    nmbSymOpen: 'R-2280',  nmbSymZZ: 'R-2280HH',       jisOpen: '608', jisZZ: '608ZZ', note: '' },
+  { d: 8.0, D: 24.0, B: 8.0, nskOpen: '628',   nmbOpen: '',         ntnOpen: '628',      nskZZ: '628ZZ',    nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: 'R-2480KK',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 8.0, D: 28.0, B: 9.0, nskOpen: '638',   nmbOpen: '',         ntnOpen: '638',      nskZZ: '638ZZ',    nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 9.0, D: 14.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '679',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 9.0, D: 14.0, B: 4.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 9.0, D: 17.0, B: 4.0, nskOpen: '689',   nmbOpen: 'L-1790',   ntnOpen: '689',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1790',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 9.0, D: 17.0, B: 5.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '689ZZ',    nmbZZ: 'L-1790ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1790ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 9.0, D: 20.0, B: 6.0, nskOpen: '699',   nmbOpen: 'L-2090',   ntnOpen: '699',      nskZZ: '699ZZ',    nmbZZ: 'L-2090ZZ',    nmbSymOpen: 'L-2090',  nmbSymZZ: 'L-2090KK',       jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 9.0, D: 24.0, B: 7.0, nskOpen: '609',   nmbOpen: '',         ntnOpen: '609',      nskZZ: '609ZZ',    nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 9.0, D: 26.0, B: 8.0, nskOpen: '629',   nmbOpen: '',         ntnOpen: '629',      nskZZ: '629ZZ',    nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '629', jisZZ: '629ZZ', note: '' },
+  { d: 9.0, D: 30.0, B: 10.0, nskOpen: '639',  nmbOpen: '',         ntnOpen: '639',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 10.0, D: 15.0, B: 3.0, nskOpen: '',      nmbOpen: 'A-1510',   ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 10.0, D: 15.0, B: 4.0, nskOpen: '',      nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: 'A-1510ZZ',    nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 10.0, D: 19.0, B: 5.0, nskOpen: '6800',  nmbOpen: 'L-1910',   ntnOpen: '6800',     nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1910',  nmbSymZZ: 'L-1910KKY05',    jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 10.0, D: 19.0, B: 7.0, nskOpen: '',      nmbOpen: '',         ntnOpen: '',         nskZZ: '63800ZZ',  nmbZZ: 'L-1910ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1910ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
+];
     /**
  * 旧規格データから「主な使用箇所(note)」を復元
  * 寸法 d・D・B の完全一致で照合
@@ -929,20 +1085,20 @@ const BEARING_STANDARDS = [{"d":1.0,"D":3.0,"B":1.0,"nskOpen":"681","nmbOpen":"L
     { d: 2.5, D: 6, B: 2.6, note: 'ウォームシャフト等' },
     { d: 3, D: 6, B: 2, note: 'ウォームシャフト・極薄' },
     { d: 3, D: 6, B: 2.5, note: 'ウォームシャフト定番' },
-    { d: 3, D: 7, B: 2, note: '開放型薄肉・ウォーム軸' },
+    { d: 3, D: 7, B: 2, note: 'オープン型薄肉・ウォーム軸' },
     { d: 3, D: 7, B: 3, note: 'ウォームシャフト・サイドカバー(3×7×3)' },
-    { d: 3, D: 8, B: 3, note: 'BFSスプール・サイドカバー(開放幅)' },
-    { d: 3, D: 8, B: 4, note: 'BFS機スプール・サイドカップ定番(3×8×4)' },
+    { d: 3, D: 8, B: 3, note: 'BFSスプール・サイドカバー(オープン幅)' },
+    { d: 3, D: 8, B: 4, note: 'BFS機スプール・サイドカバー定番(3×8×4)' },
     { d: 3, D: 9, B: 3, note: '特殊スプール軸' },
     { d: 3, D: 9, B: 4, note: '小型スプール・ローラー' },
-    { d: 3, D: 10, B: 4, note: 'ベイトリール スプール/サイドカップ定番(3×10×4)' },
-    { d: 4, D: 7, B: 2, note: 'ハンドルノブ・ウォームシャフト(開放幅)' },
+    { d: 3, D: 10, B: 4, note: 'ベイトリール スプール/サイドカバー定番(3×10×4)' },
+    { d: 4, D: 7, B: 2, note: 'ハンドルノブ・ウォームシャフト(オープン幅)' },
     { d: 4, D: 7, B: 2.5, note: 'ハンドルノブ・ウォームシャフト超定番(4×7×2.5)' },
     { d: 4, D: 8, B: 2, note: 'ウォームシャフト・薄型機構' },
     { d: 4, D: 8, B: 3, note: 'ウォームシャフト・ラインローラー(4×8×3)' },
-    { d: 4, D: 9, B: 2.5, note: '開放幅・ラインローラー等' },
+    { d: 4, D: 9, B: 2.5, note: 'オープン幅・ラインローラー等' },
     { d: 4, D: 9, B: 4, note: 'ラインローラー・ハンドルノブ基部' },
-    { d: 4, D: 10, B: 4, note: 'スプール軸・サイドカップ' },
+    { d: 4, D: 10, B: 4, note: 'スプール軸・サイドカバー' },
     { d: 4, D: 11, B: 4, note: '中型リールスプール・ギア軸' },
     { d: 5, D: 8, B: 2, note: 'ウォームシャフト・メインシャフト下' },
     { d: 5, D: 8, B: 2.5, note: 'ウォームシャフト・ハンドル軸定番(5×8×2.5)' },
@@ -951,7 +1107,7 @@ const BEARING_STANDARDS = [{"d":1.0,"D":3.0,"B":1.0,"nskOpen":"681","nmbOpen":"L
     { d: 5, D: 9, B: 4, note: 'スプール軸・ウォームギア側(5×9×4)' },
     { d: 5, D: 10, B: 3, note: 'スプール軸(薄型)' },
     { d: 5, D: 10, B: 4, note: '中華ベイト スプール/ピニオン定番(5×10×4)' },
-    { d: 5, D: 11, B: 3, note: '開放幅・スプール軸' },
+    { d: 5, D: 11, B: 3, note: 'オープン幅・スプール軸' },
     { d: 5, D: 11, B: 4, note: 'ベイトスプール・ピニオン外側最定番(5×11×4)' },
     { d: 5, D: 11, B: 5, note: 'ピニオン・高負荷ギア軸(5×11×5)' },
     { d: 6, D: 10, B: 2.5, note: 'メインシャフト・スプール受け' },
@@ -1808,12 +1964,110 @@ const BEARING_STANDARDS = [{"d":1.0,"D":3.0,"B":1.0,"nskOpen":"681","nmbOpen":"L
       return `${number}g${suffix}`;
     }
 
-    function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
-      const ac = accent === 'emerald' ? 'emerald' : 'cyan';
-      const dim = bb ? formatBBDim(bb) : '—';
-      const cell = (name, open, zz, tone='slate') => `<div class="rounded-lg bg-slate-950/70 border border-slate-800 px-3 py-3 min-w-0"><div class="text-xs text-slate-500 font-semibold mb-1">${name}</div><div class="space-y-1.5 text-sm font-mono"><div class="flex items-start gap-2"><span class="w-9 shrink-0 text-[11px] text-slate-600 pt-0.5">OPEN</span><span class="min-w-0 break-all text-slate-200">${escapeHtml(open || '—')}</span></div><div class="flex items-start gap-2 border-t border-slate-800/80 pt-1.5"><span class="w-9 shrink-0 text-[11px] text-slate-600 pt-0.5">ZZ</span><span class="min-w-0 break-all ${tone === 'cyan' ? 'text-cyan-300' : tone === 'emerald' ? 'text-emerald-300' : 'text-slate-200'}">${escapeHtml(zz || '—')}</span></div></div></div>`;
-      return `<article class="bearing-slot-card rounded-xl border ${ac === 'emerald' ? 'border-emerald-500/25' : 'border-cyan-500/25'} bg-slate-950/50 p-4 sm:p-5 min-w-0"><div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2"><div class="flex items-start gap-2 min-w-0"><span class="shrink-0 px-2 py-1 rounded bg-slate-800 ${ac === 'emerald' ? 'text-emerald-300' : 'text-cyan-300'} font-mono text-[10px]">${escapeHtml(slot.code)}</span><div class="min-w-0"><h5 class="text-base font-bold text-slate-100 leading-snug">${escapeHtml(slot.label)}</h5><p class="text-xs text-slate-400 mt-0.5">${escapeHtml(slot.jp)}</p></div></div><div class="sm:text-right sm:shrink-0"><div class="text-[11px] text-slate-500">DIMENSION (mm)</div><div class="font-mono text-lg sm:text-xl font-bold ${bb ? 'text-white' : 'text-slate-600'} whitespace-nowrap">${escapeHtml(dim)}</div></div></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-4">${cell('NSK', spec?.nskOpen, spec?.nskZZ, 'cyan')}${cell('MINEBEA / NMB', spec?.nmbOpen, spec?.nmbZZ, 'emerald')}${cell('NTN', spec?.ntnOpen, spec?.ntnZZ)}<div class="rounded-lg bg-slate-950/70 border border-slate-800 px-3 py-3 min-w-0"><div class="text-xs text-slate-500 font-semibold mb-1">REFERENCE SYMBOL</div><div class="space-y-1.5 text-[10px] font-mono"><div class="text-cyan-200 break-all">JIS OPEN：${escapeHtml(spec?.jisOpen || '—')}</div><div class="border-t border-slate-800/80 pt-1.5 text-cyan-200 break-all">JIS ZZ：${escapeHtml(spec?.jisZZ || '—')}</div><div class="border-t border-slate-800/80 pt-1.5 text-emerald-200 break-all">NMB OPEN：${escapeHtml(spec?.nmbSymOpen || '—')}</div><div class="border-t border-slate-800/80 pt-1.5 text-emerald-200 break-all">NMB ZZ：${escapeHtml(spec?.nmbSymZZ || '—')}</div></div></div></div></article>`;
-    }
+function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
+  const ac = accent === 'emerald' ? 'emerald' : 'cyan';
+  const dim = bb ? formatBBDim(bb) : '—';
+
+  const cell = (name, open, zz, tone = 'slate') => {
+    const zzToneClass =
+      tone === 'cyan'
+        ? 'text-cyan-300'
+        : tone === 'emerald'
+          ? 'text-emerald-300'
+          : 'text-slate-200';
+
+    return `
+      <div class="rounded-lg bg-slate-950/70 border border-slate-800 px-3 py-3 min-w-0">
+        <div class="text-xs text-slate-500 font-semibold mb-1">${name}</div>
+        <div class="space-y-1.5 text-sm font-mono">
+          <div class="flex items-start gap-2">
+            <span class="w-9 shrink-0 text-[11px] text-slate-600 pt-0.5">OPEN</span>
+            <span class="min-w-0 break-all text-slate-200">${escapeHtml(open || '—')}</span>
+          </div>
+          <div class="flex items-start gap-2 border-t border-slate-800/80 pt-1.5">
+            <span class="w-9 shrink-0 text-[11px] text-slate-600 pt-0.5">ZZ</span>
+            <span class="min-w-0 break-all ${zzToneClass}">${escapeHtml(zz || '—')}</span>
+          </div>
+        </div>
+      </div>
+    `.trim();
+  };
+
+  const cardBorderClass =
+    ac === 'emerald' ? 'border-emerald-500/25' : 'border-cyan-500/25';
+  const codeBadgeClass =
+    ac === 'emerald' ? 'text-emerald-300' : 'text-cyan-300';
+  const dimValueClass = bb ? 'text-white' : 'text-slate-600';
+
+  return `
+    <article class="bearing-slot-card rounded-xl border ${cardBorderClass} bg-slate-950/50 p-4 sm:p-5 min-w-0">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+        <div class="flex items-start gap-2 min-w-0">
+          <span class="shrink-0 px-2 py-1 rounded bg-slate-800 ${codeBadgeClass} font-mono text-[10px]">
+            ${escapeHtml(slot.code)}
+          </span>
+          <div class="min-w-0">
+            <h5 class="text-base font-bold text-slate-100 leading-snug">
+              ${escapeHtml(slot.label)}
+            </h5>
+            <p class="text-xs text-slate-400 mt-0.5">
+              ${escapeHtml(slot.jp)}
+            </p>
+          </div>
+        </div>
+
+        <div class="sm:text-right sm:shrink-0">
+          <div class="text-[11px] text-slate-500">DIMENSION (mm)</div>
+          <div class="font-mono text-lg sm:text-xl font-bold ${dimValueClass} whitespace-nowrap">
+            ${escapeHtml(dim)}
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-4">
+        ${cell('NSK', spec?.nskOpen, spec?.nskZZ, 'cyan')}
+        ${cell('MINEBEA / NMB', spec?.nmbOpen, spec?.nmbZZ, 'emerald')}
+        ${cell('NTN', spec?.ntnOpen, spec?.ntnZZ)}
+
+        <div class="rounded-lg bg-slate-950/70 border border-slate-800 px-3 py-3 min-w-0">
+          <div class="text-xs text-slate-500 font-semibold mb-1">REFERENCE SYMBOL</div>
+<div class="space-y-1.5 text-[10px] font-mono">
+
+  <div class="grid grid-cols-[52px_8px_minmax(0,1fr)] gap-x-1 text-cyan-200">
+    <span>JIS OPEN</span><span>：</span>
+    <span class="min-w-0 break-all !border-0 !bg-transparent !rounded-none !shadow-none">
+  ${escapeHtml(spec?.jisOpen || '—')}
+</span>
+  </div>
+
+  <div class="grid grid-cols-[52px_8px_minmax(0,1fr)] gap-x-1 border-t border-slate-800/80 pt-1.5 text-cyan-200">
+    <span>JIS ZZ</span><span>：</span>
+    <span class="min-w-0 break-all !border-0 !bg-transparent !rounded-none !shadow-none">
+  ${escapeHtml(spec?.jisOpen || '—')}
+</span>
+  </div>
+
+  <div class="grid grid-cols-[52px_8px_minmax(0,1fr)] gap-x-1 border-t border-slate-800/80 pt-1.5 text-emerald-200">
+    <span>NMB OPEN</span><span>：</span>
+    <span class="min-w-0 break-all !border-0 !bg-transparent !rounded-none !shadow-none">
+  ${escapeHtml(spec?.jisOpen || '—')}
+</span>
+  </div>
+
+  <div class="grid grid-cols-[52px_8px_minmax(0,1fr)] gap-x-1 border-t border-slate-800/80 pt-1.5 text-emerald-200">
+    <span>NMB ZZ</span><span>：</span>
+    <span class="min-w-0 break-all !border-0 !bg-transparent !rounded-none !shadow-none">
+  ${escapeHtml(spec?.jisOpen || '—')}
+</span>
+  </div>
+
+</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  `.trim();
+}
 
     function renderBaitDetail(reel) {
       const container = document.getElementById('bait-detail-container');
@@ -2257,85 +2511,142 @@ const BEARING_STANDARDS = [{"d":1.0,"D":3.0,"B":1.0,"nskOpen":"681","nmbOpen":"L
       `;
     }
 
-    /**
-     * 14. ベアリング品番逆引き検索
-     */
-    function initBearingLookup() {
-      const innerSel = document.getElementById('bb-inner-select');
-      const outerSel = document.getElementById('bb-outer-select');
-      const widthSel = document.getElementById('bb-width-select');
 
-      const inners = [...new Set(BEARING_STANDARDS.map(b => b.d))].sort((a, b) => a - b);
-      const outers = [...new Set(BEARING_STANDARDS.map(b => b.D))].sort((a, b) => a - b);
-      const widths = [...new Set(BEARING_STANDARDS.map(b => b.B))].sort((a, b) => a - b);
 
-      innerSel.innerHTML += inners.map(v => `<option value="${v}">${v} mm</option>`).join('');
-      outerSel.innerHTML += outers.map(v => `<option value="${v}">${v} mm</option>`).join('');
-      widthSel.innerHTML += widths.map(v => `<option value="${v}">${v} mm</option>`).join('');
+/**
+ * 14. ベアリング品番逆引き検索
+ */
+function initBearingLookup() {
+  const innerSel = document.getElementById('bb-inner-select');
+  const outerSel = document.getElementById('bb-outer-select');
+  const widthSel = document.getElementById('bb-width-select');
 
-      const filterBearings = () => {
-        const dVal = innerSel.value;
-        const DVal = outerSel.value;
-        const BVal = widthSel.value;
-        const codeKw = document.getElementById('bb-code-search').value.trim().toLowerCase();
-        const typeVal = document.getElementById('bb-type-select').value;
+  const inners = [...new Set(BEARING_STANDARDS.map(b => b.d))].sort((a, b) => a - b);
+  const outers = [...new Set(BEARING_STANDARDS.map(b => b.D))].sort((a, b) => a - b);
+  const widths = [...new Set(BEARING_STANDARDS.map(b => b.B))].sort((a, b) => a - b);
 
-        const matches = BEARING_STANDARDS.filter(b => {
-          if (dVal && Number(b.d) !== Number(dVal)) return false;
-          if (DVal && Number(b.D) !== Number(DVal)) return false;
-          if (BVal && Number(b.B) !== Number(BVal)) return false;
-          if (typeVal === 'open' && !(b.nskOpen || b.nmbOpen || b.ntnOpen || b.nmbSymOpen || b.jisOpen)) return false;
-          if (typeVal === 'zz' && !(b.nskZZ || b.nmbZZ || b.ntnZZ || b.nmbSymZZ || b.jisZZ)) return false;
-          if (codeKw) {
-            const hay = `${b.jisOpen} ${b.jisZZ} ${b.nmbSymOpen} ${b.nmbSymZZ} ${b.nskOpen} ${b.nskZZ} ${b.nmbOpen} ${b.nmbZZ} ${b.ntnOpen} ${b.ntnZZ} ${b.note}`.toLowerCase();
-            if (!hay.includes(codeKw)) return false;
-          }
-          return true;
-        });
+  innerSel.innerHTML += inners.map(v => `<option value="${v}">${v} mm</option>`).join('');
+  outerSel.innerHTML += outers.map(v => `<option value="${v}">${v} mm</option>`).join('');
+  widthSel.innerHTML += widths.map(v => `<option value="${v}">${v} mm</option>`).join('');
 
-        document.getElementById('bb-result-count').textContent = matches.length;
-        const tbody = document.getElementById('bb-table-body');
-        if (matches.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-slate-500">条件に一致するベアリングがありません。寸法・種類・品番を変更してください。</td></tr>';
-          return;
-        }
+  const filterBearings = () => {
+    const dVal = innerSel.value;
+    const DVal = outerSel.value;
+    const BVal = widthSel.value;
+    const codeKw = document.getElementById('bb-code-search').value.trim().toLowerCase();
+    const typeVal = document.getElementById('bb-type-select').value;
 
-        tbody.innerHTML = matches.map(b => `
-          <tr class="hover:bg-slate-850/70 transition-colors">
-            <td class="bearing-lookup-sticky-left py-3 px-3 sm:px-4 font-mono font-bold text-white whitespace-nowrap"><div class="inline-flex flex-col gap-0.5"><span class="text-base">${b.d} × ${b.D} × ${b.B}</span><span class="text-xs text-slate-500 font-normal">内径 × 外径 × 幅 (mm)</span></div></td>
-            <td class="py-3 px-3 sm:px-4 font-mono whitespace-nowrap"><div class="flex flex-col gap-1"><span class="text-xs text-slate-500">開放</span><span class="inline-flex w-fit px-2 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-200 font-semibold">${escapeHtml(b.jisOpen || '—')}</span><span class="text-xs text-slate-500 mt-1">シールド</span><span class="inline-flex w-fit px-2 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-200 font-semibold">${escapeHtml(b.jisZZ || '—')}</span></div></td>
-            <td class="py-3 px-3 sm:px-4 font-mono text-slate-200 whitespace-nowrap"><div class="flex flex-col gap-1"><span class="text-xs text-slate-500">開放</span><span class="inline-flex w-fit px-2 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">${escapeHtml(b.nmbSymOpen || '—')}</span><span class="text-xs text-slate-500 mt-1">シールド</span><span class="inline-flex w-fit px-2 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">${escapeHtml(b.nmbSymZZ || '—')}</span></div></td>
-            <td class="py-3 px-3 sm:px-4 font-mono text-slate-200 whitespace-nowrap"><div class="flex flex-col gap-1"><span class="text-xs text-slate-500">開放</span><span>${escapeHtml(b.nskOpen || '—')}</span><span class="text-xs text-slate-500 mt-1">シールド</span><span class="text-cyan-300 font-semibold">${escapeHtml(b.nskZZ || '—')}</span></div></td>
-            <td class="py-3 px-3 sm:px-4 font-mono text-slate-200 whitespace-nowrap"><div class="flex flex-col gap-1"><span class="text-xs text-slate-500">開放</span><span>${escapeHtml(b.nmbOpen || '—')}</span><span class="text-xs text-slate-500 mt-1">シールド</span><span class="text-emerald-300 font-semibold">${escapeHtml(b.nmbZZ || '—')}</span></div></td>
-            <td class="py-3 px-3 sm:px-4 font-mono text-slate-300 whitespace-nowrap"><div class="flex flex-col gap-1"><span class="text-xs text-slate-500">開放</span><span>${escapeHtml(b.ntnOpen || '—')}</span><span class="text-xs text-slate-500 mt-1">シールド</span><span>${escapeHtml(b.ntnZZ || '—')}</span></div></td>
-            <td class="py-3 px-3 sm:px-4 text-xs text-slate-400">${escapeHtml(b.note)}</td>
-          </tr>`).join('');
-      };
+    const matches = BEARING_STANDARDS.filter(b => {
+      if (dVal && Number(b.d) !== Number(dVal)) return false;
+      if (DVal && Number(b.D) !== Number(DVal)) return false;
+      if (BVal && Number(b.B) !== Number(BVal)) return false;
+      if (typeVal === 'open' && !(b.nskOpen || b.nmbOpen || b.ntnOpen || b.nmbSymOpen || b.jisOpen)) return false;
+      if (typeVal === 'zz' && !(b.nskZZ || b.nmbZZ || b.ntnZZ || b.nmbSymZZ || b.jisZZ)) return false;
 
-      [innerSel, outerSel, widthSel, document.getElementById('bb-type-select')].forEach(el => el.addEventListener('change', filterBearings));
-      document.getElementById('bb-code-search').addEventListener('input', filterBearings);
+      if (codeKw) {
+        const hay = `${b.jisOpen} ${b.jisZZ} ${b.nmbSymOpen} ${b.nmbSymZZ} ${b.nskOpen} ${b.nskZZ} ${b.nmbOpen} ${b.nmbZZ} ${b.ntnOpen} ${b.ntnZZ} ${b.note}`.toLowerCase();
+        if (!hay.includes(codeKw)) return false;
+      }
+      return true;
+    });
 
-      document.getElementById('bb-reset-btn').addEventListener('click', () => {
-        innerSel.value = '';
-        outerSel.value = '';
-        widthSel.value = '';
-        document.getElementById('bb-type-select').value = 'all';
-        document.getElementById('bb-code-search').value = '';
-        filterBearings();
-      });
+    document.getElementById('bb-result-count').textContent = matches.length;
+    const tbody = document.getElementById('bb-table-body');
 
-      document.querySelectorAll('.bb-preset-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          innerSel.value = btn.getAttribute('data-inner-d');
-          outerSel.value = btn.getAttribute('data-outer-d');
-          widthSel.value = btn.getAttribute('data-width-b');
-          document.getElementById('bb-code-search').value = '';
-          filterBearings();
-        });
-      });
-
-      filterBearings();
+    if (matches.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-slate-500">条件に一致するベアリングがありません。寸法・種類・品番を変更してください。</td></tr>';
+      return;
     }
+
+    tbody.innerHTML = matches.map(b => `
+      <tr class="hover:bg-slate-850/70 transition-colors">
+        <td class="bearing-lookup-sticky-left py-3 px-3 sm:px-4 font-mono font-bold text-white whitespace-nowrap">
+          <div class="inline-flex flex-col gap-0.5">
+            <span class="text-base">${b.d} × ${b.D} × ${b.B}</span>
+            <span class="text-xs text-slate-500 font-normal">内径 × 外径 × 幅 (mm)</span>
+          </div>
+        </td>
+
+        <!-- JIS呼び記号：ピンク -->
+        <td class="py-3 px-3 sm:px-4 font-mono whitespace-nowrap">
+          <div class="flex flex-col gap-1">
+            <span class="text-xs text-slate-500">オープン</span>
+            <span class="text-pink-300 font-semibold">${escapeHtml(b.jisOpen || '—')}</span>
+            <span class="text-xs text-slate-500 mt-1">シールド</span>
+            <span class="text-pink-300 font-semibold">${escapeHtml(b.jisZZ || '—')}</span>
+          </div>
+        </td>
+
+        <!-- NMB呼び記号：水色 -->
+        <td class="py-3 px-3 sm:px-4 font-mono whitespace-nowrap">
+          <div class="flex flex-col gap-1">
+            <span class="text-xs text-slate-500">オープン</span>
+            <span class="text-cyan-300 font-semibold">${escapeHtml(b.nmbSymOpen || '—')}</span>
+            <span class="text-xs text-slate-500 mt-1">シールド</span>
+            <span class="text-cyan-300 font-semibold">${escapeHtml(b.nmbSymZZ || '—')}</span>
+          </div>
+        </td>
+
+        <!-- NSK：オレンジ -->
+        <td class="py-3 px-3 sm:px-4 font-mono whitespace-nowrap">
+          <div class="flex flex-col gap-1">
+            <span class="text-xs text-slate-500">オープン</span>
+            <span class="text-orange-300 font-semibold">${escapeHtml(b.nskOpen || '—')}</span>
+            <span class="text-xs text-slate-500 mt-1">シールド</span>
+            <span class="text-orange-300 font-semibold">${escapeHtml(b.nskZZ || '—')}</span>
+          </div>
+        </td>
+
+        <!-- Minebea NMB：緑 -->
+        <td class="py-3 px-3 sm:px-4 font-mono whitespace-nowrap">
+          <div class="flex flex-col gap-1">
+            <span class="text-xs text-slate-500">オープン</span>
+            <span class="text-emerald-300 font-semibold">${escapeHtml(b.nmbOpen || '—')}</span>
+            <span class="text-xs text-slate-500 mt-1">シールド</span>
+            <span class="text-emerald-300 font-semibold">${escapeHtml(b.nmbZZ || '—')}</span>
+          </div>
+        </td>
+
+        <!-- NTN：赤 -->
+        <td class="py-3 px-3 sm:px-4 font-mono whitespace-nowrap">
+          <div class="flex flex-col gap-1">
+            <span class="text-xs text-slate-500">オープン</span>
+            <span class="text-red-300 font-semibold">${escapeHtml(b.ntnOpen || '—')}</span>
+            <span class="text-xs text-slate-500 mt-1">シールド</span>
+            <span class="text-red-300 font-semibold">${escapeHtml(b.ntnZZ || '—')}</span>
+          </div>
+        </td>
+
+        <td class="py-3 px-3 sm:px-4 text-xs text-slate-400">${escapeHtml(b.note)}</td>
+      </tr>
+    `).join('');
+  };
+
+  [innerSel, outerSel, widthSel, document.getElementById('bb-type-select')].forEach(el => el.addEventListener('change', filterBearings));
+  document.getElementById('bb-code-search').addEventListener('input', filterBearings);
+
+  document.getElementById('bb-reset-btn').addEventListener('click', () => {
+    innerSel.value = '';
+    outerSel.value = '';
+    widthSel.value = '';
+    document.getElementById('bb-type-select').value = 'all';
+    document.getElementById('bb-code-search').value = '';
+    filterBearings();
+  });
+
+  document.querySelectorAll('.bb-preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      innerSel.value = btn.getAttribute('data-inner-d');
+      outerSel.value = btn.getAttribute('data-outer-d');
+      widthSel.value = btn.getAttribute('data-width-b');
+      document.getElementById('bb-code-search').value = '';
+      filterBearings();
+    });
+  });
+
+  filterBearings();
+}
+
 
     /**
      * 15. タブ切替 & 全ビュー再描画
