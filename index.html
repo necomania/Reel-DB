@@ -469,7 +469,7 @@
           <span class="text-xs font-mono text-cyan-400">該当: <strong id="bb-result-count">0</strong> 件</span>
         </div>
         <div class="bearing-lookup-scroll overflow-auto max-h-[72vh]">
-          <table class="bearing-lookup-table w-full min-w-[1050px] text-left border-collapse">
+          <table class="bearing-lookup-table w-full min-w-[900px] text-left border-collapse">
 
 <thead>
   <tr class="border-b border-slate-800 bg-slate-950 text-sm font-mono uppercase tracking-wider">
@@ -479,10 +479,6 @@
 
     <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950 text-pink-300" style="top:0">
       JIS呼び記号
-    </th>
-
-    <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950 text-cyan-300" style="top:0">
-      NMB呼び記号
     </th>
 
     <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950 text-orange-300" style="top:0">
@@ -930,7 +926,7 @@ function parseBB(innerVal, outerVal, widthVal) {
  */
 const BEARING_STANDARDS = [
   { d: 1.0, D: 3.0, B: 1.0, nskOpen: '681',    nmbOpen: 'L-310',    ntnOpen: '681',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-310',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 1.0, D: 3.0, B: 1.5, nskOpen: 'MR 31',  nmbOpen: 'L-310W51', nntnOpen: '',       nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 1.0, D: 3.0, B: 1.5, nskOpen: 'MR 31',  nmbOpen: 'L-310W51', ntnOpen: '',       nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
   { d: 1.0, D: 4.0, B: 1.6, nskOpen: '691',    nmbOpen: 'R-410',    ntnOpen: '691',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-410',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
   { d: 1.0, D: 4.0, B: 2.3, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
   { d: 1.2, D: 4.0, B: 1.8, nskOpen: 'MR 41X', nmbOpen: 'R-412',    ntnOpen: 'BC 1.2-4', nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-412',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
@@ -947,13 +943,13 @@ const BEARING_STANDARDS = [
   { d: 2.0, D: 4.0, B: 1.2, nskOpen: '',       nmbOpen: '',         ntnOpen: '672',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
   { d: 2.0, D: 4.0, B: 2.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
   { d: 2.0, D: 5.0, B: 1.5, nskOpen: '682',    nmbOpen: 'L-520',    ntnOpen: '682',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-520',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.0, D: 5.0, B: 2.0, nskOpen: 'MR 52',  nmbOpen: 'L-520W02', nntnOpen: 'BC2-5',    nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.0, D: 5.0, B: 2.0, nskOpen: 'MR 52',  nmbOpen: 'L-520W02', ntnOpen: 'BC2-5',    nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
   { d: 2.0, D: 5.0, B: 2.3, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '682ZZ',    nmbZZ: 'L-520ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-520ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
   { d: 2.0, D: 5.0, B: 2.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 52ZZ',  nmbZZ: 'L-520ZZW52', nmbSymOpen: 'L-520W52',nmbSymZZ: 'L-520ZZW52',      jisOpen: '',    jisZZ: '',    note: '' },
   { d: 2.0, D: 6.0, B: 2.3, nskOpen: '692',    nmbOpen: 'R-620',    ntnOpen: '692',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-620',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.0, D: 6.0, B: 2.5, nskOpen: 'MR 62',  nmbOpen: 'R-620W52', nntnOpen: 'BC2-6',    nskZZ: 'MR 62ZZ',  nmbZZ: 'R-620ZZY52', nmbSymOpen: 'R-620W52',nmbSymZZ: 'R-620ZZY52',      jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.0, D: 6.0, B: 2.5, nskOpen: 'MR 62',  nmbOpen: 'R-620W52', ntnOpen: 'BC2-6',    nskZZ: 'MR 62ZZ',  nmbZZ: 'R-620ZZY52', nmbSymOpen: 'R-620W52',nmbSymZZ: 'R-620ZZY52',      jisOpen: '',    jisZZ: '',    note: '' },
   { d: 2.0, D: 6.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '692ZZ',    nmbZZ: 'R-620ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-620ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.0, D: 7.0, B: 2.5, nskOpen: 'MR72',   nmbOpen: 'R-720Y52', nntnOpen: 'BC2-7',    nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.0, D: 7.0, B: 2.5, nskOpen: 'MR72',   nmbOpen: 'R-720Y52', ntnOpen: 'BC2-7',    nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
   { d: 2.0, D: 7.0, B: 2.8, nskOpen: '602',    nmbOpen: 'R-720',    ntnOpen: '602',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-720',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
   { d: 2.0, D: 7.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 72ZZ',  nmbZZ: 'R-720ZZY03', nmbSymOpen: '',        nmbSymZZ: 'R-720ZZY03',      jisOpen: '',    jisZZ: '',    note: '' },
   { d: 2.0, D: 7.0, B: 3.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '602ZZ',    nmbZZ: 'R-720ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-720ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
@@ -966,18 +962,18 @@ const BEARING_STANDARDS = [
   { d: 2.5, D: 7.0, B: 2.5, nskOpen: '692X',   nmbOpen: 'R-725',    ntnOpen: '69/2.5',   nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-725',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
   { d: 2.5, D: 7.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: 'R-725ZZY03', nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
   { d: 2.5, D: 7.0, B: 3.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '692XZZ',   nmbZZ: 'R-725ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-725ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.5, D: 8.0, B: 2.5, nskOpen: 'MR 82X', nmbOpen: 'R-825Y52', nntnOpen: 'BC2.5-8',  nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 2.5, D: 8.0, B: 2.5, nskOpen: 'MR 82X', nmbOpen: 'R-825Y52', ntnOpen: 'BC2.5-8',  nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
   { d: 2.5, D: 8.0, B: 2.8, nskOpen: '602X',   nmbOpen: 'R-825',    ntnOpen: '60/2.5',   nskZZ: 'MR82XZZ',  nmbZZ: 'R-825ZZY82', nmbSymOpen: 'R-825',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
   { d: 2.5, D: 8.0, B: 4.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '602XZZ',   nmbZZ: 'R-825ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-825ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
   { d: 3.0, D: 6.0, B: 2.0, nskOpen: 'MR 63',  nmbOpen: 'L-630',    ntnOpen: '673',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-630',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
   { d: 3.0, D: 6.0, B: 2.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 63ZZ',  nmbZZ: 'L-630ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-630ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
   { d: 3.0, D: 7.0, B: 2.0, nskOpen: '683',    nmbOpen: 'L-730',    ntnOpen: '683',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-730',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
   { d: 3.0, D: 7.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '683ZZ',    nmbZZ: 'L-730ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-730ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 3.0, D: 8.0, B: 2.5, nskOpen: 'MR 83',  nmbOpen: 'R-830Y52', nntnOpen: 'BC3-8',    nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 3.0, D: 8.0, B: 2.5, nskOpen: 'MR 83',  nmbOpen: 'R-830Y52', ntnOpen: 'BC3-8',    nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
   { d: 3.0, D: 8.0, B: 3.0, nskOpen: '693',    nmbOpen: 'R-830',    ntnOpen: '693',      nskZZ: '',         nmbZZ: 'R-830ZZY03', nmbSymOpen: 'R-830',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
   { d: 3.0, D: 8.0, B: 3.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
   { d: 3.0, D: 8.0, B: 4.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '693ZZ',    nmbZZ: 'R-830ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-830ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 3.0, D: 9.0, B: 2.5, nskOpen: 'MR 93',  nmbOpen: 'R-930Y52', nntnOpen: 'BC3-9',    nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-930Y52',nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
+  { d: 3.0, D: 9.0, B: 2.5, nskOpen: 'MR 93',  nmbOpen: 'R-930Y52', ntnOpen: 'BC3-9',    nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-930Y52',nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
   { d: 3.0, D: 9.0, B: 3.0, nskOpen: '603',    nmbOpen: 'R-930',    ntnOpen: '603',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-930',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
   { d: 3.0, D: 9.0, B: 4.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 93ZZ',  nmbZZ: 'R-930ZZY04', nmbSymOpen: '',        nmbSymZZ: 'R-930ZZY04',      jisOpen: '',    jisZZ: '',    note: '' },
   { d: 3.0, D: 9.0, B: 5.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '603ZZ',    nmbZZ: 'R-930ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-930ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
@@ -1966,36 +1962,20 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
   const ac = accent === 'emerald' ? 'emerald' : 'cyan';
   const dim = bb ? formatBBDim(bb) : '—';
 
-  const cell = (name, open, zz, tone = 'slate') => {
-    const zzToneClass =
-      tone === 'cyan'
-        ? 'text-cyan-300'
-        : tone === 'emerald'
-          ? 'text-emerald-300'
-          : 'text-slate-200';
-
-    return `
-      <div class="rounded-lg bg-slate-950/70 border border-slate-800 px-3 py-3 min-w-0">
-        <div class="text-xs text-slate-500 font-semibold mb-1">${name}</div>
-        <div class="space-y-1.5 text-sm font-mono">
-          <div class="flex items-start gap-2">
-            <span class="w-9 shrink-0 text-[11px] text-slate-600 pt-0.5">OPEN</span>
-            <span class="min-w-0 break-all text-slate-200">${escapeHtml(open || '—')}</span>
-          </div>
-          <div class="flex items-start gap-2 border-t border-slate-800/80 pt-1.5">
-            <span class="w-9 shrink-0 text-[11px] text-slate-600 pt-0.5">ZZ</span>
-            <span class="min-w-0 break-all ${zzToneClass}">${escapeHtml(zz || '—')}</span>
-          </div>
-        </div>
-      </div>
-    `.trim();
-  };
-
   const cardBorderClass =
     ac === 'emerald' ? 'border-emerald-500/25' : 'border-cyan-500/25';
   const codeBadgeClass =
     ac === 'emerald' ? 'text-emerald-300' : 'text-cyan-300';
   const dimValueClass = bb ? 'text-white' : 'text-slate-600';
+
+  const nmbSymOpenSub =
+    spec?.nmbSymOpen && spec.nmbSymOpen !== spec.nmbOpen
+      ? `<span class="text-[11px] text-cyan-300/90">呼び記号: ${escapeHtml(spec.nmbSymOpen)}</span>`
+      : '';
+  const nmbSymZZSub =
+    spec?.nmbSymZZ && spec.nmbSymZZ !== spec.nmbZZ
+      ? `<span class="text-[11px] text-cyan-300/90">呼び記号: ${escapeHtml(spec.nmbSymZZ)}</span>`
+      : '';
 
   return `
     <article class="bearing-slot-card rounded-xl border ${cardBorderClass} bg-slate-950/50 p-4 sm:p-5 min-w-0">
@@ -2023,43 +2003,49 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-4">
-        ${cell('NSK', spec?.nskOpen, spec?.nskZZ, 'cyan')}
-        ${cell('MINEBEA / NMB', spec?.nmbOpen, spec?.nmbZZ, 'emerald')}
-        ${cell('NTN', spec?.ntnOpen, spec?.ntnZZ)}
-
+        <!-- JIS呼び記号：ピンク -->
         <div class="rounded-lg bg-slate-950/70 border border-slate-800 px-3 py-3 min-w-0">
-          <div class="text-xs text-slate-500 font-semibold mb-1">REFERENCE SYMBOL</div>
-<div class="space-y-1.5 text-[10px] font-mono">
+          <div class="text-xs text-pink-300 font-semibold mb-1.5">JIS呼び記号</div>
+          <div class="flex flex-col gap-1 font-mono">
+            <span class="text-xs text-slate-500">オープン</span>
+            <span class="text-sm text-pink-300 font-semibold break-all">${escapeHtml(spec?.jisOpen || '—')}</span>
+            <span class="text-xs text-slate-500 mt-1">シールド</span>
+            <span class="text-sm text-pink-300 font-semibold break-all">${escapeHtml(spec?.jisZZ || '—')}</span>
+          </div>
+        </div>
 
-  <div class="grid grid-cols-[52px_8px_minmax(0,1fr)] gap-x-1 text-cyan-200">
-    <span>JIS OPEN</span><span>：</span>
-    <span class="min-w-0 break-all !border-0 !bg-transparent !rounded-none !shadow-none">
-  ${escapeHtml(spec?.jisOpen || '—')}
-</span>
-  </div>
+        <!-- NSK：オレンジ -->
+        <div class="rounded-lg bg-slate-950/70 border border-slate-800 px-3 py-3 min-w-0">
+          <div class="text-xs text-orange-300 font-semibold mb-1.5">NSK</div>
+          <div class="flex flex-col gap-1 font-mono">
+            <span class="text-xs text-slate-500">オープン</span>
+            <span class="text-sm text-orange-300 font-semibold break-all">${escapeHtml(spec?.nskOpen || '—')}</span>
+            <span class="text-xs text-slate-500 mt-1">シールド</span>
+            <span class="text-sm text-orange-300 font-semibold break-all">${escapeHtml(spec?.nskZZ || '—')}</span>
+          </div>
+        </div>
 
-  <div class="grid grid-cols-[52px_8px_minmax(0,1fr)] gap-x-1 border-t border-slate-800/80 pt-1.5 text-cyan-200">
-    <span>JIS ZZ</span><span>：</span>
-    <span class="min-w-0 break-all !border-0 !bg-transparent !rounded-none !shadow-none">
-  ${escapeHtml(spec?.jisOpen || '—')}
-</span>
-  </div>
+        <!-- Minebea NMB（基本型番＋呼び記号統合）：緑・水色 -->
+        <div class="rounded-lg bg-slate-950/70 border border-slate-800 px-3 py-3 min-w-0">
+          <div class="text-xs text-emerald-300 font-semibold mb-1.5">Minebea NMB</div>
+          <div class="flex flex-col gap-1 font-mono">
+            <span class="text-xs text-slate-500">オープン</span>
+            <span class="text-sm text-emerald-300 font-semibold break-all">${escapeHtml(spec?.nmbOpen || '—')}</span>
+            ${nmbSymOpenSub}
+            <span class="text-xs text-slate-500 mt-1">シールド</span>
+            <span class="text-sm text-emerald-300 font-semibold break-all">${escapeHtml(spec?.nmbZZ || '—')}</span>
+            ${nmbSymZZSub}
+          </div>
+        </div>
 
-  <div class="grid grid-cols-[52px_8px_minmax(0,1fr)] gap-x-1 border-t border-slate-800/80 pt-1.5 text-emerald-200">
-    <span>NMB OPEN</span><span>：</span>
-    <span class="min-w-0 break-all !border-0 !bg-transparent !rounded-none !shadow-none">
-  ${escapeHtml(spec?.jisOpen || '—')}
-</span>
-  </div>
-
-  <div class="grid grid-cols-[52px_8px_minmax(0,1fr)] gap-x-1 border-t border-slate-800/80 pt-1.5 text-emerald-200">
-    <span>NMB ZZ</span><span>：</span>
-    <span class="min-w-0 break-all !border-0 !bg-transparent !rounded-none !shadow-none">
-  ${escapeHtml(spec?.jisOpen || '—')}
-</span>
-  </div>
-
-</div>
+        <!-- NTN：赤 -->
+        <div class="rounded-lg bg-slate-950/70 border border-slate-800 px-3 py-3 min-w-0">
+          <div class="text-xs text-red-300 font-semibold mb-1.5">NTN</div>
+          <div class="flex flex-col gap-1 font-mono">
+            <span class="text-xs text-slate-500">オープン</span>
+            <span class="text-sm text-red-300 font-semibold break-all">${escapeHtml(spec?.ntnOpen || '—')}</span>
+            <span class="text-xs text-slate-500 mt-1">シールド</span>
+            <span class="text-sm text-red-300 font-semibold break-all">${escapeHtml(spec?.ntnZZ || '—')}</span>
           </div>
         </div>
       </div>
@@ -2535,6 +2521,15 @@ function initBearingLookup() {
     const typeVal = document.getElementById('bb-type-select').value;
 
     const matches = BEARING_STANDARDS.filter(b => {
+      const hasAnyPartNumber = Boolean(
+        b.jisOpen || b.jisZZ ||
+        b.nmbSymOpen || b.nmbSymZZ ||
+        b.nskOpen || b.nskZZ ||
+        b.nmbOpen || b.nmbZZ ||
+        b.ntnOpen || b.ntnZZ
+      );
+      if (!hasAnyPartNumber) return false;
+
       if (dVal && Number(b.d) !== Number(dVal)) return false;
       if (DVal && Number(b.D) !== Number(DVal)) return false;
       if (BVal && Number(b.B) !== Number(BVal)) return false;
@@ -2552,7 +2547,7 @@ function initBearingLookup() {
     const tbody = document.getElementById('bb-table-body');
 
     if (matches.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-slate-500">条件に一致するベアリングがありません。寸法・種類・品番を変更してください。</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-slate-500">条件に一致するベアリングがありません。寸法・種類・品番を変更してください。</td></tr>';
       return;
     }
 
@@ -2575,16 +2570,6 @@ function initBearingLookup() {
           </div>
         </td>
 
-        <!-- NMB呼び記号：水色 -->
-        <td class="py-3 px-3 sm:px-4 font-mono whitespace-nowrap">
-          <div class="flex flex-col gap-1">
-            <span class="text-xs text-slate-500">オープン</span>
-            <span class="text-cyan-300 font-semibold">${escapeHtml(b.nmbSymOpen || '—')}</span>
-            <span class="text-xs text-slate-500 mt-1">シールド</span>
-            <span class="text-cyan-300 font-semibold">${escapeHtml(b.nmbSymZZ || '—')}</span>
-          </div>
-        </td>
-
         <!-- NSK：オレンジ -->
         <td class="py-3 px-3 sm:px-4 font-mono whitespace-nowrap">
           <div class="flex flex-col gap-1">
@@ -2595,13 +2580,15 @@ function initBearingLookup() {
           </div>
         </td>
 
-        <!-- Minebea NMB：緑 -->
+        <!-- Minebea NMB（基本型番＋呼び記号統合）：緑・水色 -->
         <td class="py-3 px-3 sm:px-4 font-mono whitespace-nowrap">
           <div class="flex flex-col gap-1">
             <span class="text-xs text-slate-500">オープン</span>
             <span class="text-emerald-300 font-semibold">${escapeHtml(b.nmbOpen || '—')}</span>
+            ${b.nmbSymOpen && b.nmbSymOpen !== b.nmbOpen ? `<span class="text-[11px] text-cyan-300/90">呼び記号: ${escapeHtml(b.nmbSymOpen)}</span>` : ''}
             <span class="text-xs text-slate-500 mt-1">シールド</span>
             <span class="text-emerald-300 font-semibold">${escapeHtml(b.nmbZZ || '—')}</span>
+            ${b.nmbSymZZ && b.nmbSymZZ !== b.nmbZZ ? `<span class="text-[11px] text-cyan-300/90">呼び記号: ${escapeHtml(b.nmbSymZZ)}</span>` : ''}
           </div>
         </td>
 
