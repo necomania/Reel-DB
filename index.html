@@ -1817,6 +1817,17 @@ const BEARING_STANDARDS = [
       sensitivity: 'base'
     });
 
+    function formatModelWithGearRatio(reel) {
+      if (!reel) return '';
+      const base = String(reel.model ?? '');
+      if (reel.gearRatio === null || reel.gearRatio === undefined || String(reel.gearRatio).trim() === '') {
+        return base;
+      }
+      const num = Number(reel.gearRatio);
+      const ratioStr = !isNaN(num) ? num.toFixed(1) : String(reel.gearRatio).trim();
+      return `${base}【${ratioStr}:1】`;
+    }
+
     function compareModelNames(a, b) {
       return modelNameCollator.compare(
         String(a?.model ?? ''),
@@ -1911,7 +1922,7 @@ const BEARING_STANDARDS = [
 
       modelSelect.innerHTML =
         '<option value="">選択しない</option>' +
-        filtered.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.model)}</option>`).join('');
+        filtered.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(formatModelWithGearRatio(r))}</option>`).join('');
 
       if (!filtered.some(r => r.id === selectedBaitId)) {
         selectedBaitId = '';
@@ -1928,7 +1939,7 @@ const BEARING_STANDARDS = [
             : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
         }">
           ${hasBB ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>' : ''}
-          <span>${escapeHtml(r.model)}</span>
+          <span>${escapeHtml(formatModelWithGearRatio(r))}</span>
         </button>`;
       }).join('');
 
@@ -2100,7 +2111,7 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
                 <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-bold">${escapeHtml(reel.brand)}</span>
                 <span class="text-xs font-mono text-slate-500">BAITCASTING</span>
               </div>
-              <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">${escapeHtml(reel.model)}</h3>
+              <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">${escapeHtml(formatModelWithGearRatio(reel))}</h3>
               ${reel.bodyType ? `<div class="text-xs text-slate-400 mt-1">Body Type: ${escapeHtml(reel.bodyType)}</div>` : ''}
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -2206,7 +2217,7 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
       document.getElementById('detail-compare-toggle').onclick = () => toggleCompareId(reel.id);
       document.getElementById('copy-reel-spec-btn').onclick = () => {
         const lines = [
-          `【${reel.brand} ${reel.model}】`,
+          `【${reel.brand} ${formatModelWithGearRatio(reel)}】`,
           `ギア比: ${reel.gearRatio || '-'} / 巻上長: ${maxWind}cm / スプール: ${reel.spoolDia || '-'}×${reel.spoolWidth || '-'}mm (${formatSpoolWeight(reel.spoolWeightMain) || '-'})`,
           `Brake Type: ${reel.brakeType || '-'} / Reel Weight: ${reel.reelWeight ?? '-'}g / Cast Weight: ${reel.castWeight ?? '-'}g`,
           `Line Capacity 1:\n${reel.lineCapacity1 || '-'}`,
@@ -2264,7 +2275,7 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
           <div class="flex items-start justify-between gap-2">
             <div>
               <div class="text-sm font-mono text-cyan-400">${escapeHtml(r.brand)}</div>
-              <div class="text-sm font-bold text-white">${escapeHtml(r.model)}</div>
+              <div class="text-sm font-bold text-white">${escapeHtml(formatModelWithGearRatio(r))}</div>
             </div>
             <button type="button" data-remove-compare="${escapeHtml(r.id)}" class="text-xs text-slate-500 hover:text-rose-400 px-1.5 py-0.5 rounded bg-slate-950">×</button>
           </div>
@@ -2347,7 +2358,7 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
 
       modelSelect.innerHTML =
         '<option value="">選択しない</option>' +
-        filtered.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.model)}</option>`).join('');
+        filtered.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(formatModelWithGearRatio(r))}</option>`).join('');
 
       if (!filtered.some(r => r.id === selectedSpinId)) {
         selectedSpinId = '';
@@ -2365,7 +2376,7 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
               ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200 font-semibold'
               : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
           }">
-          ${escapeHtml(r.model)}
+          ${escapeHtml(formatModelWithGearRatio(r))}
         </button>`;
       }).join('');
 
@@ -2425,7 +2436,7 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
             </div>
 
             <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">
-              ${escapeHtml(reel.model)}
+              ${escapeHtml(formatModelWithGearRatio(reel))}
             </h3>
           </div>
 
