@@ -147,6 +147,11 @@
           </div>
         </div>
 
+        <!-- トップ注釈文 & 著作権・利用案内リンク -->
+        <div class="mb-2 text-[11px] sm:text-xs text-slate-400 leading-relaxed">
+          このデータベースは、AliExpressの商品ページ記載の情報と私自身および友人の実測値を合わせたものです。詳しくは、<button type="button" data-open-terms-tab class="text-cyan-400 hover:text-cyan-300 underline underline-offset-2 font-medium transition-colors">著作権および掲載情報の利用について</button>をご覧ください。
+        </div>
+
                              <!-- ステータス & クイック同期バー -->
         <div class="grid grid-cols-4 lg:flex lg:flex-wrap items-center justify-end gap-1 sm:gap-2 text-[11px] sm:text-xs">
           <div class="hidden lg:flex items-center gap-2 bg-slate-850 border border-slate-800 px-3 py-1.5 rounded-xl">
@@ -230,6 +235,10 @@
         <button data-tab="sync" class="tab-btn group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/30 whitespace-nowrap transition-all">
           <svg id="sync-tab-lock-icon" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
           スプレッドシート連携
+        </button>
+        <button data-tab="terms" class="tab-btn group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/30 whitespace-nowrap transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          著作権および掲載情報の利用について
         </button>
       </nav>
     </div>
@@ -775,6 +784,75 @@
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 6: 著作権および掲載情報の利用について                           -->
+    <!-- =================================================================== -->
+    <section id="tab-terms" class="tab-panel hidden space-y-4 sm:space-y-6">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-7 shadow-xl space-y-6 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div class="pb-4 border-b border-slate-800">
+          <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+            <span class="w-2 h-5 bg-cyan-400 rounded-full inline-block"></span>
+            著作権および掲載情報の利用について
+          </h2>
+        </div>
+
+        <p>
+          当サイトに掲載されている文章、画像、図表、スペック情報、その他のコンテンツに関する著作権およびその他の知的財産権は、特段の記載がない限り、当サイト運営者に帰属します。ただし、第三者が権利を有するコンテンツについては、この限りではありません。
+        </p>
+
+        <div class="space-y-2">
+          <h3 class="text-base font-bold text-white">個人での利用について</h3>
+          <p>
+            当サイトの掲載情報を、ご自身の知識習得や製品選び、購入検討などの参考資料として閲覧・利用していただくことは自由です。
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-base font-bold text-white">引用について</h3>
+          <p>
+            著作権法で認められる適正な範囲および方法による引用は可能です。
+          </p>
+          <p>
+            引用にあたっては、引用部分とご自身の文章を明確に区別し、出典として当サイト名および該当ページのURLを明記してください。
+          </p>
+        </div>
+
+        <div class="space-y-2.5">
+          <h3 class="text-base font-bold text-white">禁止事項</h3>
+          <p>
+            当サイトの掲載コンテンツおよび情報について、以下の行為を禁止します。
+          </p>
+          <ul class="list-disc list-inside space-y-1.5 pl-1 text-slate-300">
+            <li>記事・文章・画像などの全部または一部の無断転載、複製、再配布</li>
+            <li>掲載されているスペック情報、価格情報、比較表、その他のデータを抜き出して転載・公開・配布する行為</li>
+            <li>当サイトの掲載情報を利用して、独自のデータベースや製品一覧表などを作成し、公開・配布する行為</li>
+            <li>上記の情報を、ウェブサイト、SNS、チャット、グループ、オンラインコミュニティなどを通じて共有・配布する行為</li>
+            <li>プログラム、スクレイピングツール、その他の自動化された手段によって掲載情報を収集・取得する行為</li>
+          </ul>
+          <p>
+            これらの行為は、個人・法人を問わず、また公開範囲や配布先の規模を問わずお断りしています。
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-base font-bold text-white">その他の利用について</h3>
+          <p>
+            上記に該当しない利用であっても、当サイトの掲載コンテンツや情報を二次利用される場合は、事前にお問い合わせフォームよりご相談ください。
+          </p>
+          <p>
+            利用目的や方法を確認のうえ、個別に対応させていただきます。
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-base font-bold text-white">リンクについて</h3>
+          <p>
+            当サイトへのリンクは、原則として自由です。事前の許可やご連絡は必要ありません。
+          </p>
+        </div>
       </div>
     </section>
 
@@ -2738,6 +2816,13 @@ function initBearingLookup() {
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      document.querySelectorAll('[data-open-terms-tab]').forEach(el => {
+        el.addEventListener('click', () => {
+          switchTab('terms');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
       });
 
       document.getElementById('header-quick-sync-btn').addEventListener('click', () => {
