@@ -1,4 +1,4 @@
-＝<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -40,22 +40,6 @@
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    /* Bearing lookup: sticky top header row + sticky first dimension column */
-    .bearing-lookup-scroll { position: relative; overscroll-behavior: contain; }
-    .bearing-lookup-table { border-collapse: separate; border-spacing: 0; }
-    .bearing-lookup-table thead th { position: sticky; top: 0; z-index: 20; background: #020617; box-shadow: 0 1px 0 rgba(51,65,85,.75); }
-    .bearing-lookup-table thead th:first-child { left: 0; z-index: 30; min-width: 155px; }
-    .bearing-lookup-table tbody td:first-child { position: sticky; left: 0; z-index: 10; background: #0f172a; box-shadow: 1px 0 0 rgba(51,65,85,.65); }
-    @media (max-width: 640px) {
-      .bearing-lookup-table thead th:first-child, .bearing-lookup-table tbody td:first-child { min-width: 145px; }
-      .bearing-lookup-table thead th { white-space: normal; line-height: 1.35; }
-    }
-
-    /* 候補機種の横スクロール案内はPCのマウス操作環境のみ表示 */
-    .bait-scroll-hint { display: none; }
-    @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
-      .bait-scroll-hint { display: block; }
-    }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
@@ -84,7 +68,7 @@
       <div class="px-4 sm:px-5 py-4 bg-slate-850 border-b border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Code.gs</span>
-          <h3 class="text-lg sm:text-xl font-bold text-white">非公開スプレッドシート連携用 Google Apps Script</h3>
+          <h3 class="text-sm sm:text-base font-bold text-white">非公開スプレッドシート連携用 Google Apps Script</h3>
         </div>
         <button id="close-gas-modal" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -116,10 +100,10 @@
   <!-- ヘッダー -->
   <header class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 sm:py-3.5 gap-2.5 sm:gap-3">
-        <!-- ロゴ & タイトル -->
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2.5 sm:gap-3">
+      <div class="flex flex-col py-3 sm:py-3.5 gap-2.5">
+        <!-- 1行目: ロゴ & タイトル + ステータス -->
+        <div class="flex items-center justify-between gap-3 min-w-0">
+          <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 shrink-0">
               <svg class="w-5 h-5 sm:w-6 sm:h-6 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <circle cx="12" cy="12" r="9"/>
@@ -134,27 +118,15 @@
                 <circle cx="7.4" cy="16.6" r="1" fill="currentColor"/>
               </svg>
             </div>
-            <div>
-              <div class="flex items-center gap-2">
-                <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">中華リールスペック表 <span class="text-xs font-mono font-normal px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">Private-Sync</span></h1>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-base sm:text-lg font-bold tracking-tight text-white whitespace-nowrap">中華リールスペック表 <span class="text-xs font-mono font-normal px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">Private-Sync</span></h1>
               </div>
-              <p class="text-xs text-slate-400 hidden sm:block">CDM Baitcasting / Spinning Spec & Miniature Bearing Cross-Reference</p>
+              <p class="text-xs text-slate-400 hidden sm:block truncate">CDM Baitcasting / Spinning Spec & Miniature Bearing Cross-Reference</p>
             </div>
           </div>
-          <div class="flex sm:hidden items-center gap-1.5 text-xs font-mono text-slate-400 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700/70">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span id="mobile-db-count">0</span> 件
-          </div>
-        </div>
 
-        <!-- トップ注釈文 & 著作権・利用案内リンク -->
-        <div class="mb-2 text-[11px] sm:text-xs text-slate-400 leading-relaxed">
-          このデータベースは、AliExpressの商品ページ記載の情報と私自身および友人の実測値を合わせたものです。<br> 詳しくは、<button type="button" data-open-terms-tab class="text-cyan-400 hover:text-cyan-300 underline underline-offset-2 font-medium transition-colors">著作権および掲載情報の利用について</button>をご覧ください。
-        </div>
-
-                             <!-- ステータス & クイック同期バー -->
-        <div class="grid grid-cols-4 lg:flex lg:flex-wrap items-center justify-end gap-1 sm:gap-2 text-[11px] sm:text-xs">
-          <div class="hidden lg:flex items-center gap-2 bg-slate-850 border border-slate-800 px-3 py-1.5 rounded-xl">
+          <div class="hidden sm:flex items-center gap-2 bg-slate-850 border border-slate-800 px-3 py-1.5 rounded-xl text-xs whitespace-nowrap shrink-0">
             <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
             <span id="sync-source-label" class="text-slate-400">内蔵プリセット</span>
             <span class="text-slate-600">|</span>
@@ -162,8 +134,17 @@
             <span id="header-reel-count" class="font-mono font-semibold text-white">0</span>
           </div>
 
+          <div class="flex sm:hidden items-center gap-1.5 text-xs font-mono text-slate-400 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700/70 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="mobile-db-count">0</span> 件
+          </div>
+        </div>
+
+        <!-- 2行目: クイック同期 & 投稿・連絡ボタンバー -->
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-start gap-1.5 sm:gap-2 text-[11px] sm:text-xs">
+
           <!-- ヘッダークイック同期ボタン -->
-          <button id="header-quick-sync-btn" class="w-full lg:w-auto justify-center whitespace-nowrap px-1.5 sm:px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-semibold flex items-center gap-1.5 transition-all" title="スプレッドシート連携タブへ移動または最新データを取得">
+          <button id="header-quick-sync-btn" class="w-full lg:w-auto justify-center whitespace-nowrap px-2.5 sm:px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-semibold inline-flex items-center gap-1.5 transition-all" title="スプレッドシート連携タブへ移動または最新データを取得">
             <svg id="header-sync-icon" class="hidden sm:inline-block w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
             <span id="header-sync-text">シート同期</span>
           </button>
@@ -173,7 +154,7 @@
              target="_blank"
              rel="noopener noreferrer"
              id="header-form-link"
-             class="w-full lg:w-auto justify-center whitespace-nowrap px-1.5 sm:px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-semibold flex items-center gap-1.5 transition-all">
+             class="w-full lg:w-auto justify-center whitespace-nowrap px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-semibold inline-flex items-center gap-1.5 transition-all">
             <svg class="hidden sm:inline-block w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828z"/>
@@ -186,7 +167,7 @@
              target="_blank"
              rel="noopener noreferrer"
              id="header-spinning-form-link"
-             class="w-full lg:w-auto justify-center whitespace-nowrap px-1.5 sm:px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-semibold flex items-center gap-1.5 transition-all">
+             class="w-full lg:w-auto justify-center whitespace-nowrap px-2.5 sm:px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-semibold inline-flex items-center gap-1.5 transition-all">
             <svg class="hidden sm:inline-block w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828z"/>
@@ -194,25 +175,21 @@
             <span>スピニング投稿</span>
           </a>
 
-          <!-- ご意見・ご連絡リンク -->
+          <!-- ご意見・連絡リンク -->
           <a href="https://forms.gle/skHBwp7kqpFfipfT6"
              target="_blank"
              rel="noopener noreferrer"
              id="header-feedback-link"
-             class="w-full lg:w-auto justify-center whitespace-nowrap px-1.5 sm:px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-semibold flex items-center gap-1.5 transition-all"
+             class="w-full lg:w-auto justify-center whitespace-nowrap px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-semibold inline-flex items-center gap-1.5 transition-all"
              title="ご意見・ご要望・修正依頼フォーム">
             <svg class="hidden sm:inline-block w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
             </svg>
-            <span>ご意見・ご連絡</span>
+            <span>ご意見・連絡</span>
           </a>
         </div>
-
-             
-     
-            
-         
+      </div>
 
       <!-- ナビゲーションタブ -->
       <nav class="flex overflow-x-auto no-scrollbar -mb-px gap-1 sm:gap-2 pb-1 sm:pb-0" aria-label="Tabs">
@@ -228,6 +205,14 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
           ベアリング品番逆引き
         </button>
+        <button data-tab="oil-story" class="tab-btn group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/30 whitespace-nowrap transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+          オイルなどの小話
+        </button>
+        <button data-tab="mag-brake" class="tab-btn group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/30 whitespace-nowrap transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          マグネットブレーキ小話
+        </button>
         <button data-tab="submit" class="tab-btn group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/30 whitespace-nowrap transition-all">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
           データ投稿
@@ -235,10 +220,6 @@
         <button data-tab="sync" class="tab-btn group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/30 whitespace-nowrap transition-all">
           <svg id="sync-tab-lock-icon" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
           スプレッドシート連携
-        </button>
-        <button data-tab="terms" class="tab-btn group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/30 whitespace-nowrap transition-all">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          著作権および掲載情報の利用について
         </button>
       </nav>
     </div>
@@ -254,17 +235,11 @@
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-5 shadow-xl">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-slate-800/80">
           <div>
-            <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+            <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
               <span class="w-2 h-5 bg-cyan-400 rounded-full inline-block"></span>
               ベイトリール 機種選択＆絞り込み
             </h2>
             <p class="text-xs text-slate-400 mt-0.5">ブランド・モデル選択、またはスプール径・キーワードで該当機種のベアリング寸法と適合型番を照会</p>
-          </div>
-          <div class="flex items-center gap-2 self-start md:self-auto">
-            <button type="button" id="toggle-compare-panel-btn" class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 flex items-center gap-1.5 transition-all">
-              比較モード (<span id="compare-count-badge">0</span>/3)
-            </button>
-            <button type="button" id="clear-compare-btn" class="hidden px-2 py-1 text-[11px] text-slate-400 hover:text-rose-300 bg-slate-950 border border-slate-800 rounded-lg">クリア</button>
           </div>
           <button id="bait-reset-filter" class="self-start md:self-auto text-xs text-slate-400 hover:text-cyan-400 flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-850 border border-slate-800 transition-colors">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
@@ -279,35 +254,43 @@
               <option value="ALL">すべてのブランド</option>
             </select>
           </div>
-          <div class="lg:col-span-4">
-            <label for="bait-model-select" class="block text-xs font-medium text-slate-400 mb-1.5">Model(機種名)</label>
+          <div class="lg:col-span-3">
+            <label for="bait-model-select" class="block text-xs font-medium text-slate-400 mb-1.5">Model (機種名)</label>
             <select id="bait-model-select" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-cyan-500 transition-colors"></select>
           </div>
-          <div class="lg:col-span-3">
+          <div class="lg:col-span-2">
             <label for="bait-keyword" class="block text-xs font-medium text-slate-400 mb-1.5">キーワード検索</label>
             <div class="relative">
-              <input id="bait-keyword" type="text" placeholder="例: Aurora, 28mm, DC..." class="w-full bg-slate-950 border border-slate-700/80 rounded-xl pl-9 pr-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors">
+              <input id="bait-keyword" type="text" placeholder="例: Aurora, DC..." class="w-full bg-slate-950 border border-slate-700/80 rounded-xl pl-9 pr-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors">
               <svg class="w-4 h-4 text-slate-500 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
             </div>
           </div>
           <div class="lg:col-span-2">
-            <label for="bait-spool-filter" class="block text-xs font-medium text-slate-400 mb-1.5">スプール径</label>
-            <select id="bait-spool-filter" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors">
-              <option value="ALL">全サイズ</option>
-              <option value="28">28mm (BFS)</option>
-              <option value="30">30mm</option>
-              <option value="32">32mm</option>
-              <option value="34+">34mm以上</option>
+            <label for="bait-body-type-filter" class="block text-xs font-medium text-slate-400 mb-1.5">BodyType</label>
+            <select id="bait-body-type-filter" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors">
+              <option value="ALL">すべて</option>
             </select>
           </div>
-
+          <div class="lg:col-span-2">
+            <label for="bait-brake-type-filter" class="block text-xs font-medium text-slate-400 mb-1.5">BrakeType</label>
+            <select id="bait-brake-type-filter" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors">
+              <option value="ALL">すべて</option>
+            </select>
+          </div>
         </div>
 
-        <!-- クイックチップ＆候補リスト -->
+        <!-- SpoolFilter クイックチップ＆候補リスト -->
         <div class="mt-3.5 pt-3 border-t border-slate-800/70 flex flex-col gap-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-sm font-mono text-slate-500 mr-1">SpoolFilter:</span>
+              <span class="text-[11px] font-mono text-slate-400 mr-1">SpoolFilter:</span>
+              <select id="bait-spool-filter" class="hidden">
+                <option value="ALL">ALL</option>
+                <option value="28">28</option>
+                <option value="30">30</option>
+                <option value="32">32</option>
+                <option value="34+">34+</option>
+              </select>
               <button type="button" data-spool-chip="ALL" class="spool-chip px-2.5 py-1 rounded-lg text-xs font-mono border transition-all bg-cyan-500/20 border-cyan-400 text-cyan-300">All</button>
               <button type="button" data-spool-chip="28" class="spool-chip px-2.5 py-1 rounded-lg text-xs font-mono border transition-all bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200">28mm</button>
               <button type="button" data-spool-chip="30" class="spool-chip px-2.5 py-1 rounded-lg text-xs font-mono border transition-all bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200">30mm</button>
@@ -318,31 +301,19 @@
                 BB寸法記録ありのみ
               </button>
             </div>
-          </div>
-          <div class="flex flex-col gap-2.5 pl-1">
-            <div class="flex flex-wrap items-start gap-x-1.5 sm:gap-x-3 gap-y-1.5">
-              <span class="text-sm font-mono text-slate-500 w-auto sm:w-24 shrink-0 pt-1">BodyType:</span>
-              <div id="bait-body-filter-chips" class="contents"></div>
-              <select id="bait-body-filter" class="hidden"><option value="ALL">すべて</option></select>
-            </div>
-            <div class="flex flex-wrap items-start gap-x-1.5 sm:gap-x-3 gap-y-1.5">
-              <span class="text-sm font-mono text-slate-500 w-auto sm:w-24 shrink-0 pt-1">BrakeType:</span>
-              <div id="bait-brake-filter-chips" class="contents"></div>
-              <select id="bait-brake-filter" class="hidden"><option value="ALL">すべて</option></select>
+            <div class="flex items-center gap-2">
+              <button type="button" id="toggle-compare-panel-btn" class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 flex items-center gap-1.5 transition-all">
+                比較モード (<span id="compare-count-badge">0</span>/3)
+              </button>
+              <button type="button" id="clear-compare-btn" class="hidden px-2 py-1 rounded-lg text-[11px] text-slate-400 hover:text-rose-300 bg-slate-950 border border-slate-800">クリア</button>
             </div>
           </div>
-          <div class="flex flex-col gap-1">
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-              <span class="text-sm font-mono text-slate-500 shrink-0">候補機種 (<span id="bait-match-count">0</span>):</span>
-              <div id="bait-quick-pills" class="flex items-center gap-1.5"></div>
-            </div>
-            <span class="bait-scroll-hint text-[11px] text-slate-500">候補機種の上にマウスカーソルを置き、Shift キーを押しながらホイールを回すと横スクロールします。</span>
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <span class="text-[11px] font-mono text-slate-500 shrink-0">候補機種 (<span id="bait-match-count">0</span>):</span>
+            <div id="bait-quick-pills" class="flex items-center gap-1.5"></div>
           </div>
         </div>
       </div>
-
-      <!-- 選択中ベイトリール詳細ビュー -->
-      <div id="bait-detail-container" class="space-y-4 sm:space-y-6"></div>
 
       <!-- 機種比較ビューア -->
       <div id="compare-section" class="hidden bg-slate-900/95 border border-amber-500/30 rounded-2xl p-3.5 sm:p-6 shadow-2xl space-y-4">
@@ -355,6 +326,9 @@
         </div>
         <div id="compare-grid-container" class="overflow-x-auto"></div>
       </div>
+
+      <!-- 選択中ベイトリール詳細ビュー -->
+      <div id="bait-detail-container" class="space-y-4 sm:space-y-6"></div>
     </section>
 
 
@@ -365,7 +339,7 @@
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-5 shadow-xl">
 
         <div class="pb-3.5 mb-3.5 border-b border-slate-800/80">
-          <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+          <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
             <span class="w-2 h-5 bg-emerald-400 rounded-full inline-block"></span>
             スピニングリール 機種選択＆スペック照会
           </h2>
@@ -395,7 +369,7 @@
 
         <!-- 候補機種・クイック選択 -->
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar mt-3.5 pt-3 border-t border-slate-800/70">
-          <span class="text-sm font-mono text-slate-500 shrink-0">
+          <span class="text-[11px] font-mono text-slate-500 shrink-0">
             候補機種 (<span id="spin-match-count">0</span>):
           </span>
           <div id="spin-quick-pills" class="flex items-center gap-1.5"></div>
@@ -420,7 +394,7 @@
               <span class="w-2 h-5 bg-cyan-400 rounded-full inline-block"></span>
               ミニチュアベアリング 寸法逆引き検索
             </h2>
-            <p class="text-xs text-slate-400 mt-0.5">寸法・JIS／NMB呼び記号・メーカー品番で検索（オープン／シールド切替対応）</p>
+            <p class="text-xs text-slate-400 mt-0.5">ノギスで測定した「内径 × 外径 × 幅 (mm)」からJIS呼び番号およびNSK / Minebea / NTN型番を特定</p>
           </div>
           <button id="bb-reset-btn" class="self-start sm:self-auto px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-medium transition-colors">条件をリセット</button>
         </div>
@@ -445,12 +419,6 @@
             </select>
           </div>
           <div>
-            <label for="bb-type-select" class="block text-xs font-semibold text-violet-400 mb-1.5">種類</label>
-            <select id="bb-type-select" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-violet-400">
-              <option value="all">オープン・シールド両方</option><option value="open">オープン型</option><option value="zz">シールド（ZZ）</option>
-            </select>
-          </div>
-          <div>
             <label for="bb-code-search" class="block text-xs font-medium text-slate-400 mb-1.5">型番・呼び番号で検索</label>
             <input id="bb-code-search" type="text" placeholder="例: 685, DDL-1150, 1030..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-3 font-mono text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
           </div>
@@ -466,7 +434,7 @@
             <button type="button" class="bb-preset-btn px-2.5 py-1.5 rounded-lg bg-slate-850 hover:bg-cyan-950/60 border border-slate-700 hover:border-cyan-500/50 text-xs font-mono text-slate-200 transition-colors" data-inner-d="4" data-outer-d="7" data-width-b="2.5">4×7×2.5 <span class="text-slate-400">(ハンドルノブ/ウォーム)</span></button>
             <button type="button" class="bb-preset-btn px-2.5 py-1.5 rounded-lg bg-slate-850 hover:bg-cyan-950/60 border border-slate-700 hover:border-cyan-500/50 text-xs font-mono text-slate-200 transition-colors" data-inner-d="5" data-outer-d="8" data-width-b="2.5">5×8×2.5 <span class="text-slate-400">(ウォームシャフト)</span></button>
             <button type="button" class="bb-preset-btn px-2.5 py-1.5 rounded-lg bg-slate-850 hover:bg-cyan-950/60 border border-slate-700 hover:border-cyan-500/50 text-xs font-mono text-slate-200 transition-colors" data-inner-d="4" data-outer-d="8" data-width-b="3">4×8×3 <span class="text-slate-400">(ウォーム/ラインローラー)</span></button>
-            <button type="button" class="bb-preset-btn px-2.5 py-1.5 rounded-lg bg-slate-850 hover:bg-cyan-950/60 border border-slate-700 hover:border-cyan-500/50 text-xs font-mono text-slate-200 transition-colors" data-inner-d="8" data-outer-d="12" data-width-b="3.5">8×12×3.5 <span class="text-slate-400">(ピニオン内側)</span></button>
+            <button type="button" class="bb-preset-btn px-2.5 py-1.5 rounded-lg bg-slate-850 hover:bg-cyan-950/60 border border-slate-700 hover:border-cyan-500/50 text-xs font-mono text-slate-200 transition-colors" data-inner-d="8" data-outer-d="12" data-width-b="3.5">8×12×3.5 <span class="text-slate-400">(ピニオン内側/X-SHIP)</span></button>
             <button type="button" class="bb-preset-btn px-2.5 py-1.5 rounded-lg bg-slate-850 hover:bg-cyan-950/60 border border-slate-700 hover:border-cyan-500/50 text-xs font-mono text-slate-200 transition-colors" data-inner-d="7" data-outer-d="11" data-width-b="3">7×11×3 <span class="text-slate-400">(ラインローラー等)</span></button>
           </div>
         </div>
@@ -477,39 +445,238 @@
           <span class="text-xs sm:text-sm font-semibold text-slate-200">適合ベアリング規格一覧</span>
           <span class="text-xs font-mono text-cyan-400">該当: <strong id="bb-result-count">0</strong> 件</span>
         </div>
-        <div class="bearing-lookup-scroll overflow-auto max-h-[72vh]">
-          <table class="bearing-lookup-table w-full min-w-[900px] text-left border-collapse">
-
-<thead>
-  <tr class="border-b border-slate-800 bg-slate-950 text-sm font-mono uppercase tracking-wider">
-    <th class="bearing-lookup-sticky-corner py-3 px-3 sm:px-4 sticky z-30 bg-slate-950 text-slate-400" style="top:0">
-      寸法 (内×外×幅)
-    </th>
-
-    <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950 text-pink-300" style="top:0">
-      JIS呼び記号
-    </th>
-
-    <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950 text-orange-300" style="top:0">
-      NSK
-    </th>
-
-    <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950 text-emerald-300" style="top:0">
-      Minebea NMB
-    </th>
-
-    <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950 text-red-300" style="top:0">
-      NTN
-    </th>
-
-    <th class="bearing-lookup-sticky-top py-3 px-3 sm:px-4 sticky z-20 bg-slate-950 text-slate-400" style="top:0">
-      主な使用箇所・備考
-    </th>
-  </tr>
-</thead>
-
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 bg-slate-950/60 text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                <th class="py-3 px-3 sm:px-4">寸法 (内×外×幅)</th>
+                <th class="py-3 px-3 sm:px-4">JIS呼び番号</th>
+                <th class="py-3 px-3 sm:px-4">NSK (開放 / ZZ)</th>
+                <th class="py-3 px-3 sm:px-4">Minebea NMB (開放 / ZZ)</th>
+                <th class="py-3 px-3 sm:px-4">NTN (開放 / ZZ)</th>
+                <th class="py-3 px-3 sm:px-4">主な使用箇所・備考</th>
+              </tr>
+            </thead>
             <tbody id="bb-table-body" class="divide-y divide-slate-800/70 text-xs sm:text-sm"></tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- TAB: オイルなどの小話                                               -->
+    <!-- =================================================================== -->
+    <section id="tab-oil-story" class="tab-panel hidden space-y-4 sm:space-y-6">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl space-y-4">
+        <div class="pb-3.5 border-b border-slate-800">
+          <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <span class="w-2 h-5 bg-cyan-400 rounded-full inline-block"></span>
+            オイルなどの小話
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">スプールベアリングの潤滑・粘度選び・グリスアップの豆知識</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="font-bold text-cyan-400">1. スプールベアリングのオイル粘度と飛距離</div>
+            <p class="text-slate-300 leading-relaxed">
+              フィネス系（28〜30mm径スプール）では超低粘度オイルが初速の立ち上がりに有利ですが、油膜切れも早いため釣行ごとの注油が基本になります。中〜重量級ルアーでは中粘度オイルの方が回転の暴れを抑えやすく、バックラッシュ軽減につながります。
+            </p>
+          </div>
+          <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="font-bold text-emerald-400">2. 注油量は「極少量（1滴未満）」が鉄則</div>
+            <p class="text-slate-300 leading-relaxed">
+              ベアリング内にオイルを入れすぎると流体抵抗が増えて回転が重くなります。ニードルボトルや爪楊枝の先でボールに薄く馴染ませ、余分な油分はティッシュ等で軽く吸い取る程度が最も軽快に回ります。
+            </p>
+          </div>
+          <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="font-bold text-amber-400">3. ドライ（無給油）運用と防錆・耐久性</div>
+            <p class="text-slate-300 leading-relaxed">
+              セラミックボール採用ベアリングはドライ運用も可能ですが、回転音（シャー音）が大きくなりやすく、レース面（内輪・外輪）がステンレス製の場合は錆びや摩耗が進みやすいため、防錆性の低い環境では極薄のオイル被膜を保つのが安心です。
+            </p>
+          </div>
+          <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="font-bold text-violet-400">4. ギア・ウォームシャフトのグリス使い分け</div>
+            <p class="text-slate-300 leading-relaxed">
+              ドライブギア・ピニオンギアには粘着性の高いギア用グリスを薄く塗布し、レベルワインドのウォームシャフトには柔らかいグリスまたは高粘度オイルを使うと巻き心地と軽さを両立できます。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- TAB: マグネットブレーキ小話                                         -->
+    <!-- =================================================================== -->
+    <section id="tab-mag-brake" class="tab-panel hidden space-y-4 sm:space-y-6">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl space-y-6">
+        <!-- ヘッダー -->
+        <div class="pb-4 border-b border-slate-800 space-y-2">
+          <h2 class="text-base sm:text-xl font-bold text-white flex items-center gap-2">
+            <span class="w-2 h-5 bg-amber-400 rounded-full inline-block"></span>
+            ベイトリールのマグネットブレーキ特性まとめ
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            マグネットブレーキの制動力（ローレンツ力）は、回転するスプールやローター（導体）が<strong class="text-amber-300">「磁束密度の変化（磁界の出入りや極性の切り替わり）」</strong>を通過する際に発生する渦電流によって生まれます。そのため、同じサイズ・個数の磁石であっても、<strong class="text-cyan-300">配置・可動機構・作用位置・構造方式</strong>の組み合わせによってブレーキの性格が大きく変わります。
+          </p>
+        </div>
+
+        <!-- 1. 磁石の「配置パターン」による特性の違い -->
+        <div class="space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-amber-400 flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 font-mono text-xs">1</span>
+            磁石の「配置パターン」による特性の違い
+          </h3>
+          <div class="overflow-x-auto border border-slate-800 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-800 bg-slate-950/80 text-[11px] font-mono text-slate-400">
+                  <th class="py-3 px-3 sm:px-4 whitespace-nowrap">配置パターン</th>
+                  <th class="py-3 px-3 sm:px-4">磁界の作り方</th>
+                  <th class="py-3 px-3 sm:px-4">ブレーキの性格</th>
+                  <th class="py-3 px-3 sm:px-4">向いている用途・特性</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70 bg-slate-950/40">
+                <tr class="hover:bg-slate-850/60">
+                  <td class="py-3 px-3 sm:px-4 font-bold text-white whitespace-nowrap">① 集中配置<br><span class="text-[11px] font-normal text-slate-400">（5個×2対向など）</span></td>
+                  <td class="py-3 px-3 sm:px-4 text-slate-300">局所的に強い「磁束の塊」と広い空白エリアを作る</td>
+                  <td class="py-3 px-3 sm:px-4 text-slate-200"><strong class="text-amber-300">メリハリ型・ピーク重視</strong><br><span class="text-xs text-slate-400">初速の立ち上がりを強く抑え、後半の空白区間で抜けが出やすい</span></td>
+                  <td class="py-3 px-3 sm:px-4 text-slate-300">初速の暴れ抑え、遠投時のピーク制御、可動機構と組んだ強弱表現</td>
+                </tr>
+                <tr class="hover:bg-slate-850/60">
+                  <td class="py-3 px-3 sm:px-4 font-bold text-white whitespace-nowrap">② 全周均等配置<br><span class="text-[11px] font-normal text-slate-400">（等間隔リング）</span></td>
+                  <td class="py-3 px-3 sm:px-4 text-slate-300">全周に細かい磁界の出入り（エッジ）を均一に配置</td>
+                  <td class="py-3 px-3 sm:px-4 text-slate-200"><strong class="text-cyan-300">リニア型・フラット重視</strong><br><span class="text-xs text-slate-400">脈動がなく最初から最後まで一定の抵抗感で滑らかに減速</span></td>
+                  <td class="py-3 px-3 sm:px-4 text-slate-300">近〜中距離の安定キャスト、風の中での弾道安定、微調整向き</td>
+                </tr>
+                <tr class="hover:bg-slate-850/60">
+                  <td class="py-3 px-3 sm:px-4 font-bold text-white whitespace-nowrap">③ 少数均等配置<br><span class="text-[11px] font-normal text-slate-400">（3点等間隔など）</span></td>
+                  <td class="py-3 px-3 sm:px-4 text-slate-300">離散配置により磁界の空白（非作用区間）を広く確保</td>
+                  <td class="py-3 px-3 sm:px-4 text-slate-200"><strong class="text-emerald-300">軽量・高レスポンス型</strong><br><span class="text-xs text-slate-400">低抵抗で立ち上がりと抜けが軽く、可変機構と組むと幅が広がる</span></td>
+                  <td class="py-3 px-3 sm:px-4 text-slate-300">軽量ルアーのフィネス、可変シュー等と組み合わせた広域対応</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. 「固定式」と「可動式（回転数連動）」による違い -->
+        <div class="space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-cyan-400 flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 font-mono text-xs">2</span>
+            「固定式」と「可動式（回転数連動）」による違い
+          </h3>
+          <p class="text-xs text-slate-400">磁石（または対向するローター）が回転数に応じて動くかどうかで、減速カーブの描き方が変わります。</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-2">
+              <div class="font-bold text-slate-100 flex items-center justify-between">
+                <span>固定式（エアギャップ一定）</span>
+                <span class="font-mono text-xs px-2 py-0.5 rounded bg-slate-800 text-cyan-300">F ∝ ω</span>
+              </div>
+              <ul class="list-disc list-inside space-y-1.5 text-slate-300 leading-relaxed">
+                <li>ブレーキ力はスプール回転数に比例（<span class="font-mono text-cyan-300">F ∝ ω</span>）します。</li>
+                <li>挙動が予測しやすく安定感に優れますが、初速に合わせて強めると中〜後半の回転が落ちた領域でも抵抗が残りやすい傾向があります。</li>
+              </ul>
+            </div>
+            <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-2">
+              <div class="font-bold text-amber-300 flex items-center justify-between">
+                <span>可動式（FTB・マグフォースZ・AURORA AIR等）</span>
+                <span class="font-mono text-xs px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">回転数連動</span>
+              </div>
+              <ul class="list-disc list-inside space-y-1.5 text-slate-300 leading-relaxed">
+                <li>遠心力や磁力バランスによって高回転時だけ磁石（またはローター）が接近・展開し、回転が落ちるとスプリングで元の位置に戻ります。</li>
+                <li><strong class="text-white">高回転のピークだけを抑え込み、中〜後半は直線的な減速よりも早くブレーキを抜く</strong>ことができるため、バックラッシュ防止と飛距離（後半の伸び）を両立しやすくなります。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 磁界を当てる「位置・面の向き」による違い -->
+        <div class="space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-emerald-400 flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 font-mono text-xs">3</span>
+            磁界を当てる「位置・面の向き」による違い
+          </h3>
+          <p class="text-xs text-slate-400">スプールのどの部位に、どの向きで磁束を通すかによっても効率とフィーリングが変わります。</p>
+          <div class="overflow-x-auto border border-slate-800 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-800 bg-slate-950/80 text-[11px] font-mono text-slate-400">
+                  <th class="py-3 px-3 sm:px-4 whitespace-nowrap">作用位置・向き</th>
+                  <th class="py-3 px-3 sm:px-4 whitespace-nowrap">磁束の向き</th>
+                  <th class="py-3 px-3 sm:px-4">特性・メリット</th>
+                  <th class="py-3 px-3 sm:px-4">設計上の注意点</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70 bg-slate-950/40">
+                <tr class="hover:bg-slate-850/60">
+                  <td class="py-3 px-3 sm:px-4 font-bold text-white whitespace-nowrap">① スプール側面</td>
+                  <td class="py-3 px-3 sm:px-4 text-cyan-300 font-mono text-xs whitespace-nowrap">軸方向（横から当てる）</td>
+                  <td class="py-3 px-3 sm:px-4 text-slate-300">面積を広く使いやすく、ギャップ調整による効き方の変化が素直</td>
+                  <td class="py-3 px-3 sm:px-4 text-slate-400">作用する半径位置（内周寄りか外周寄りか）でトルクが変わる</td>
+                </tr>
+                <tr class="hover:bg-slate-850/60">
+                  <td class="py-3 px-3 sm:px-4 font-bold text-white whitespace-nowrap">② スプール内側（外周方向）</td>
+                  <td class="py-3 px-3 sm:px-4 text-emerald-300 font-mono text-xs whitespace-nowrap">径方向（内→外へ当てる）</td>
+                  <td class="py-3 px-3 sm:px-4 text-slate-300">周速が速い外周側を狙いやすく、初速〜中速域の制動に効きやすい</td>
+                  <td class="py-3 px-3 sm:px-4 text-slate-400">内径スペースの制約と、スプール重量・慣性への配慮が必要</td>
+                </tr>
+                <tr class="hover:bg-slate-850/60">
+                  <td class="py-3 px-3 sm:px-4 font-bold text-white whitespace-nowrap">③ 最外周延長部（リム・スカート）</td>
+                  <td class="py-3 px-3 sm:px-4 text-amber-300 font-mono text-xs whitespace-nowrap">径方向（最外周の内→外）</td>
+                  <td class="py-3 px-3 sm:px-4 text-slate-300">回転半径が最大のため<strong class="text-amber-300">制動トルク効率が最も高く</strong>、エッジ効果で立ち上がりがシャープ</td>
+                  <td class="py-3 px-3 sm:px-4 text-slate-400">延長部の剛性確保や、微小な振れ・クリアランス管理がシビア</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. ブレーキ形状・構造方式ごとの特性まとめ -->
+        <div class="space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-violet-400 flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-violet-500/15 border border-violet-500/30 font-mono text-xs">4</span>
+            ブレーキ形状・構造方式ごとの特性まとめ
+          </h3>
+          <p class="text-xs text-slate-400">上記の要素を組み合わせた、代表的なマグネットブレーキの形状・構造ごとの特徴です。</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-2">
+              <div class="font-bold text-cyan-300">A. サイドプレート固定マグネット＋スプール側面（シンプルマグネット式）</div>
+              <p class="text-slate-300 leading-relaxed"><strong class="text-slate-100">構造：</strong>サイドカップ側に並んだ磁石が、スプールのアルミ側面（または固定リング）に直接作用する構造。</p>
+              <p class="text-slate-300 leading-relaxed"><strong class="text-slate-100">特性：</strong>部品点数が少なく軽量化しやすい反面、回転数に応じた可変幅は磁石の配置（集中か均等か）やダイヤルでのギャップ調整に依存します。全周均等ならリニアで扱いやすく、集中配置なら初速重視の性格になります。</p>
+            </div>
+            <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-2">
+              <div class="font-bold text-emerald-300">B. 遠心可動マグネットアーム式（FTB / AURORA AIR 系）</div>
+              <p class="text-slate-300 leading-relaxed"><strong class="text-slate-100">構造：</strong>スプール側には磁性体リング（またはスプールリム自体）のみを置き、サイドカップ側の磁石ユニットが回転数（渦電流の引き寄せや遠心力）でスイング・傾斜する構造。</p>
+              <p class="text-slate-300 leading-relaxed"><strong class="text-slate-100">特性：</strong><strong class="text-white">スプール側に可動パーツを持たないためスプールを極限まで軽量化でき</strong>、超軽量ルアーの立ち上がりが非常に軽快です。少数配置や集中配置と組み合わせることで、低回転時の抜けの良さと高回転時のガバナー効果を両立します。</p>
+            </div>
+            <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-2">
+              <div class="font-bold text-amber-300">C. インダクトローター可動式（マグフォースZ / SV 系）</div>
+              <p class="text-slate-300 leading-relaxed"><strong class="text-slate-100">構造：</strong>サイドカップ側のリング状磁石（二重リングなど）の隙間に、スプール側の可動式インダクトローターが遠心力で飛び出して入り込む構造。</p>
+              <p class="text-slate-300 leading-relaxed"><strong class="text-slate-100">特性：</strong>ローターが磁界の「筒」の中に入るため<strong class="text-white">磁束の密度と効きが非常に強力で安定</strong>しています。ここでも磁石側の配列（全周均等か、極性配置や間隔の工夫があるか）と、ローターのストローク・スプリング設定の組み合わせで、遠投重視からトラブルレス重視まで幅広く味付けされます。</p>
+            </div>
+            <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-2">
+              <div class="font-bold text-pink-300">D. スプール最外周延長リム／特殊ローター式</div>
+              <p class="text-slate-300 leading-relaxed"><strong class="text-slate-100">構造：</strong>スプール外周端を延長したスカート部や段差部に対し、内側から外側へ向けて磁界を作用させる構造。</p>
+              <p class="text-slate-300 leading-relaxed"><strong class="text-slate-100">特性：</strong>最も回転半径が大きい位置で制動をかけるため、<strong class="text-white">小さな磁石や少ない磁束でも強いブレーキ力</strong>を生み出せます。立ち上がりの反応が鋭く、コンパクトな機構で高いピーク制動を得たい設計に向いています。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. 全体の結論 -->
+        <div class="bg-gradient-to-r from-amber-500/10 via-slate-950 to-cyan-500/10 border border-amber-500/30 rounded-xl p-4 sm:p-5 space-y-2.5">
+          <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-xs">5</span>
+            全体の結論：マグネットブレーキのフィーリングを決める3要素
+          </h3>
+          <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <li><strong class="text-amber-300">磁石の配置・極性：</strong>塊でピークを作るか、均等で滑らかにするか（および同極かN/S交互か）</li>
+            <li><strong class="text-emerald-300">作用する半径位置：</strong>回転中心からの距離による周速とトルク効率</li>
+            <li><strong class="text-cyan-300">可動機構の有無と設定：</strong>回転数に応じたエアギャップ変化と抜けの良さ</li>
+          </ol>
         </div>
       </div>
     </section>
@@ -700,10 +867,10 @@
 
               <div class="pt-2 space-y-2">
                 <label for="gas-url-input" class="block text-xs font-semibold text-slate-300">GAS ウェブアプリURL (<code class="text-cyan-400">script.google.com/macros/s/.../exec</code>)</label>
-                <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/AKfycbxx1_Te34UYWKKYcFagCJva7sSniFXOdBjZCTLmEbbKOf3xypvK7OFk8U_0c04UJnHZ/exec" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400">
+                <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/AKfycbzY98CU7DuSaMUX7b3i9sbbxgVg8QbLDS8FrIybuMQ2EuqF5ZLkQ51uFXKeRYw0KVEJ/exec" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400">
               </div>
 
-              <div id="gas-last-sync-info" class="text-sm font-mono text-slate-400 bg-slate-950/70 border border-slate-800/80 rounded-xl px-3 py-2">
+              <div id="gas-last-sync-info" class="text-[11px] font-mono text-slate-400 bg-slate-950/70 border border-slate-800/80 rounded-xl px-3 py-2">
                 同期ステータス: 未同期（URL未設定）
               </div>
             </div>
@@ -766,10 +933,10 @@
             <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
               <div class="font-bold text-cyan-400 flex items-center justify-between">
                 <span>シート名: DATA(ベイト)</span>
-                <span class="font-mono text-[11px] text-slate-500">C〜AO列 / 5行目以降</span>
+                <span class="font-mono text-[11px] text-slate-500">C〜AP列 / 5行目以降</span>
               </div>
               <p class="text-slate-400 leading-relaxed">
-                <span class="text-slate-200 font-mono">C:</span> Brand / <span class="text-slate-200 font-mono">D:</span> Model / <span class="text-slate-200 font-mono">E-J:</span> 基本スペック / <span class="text-slate-200 font-mono">K:</span> Brake Type / <span class="text-slate-200 font-mono">L:</span> Reel Weight / <span class="text-slate-200 font-mono">M:</span> Cast Weight / <span class="text-slate-200 font-mono">N-P:</span> Line Capacity 1〜3 / <span class="text-slate-200 font-mono">Q-AN:</span> 8部位ベアリング(外×内×幅) / <span class="text-slate-200 font-mono">AO:</span> 備考
+                <span class="text-slate-200 font-mono">C:</span> Brand / <span class="text-slate-200 font-mono">D:</span> Model / <span class="text-slate-200 font-mono">E:</span> BodyType / <span class="text-slate-200 font-mono">F-K:</span> 基本スペック / <span class="text-slate-200 font-mono">L:</span> Brake Type / <span class="text-slate-200 font-mono">M:</span> Reel Weight / <span class="text-slate-200 font-mono">N:</span> Cast Weight / <span class="text-slate-200 font-mono">O-Q:</span> Line Capacity 1〜3 / <span class="text-slate-200 font-mono">R-AO:</span> 8部位ベアリング(内×外×幅) / <span class="text-slate-200 font-mono">AP:</span> 備考
               </p>
             </div>
             <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
@@ -787,88 +954,14 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- TAB 6: 著作権および掲載情報の利用について                           -->
-    <!-- =================================================================== -->
-    <section id="tab-terms" class="tab-panel hidden space-y-4 sm:space-y-6">
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-7 shadow-xl space-y-6 text-xs sm:text-sm text-slate-300 leading-relaxed">
-        <div class="pb-4 border-b border-slate-800">
-          <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-            <span class="w-2 h-5 bg-cyan-400 rounded-full inline-block"></span>
-            著作権および掲載情報の利用について
-          </h2>
-        </div>
-
-        <p>
-          当サイトに掲載されている文章、画像、図表、スペック情報、その他のコンテンツに関する著作権およびその他の知的財産権は、特段の記載がない限り、当サイト運営者に帰属します。ただし、第三者が権利を有するコンテンツについては、この限りではありません。
-        </p>
-
-        <div class="space-y-2">
-          <h3 class="text-base font-bold text-white">個人での利用について</h3>
-          <p>
-            当サイトの掲載情報を、ご自身の知識習得や製品選び、購入検討などの参考資料として閲覧・利用していただくことは自由です。
-          </p>
-        </div>
-
-        <div class="space-y-2">
-          <h3 class="text-base font-bold text-white">引用について</h3>
-          <p>
-            著作権法で認められる適正な範囲および方法による引用は可能です。
-          </p>
-          <p>
-            引用にあたっては、引用部分とご自身の文章を明確に区別し、出典として当サイト名および該当ページのURLを明記してください。
-          </p>
-        </div>
-
-        <div class="space-y-2.5">
-          <h3 class="text-base font-bold text-white">禁止事項</h3>
-          <p>
-            当サイトの掲載コンテンツおよび情報について、以下の行為を禁止します。
-          </p>
-          <ul class="list-disc list-inside space-y-1.5 pl-1 text-slate-300">
-            <li>記事・文章・画像などの全部または一部の無断転載、複製、再配布</li>
-            <li>掲載されているスペック情報、価格情報、比較表、その他のデータを抜き出して転載・公開・配布する行為</li>
-            <li>当サイトの掲載情報を利用して、独自のデータベースや製品一覧表などを作成し、公開・配布する行為</li>
-            <li>上記の情報を、ウェブサイト、SNS、チャット、グループ、オンラインコミュニティなどを通じて共有・配布する行為</li>
-            <li>プログラム、スクレイピングツール、その他の自動化された手段によって掲載情報を収集・取得する行為</li>
-          </ul>
-          <p>
-            これらの行為は、個人・法人を問わず、また公開範囲や配布先の規模を問わずお断りしています。
-          </p>
-        </div>
-
-        <div class="space-y-2">
-          <h3 class="text-base font-bold text-white">その他の利用について</h3>
-          <p>
-            上記に該当しない利用であっても、当サイトの掲載コンテンツや情報を二次利用される場合は、事前ご意見·ご連絡フォームよりご相談ください。
-          </p>
-          <p>
-            利用目的や方法を確認のうえ、個別に対応させていただきます。
-          </p>
-        </div>
-
-        <div class="space-y-2">
-          <h3 class="text-base font-bold text-white">リンクについて</h3>
-          <p>
-            当サイトへのリンクは、原則として自由です。事前の許可やご連絡は必要ありません。
-          </p>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <!-- フッター -->
   <footer class="border-t border-slate-800/80 bg-slate-950 py-5 mt-8">
     <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <p>中華リールスペック表 (仮) Web Database &mdash; Private Google Sheets Sync & Bearing Cross-Reference</p>
-      	<p class="mt-3 text-center text-[11px] font-mono tracking-wider text-slate-600">
-      Created by <span class="text-slate-400">necomania</span>
-    </p>
-	<p class="font-mono">LocalStorage Cached &bull; Zero Public Sheet Exposure</p>
-
+      <p class="font-mono">LocalStorage Cached &bull; Zero Public Sheet Exposure</p>
     </div>
-
   </footer>
 
   <!-- ===================================================================== -->
@@ -894,10 +987,11 @@ function doGet(e) {
 
   const reels = [];
 
-  // 1. DATA(ベイト): C列(3)〜AO列(41), 5行目以降（C列=Brand, D列=Model）
+  // 1. DATA(ベイト): C列(3)〜AP列(42), 5行目以降（C列=Brand, D列=Model, E列=BodyType）
   if (baitSheet && baitSheet.getLastRow() >= 5) {
     const numRows = baitSheet.getLastRow() - 4;
-    const values = baitSheet.getRange(5, 3, numRows, 40).getValues();
+    const lastCol = Math.max(baitSheet.getLastColumn(), 42);
+    const values = baitSheet.getRange(5, 3, numRows, lastCol - 2).getValues();
     values.forEach((row, idx) => {
       const brand = String(row[0] || '').trim();
       const model = String(row[1] || '').trim();
@@ -930,7 +1024,8 @@ function doGet(e) {
           handle:      parseBB(row[28], row[29], row[30]),
           gearShaft:   parseBB(row[31], row[32], row[33]),
           wormGear:    parseBB(row[34], row[35], row[36]),
-          wormCover:   parseBB(row[37], row[38], row[39])        },
+          wormCover:   parseBB(row[37], row[38], row[39])
+        },
       });
     });
   }
@@ -996,238 +1091,72 @@ function parseBB(innerVal, outerVal, widthVal) {
   const outer = parseNum(outerVal);
   const width = parseNum(widthVal);
   if (!outer && !inner && !width) return null;
-  return { outer: outer, inner: inner, width: width };
+  return { inner: inner, outer: outer, width: width };
 }`;
 
-/**
- * 2. ミニチュアベアリング規格データベース
- */
-const BEARING_STANDARDS = [
-  { d: 1.0, D: 3.0, B: 1.0, nskOpen: '681',    nmbOpen: 'L-310',    ntnOpen: '681',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-310',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 1.0, D: 3.0, B: 1.5, nskOpen: 'MR 31',  nmbOpen: 'L-310W51', ntnOpen: '',       nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 1.0, D: 4.0, B: 1.6, nskOpen: '691',    nmbOpen: 'R-410',    ntnOpen: '691',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-410',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 1.0, D: 4.0, B: 2.3, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 1.2, D: 4.0, B: 1.8, nskOpen: 'MR 41X', nmbOpen: 'R-412',    ntnOpen: 'BC 1.2-4', nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-412',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 1.2, D: 4.0, B: 2.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 1.5, D: 4.0, B: 1.2, nskOpen: '681X',   nmbOpen: 'L-415',    ntnOpen: '68/1.5',   nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-415',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 1.5, D: 4.0, B: 1.8, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 1.5, D: 4.0, B: 2.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '681XZZ',   nmbZZ: 'L-415ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-415X5ZZ',      jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 1.5, D: 4.0, B: 2.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: 'L-415ZZW52', nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 1.5, D: 5.0, B: 2.0, nskOpen: '691X',   nmbOpen: 'R-515',    ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-515',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 1.5, D: 5.0, B: 2.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: 'R-515ZZY52', nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 1.5, D: 5.0, B: 2.6, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '691XZZ',   nmbZZ: 'R-515ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-515ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 1.5, D: 6.0, B: 2.5, nskOpen: '601X',   nmbOpen: 'R-615',    ntnOpen: '60/1.5',   nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-615',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 1.5, D: 6.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '601XZZ',   nmbZZ: 'R-615ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-615ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.0, D: 4.0, B: 1.2, nskOpen: '',       nmbOpen: '',         ntnOpen: '672',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.0, D: 4.0, B: 2.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.0, D: 5.0, B: 1.5, nskOpen: '682',    nmbOpen: 'L-520',    ntnOpen: '682',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-520',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.0, D: 5.0, B: 2.0, nskOpen: 'MR 52',  nmbOpen: 'L-520W02', ntnOpen: 'BC2-5',    nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.0, D: 5.0, B: 2.3, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '682ZZ',    nmbZZ: 'L-520ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-520ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.0, D: 5.0, B: 2.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 52ZZ',  nmbZZ: 'L-520ZZW52', nmbSymOpen: 'L-520W52',nmbSymZZ: 'L-520ZZW52',      jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.0, D: 6.0, B: 2.3, nskOpen: '692',    nmbOpen: 'R-620',    ntnOpen: '692',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-620',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.0, D: 6.0, B: 2.5, nskOpen: 'MR 62',  nmbOpen: 'R-620W52', ntnOpen: 'BC2-6',    nskZZ: 'MR 62ZZ',  nmbZZ: 'R-620ZZY52', nmbSymOpen: 'R-620W52',nmbSymZZ: 'R-620ZZY52',      jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.0, D: 6.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '692ZZ',    nmbZZ: 'R-620ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-620ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.0, D: 7.0, B: 2.5, nskOpen: 'MR72',   nmbOpen: 'R-720Y52', ntnOpen: 'BC2-7',    nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.0, D: 7.0, B: 2.8, nskOpen: '602',    nmbOpen: 'R-720',    ntnOpen: '602',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-720',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.0, D: 7.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 72ZZ',  nmbZZ: 'R-720ZZY03', nmbSymOpen: '',        nmbSymZZ: 'R-720ZZY03',      jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.0, D: 7.0, B: 3.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '602ZZ',    nmbZZ: 'R-720ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-720ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.5, D: 5.0, B: 1.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.5, D: 5.0, B: 2.3, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.5, D: 6.0, B: 1.8, nskOpen: '682X',   nmbOpen: 'L-625',    ntnOpen: '68/2.5',   nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-625',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.5, D: 6.0, B: 2.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.5, D: 6.0, B: 2.6, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '682XZZ',   nmbZZ: 'L-625ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-625ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.5, D: 6.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.5, D: 7.0, B: 2.5, nskOpen: '692X',   nmbOpen: 'R-725',    ntnOpen: '69/2.5',   nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-725',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.5, D: 7.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: 'R-725ZZY03', nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.5, D: 7.0, B: 3.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '692XZZ',   nmbZZ: 'R-725ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-725ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.5, D: 8.0, B: 2.5, nskOpen: 'MR 82X', nmbOpen: 'R-825Y52', ntnOpen: 'BC2.5-8',  nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.5, D: 8.0, B: 2.8, nskOpen: '602X',   nmbOpen: 'R-825',    ntnOpen: '60/2.5',   nskZZ: 'MR82XZZ',  nmbZZ: 'R-825ZZY82', nmbSymOpen: 'R-825',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 2.5, D: 8.0, B: 4.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '602XZZ',   nmbZZ: 'R-825ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-825ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 3.0, D: 6.0, B: 2.0, nskOpen: 'MR 63',  nmbOpen: 'L-630',    ntnOpen: '673',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-630',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 3.0, D: 6.0, B: 2.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 63ZZ',  nmbZZ: 'L-630ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-630ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 3.0, D: 7.0, B: 2.0, nskOpen: '683',    nmbOpen: 'L-730',    ntnOpen: '683',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-730',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 3.0, D: 7.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '683ZZ',    nmbZZ: 'L-730ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-730ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 3.0, D: 8.0, B: 2.5, nskOpen: 'MR 83',  nmbOpen: 'R-830Y52', ntnOpen: 'BC3-8',    nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 3.0, D: 8.0, B: 3.0, nskOpen: '693',    nmbOpen: 'R-830',    ntnOpen: '693',      nskZZ: '',         nmbZZ: 'R-830ZZY03', nmbSymOpen: 'R-830',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 3.0, D: 8.0, B: 3.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 3.0, D: 8.0, B: 4.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '693ZZ',    nmbZZ: 'R-830ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-830ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 3.0, D: 9.0, B: 2.5, nskOpen: 'MR 93',  nmbOpen: 'R-930Y52', ntnOpen: 'BC3-9',    nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-930Y52',nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 3.0, D: 9.0, B: 3.0, nskOpen: '603',    nmbOpen: 'R-930',    ntnOpen: '603',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'R-930',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 3.0, D: 9.0, B: 4.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 93ZZ',  nmbZZ: 'R-930ZZY04', nmbSymOpen: '',        nmbSymZZ: 'R-930ZZY04',      jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 3.0, D: 9.0, B: 5.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '603ZZ',    nmbZZ: 'R-930ZZ',     nmbSymOpen: '',        nmbSymZZ: 'R-930ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 3.0, D: 10.0, B: 3.5, nskOpen: '',      nmbOpen: 'R-1030Y53',ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 3.0, D: 10.0, B: 4.0, nskOpen: '623',   nmbOpen: 'R-1030',   ntnOpen: '623',      nskZZ: '623ZZ',    nmbZZ: 'R-1030ZZ',    nmbSymOpen: 'R-1030',  nmbSymZZ: 'R-1030ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 3.0, D: 13.0, B: 5.0, nskOpen: '633',   nmbOpen: '',         ntnOpen: '633',      nskZZ: '633ZZ',    nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 4.0, D: 7.0, B: 2.0, nskOpen: 'MR 74',  nmbOpen: 'L-740',    ntnOpen: '674',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-740',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 4.0, D: 7.0, B: 2.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 74ZZ',  nmbZZ: 'L-740ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-740ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 4.0, D: 8.0, B: 2.0, nskOpen: 'MR 84',  nmbOpen: 'L-840',    ntnOpen: 'BC4-8',    nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-840',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 4.0, D: 8.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 84ZZ',  nmbZZ: 'L-840ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-840ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 4.0, D: 9.0, B: 2.5, nskOpen: '684',    nmbOpen: 'L-940',    ntnOpen: '684',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-940',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 4.0, D: 9.0, B: 4.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '684ZZ',    nmbZZ: 'L-940ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-940ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 4.0, D: 10.0, B: 3.0, nskOpen: 'MR 104',nmbOpen: 'L-1040',   ntnOpen: 'BC4-10',   nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1040X2',nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 4.0, D: 10.0, B: 4.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 104ZZ', nmbZZ: 'L-1040ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1040X2ZZ',     jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 4.0, D: 11.0, B: 3.5, nskOpen: '',      nmbOpen: 'R-1140Y53',ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 4.0, D: 11.0, B: 4.0, nskOpen: '694',   nmbOpen: 'R-1140',   ntnOpen: '694',      nskZZ: '694ZZ',    nmbZZ: 'R-1140ZZ',    nmbSymOpen: 'R-1140',  nmbSymZZ: 'R-1140ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 4.0, D: 12.0, B: 4.0, nskOpen: '604',   nmbOpen: 'R-1240',   ntnOpen: '604',      nskZZ: '604ZZ',    nmbZZ: 'R-1240ZZ',    nmbSymOpen: 'R-1240',  nmbSymZZ: 'R-1240KK1',      jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 4.0, D: 13.0, B: 5.0, nskOpen: '624',   nmbOpen: 'R-1340',   ntnOpen: '624',      nskZZ: '624ZZ',    nmbZZ: 'R-1340ZZ',    nmbSymOpen: 'R-1340',  nmbSymZZ: 'R-1340KK',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 4.0, D: 16.0, B: 5.0, nskOpen: '634',   nmbOpen: 'R-1640',   ntnOpen: '634',      nskZZ: '634ZZ',    nmbZZ: 'R-1640ZZ',    nmbSymOpen: 'R-1640',  nmbSymZZ: 'R-1640HH',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 5.0, D: 8.0, B: 2.0, nskOpen: 'MR 85',  nmbOpen: 'L-850',    ntnOpen: '675',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-850',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 5.0, D: 8.0, B: 2.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 85ZZ',  nmbZZ: 'L-850ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-850ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 5.0, D: 9.0, B: 2.5, nskOpen: 'MR 95',  nmbOpen: 'L-950',    ntnOpen: 'BC5-9',    nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-950',   nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 5.0, D: 9.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 95ZZ',  nmbZZ: 'L-950ZZ',     nmbSymOpen: '',        nmbSymZZ: 'L-950ZZ',        jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 5.0, D: 10.0, B: 3.0, nskOpen: 'MR 105',nmbOpen: 'L-1050',   ntnOpen: 'BC5-10',   nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1050',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 5.0, D: 10.0, B: 4.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 105ZZ', nmbZZ: 'L-1050ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1050ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 5.0, D: 11.0, B: 3.0, nskOpen: '685',   nmbOpen: 'L-1150',   ntnOpen: '685',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1150',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 5.0, D: 11.0, B: 4.0, nskOpen: '',      nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: 'L-1150ZZY04', nmbSymOpen: '',        nmbSymZZ: 'L-1150ZZY04',    jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 5.0, D: 11.0, B: 5.0, nskOpen: '',      nmbOpen: '',         ntnOpen: '',         nskZZ: '685ZZ',    nmbZZ: 'L-1150ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1150ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 5.0, D: 13.0, B: 4.0, nskOpen: '695',   nmbOpen: 'R-1350',   ntnOpen: '695',      nskZZ: '695ZZ',    nmbZZ: 'R-1350ZZ',    nmbSymOpen: 'R-1350',  nmbSymZZ: 'R-1350ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 5.0, D: 13.0, B: 5.0, nskOpen: '',      nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: 'R-1350ZZW05', nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 5.0, D: 14.0, B: 5.0, nskOpen: '605',   nmbOpen: 'R-1450',   ntnOpen: '605',      nskZZ: '605ZZ',    nmbZZ: 'R-1450ZZ',    nmbSymOpen: 'R-1450',  nmbSymZZ: 'R-1450ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 5.0, D: 16.0, B: 5.0, nskOpen: '625',   nmbOpen: 'R-1650',   ntnOpen: '625',      nskZZ: '625ZZ',    nmbZZ: 'R-1650ZZ',    nmbSymOpen: 'R-1650',  nmbSymZZ: 'R-1650HH',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 5.0, D: 19.0, B: 6.0, nskOpen: '635',   nmbOpen: 'R-1950',   ntnOpen: '635',      nskZZ: '635ZZ',    nmbZZ: 'R-1950ZZ',    nmbSymOpen: 'R-1950',  nmbSymZZ: 'R-1950ZZ',       jisOpen: '635', jisZZ: '635ZZ', note: '' },
-  { d: 6.0, D: 10.0, B: 2.5, nskOpen: 'MR 106',nmbOpen: 'L-1060',   ntnOpen: '676',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1060',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 6.0, D: 10.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 106ZZ', nmbZZ: 'L-1060ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1060ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 6.0, D: 12.0, B: 3.0, nskOpen: 'MR 126',nmbOpen: 'L-1260',   ntnOpen: 'BC6-12',   nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1260',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 6.0, D: 12.0, B: 4.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 126ZZ', nmbZZ: 'L-1260ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1260ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 6.0, D: 13.0, B: 3.5, nskOpen: '686',   nmbOpen: 'L-1360',   ntnOpen: '686',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1360',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 6.0, D: 13.0, B: 5.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '686ZZ',    nmbZZ: 'L-1360ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1360ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 6.0, D: 15.0, B: 5.0, nskOpen: '696',   nmbOpen: 'R-1560',   ntnOpen: '696',      nskZZ: '696ZZ',    nmbZZ: 'R-1560ZZ',    nmbSymOpen: 'R-1560X2',nmbSymZZ: 'R-1560X13KK',    jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 6.0, D: 16.0, B: 5.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 6.0, D: 16.0, B: 6.0, nskOpen: '',       nmbOpen: '',         ntnOpen: 'BC6-16',   nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 6.0, D: 17.0, B: 6.0, nskOpen: '606',   nmbOpen: 'R-1760',   ntnOpen: '606',      nskZZ: '606ZZ',    nmbZZ: 'R-1760ZZ',    nmbSymOpen: 'R-1760X2',nmbSymZZ: 'R-1760X2ZZ',     jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 6.0, D: 19.0, B: 6.0, nskOpen: '626',   nmbOpen: 'R-1960',   ntnOpen: '626',      nskZZ: '626ZZ',    nmbZZ: 'R-1960ZZ',    nmbSymOpen: 'R-1960',  nmbSymZZ: 'R-1960ZZ',       jisOpen: '626', jisZZ: '626ZZ', note: '' },
-  { d: 6.0, D: 22.0, B: 7.0, nskOpen: '636',   nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 7.0, D: 11.0, B: 2.5, nskOpen: 'MR 117',nmbOpen: 'L-1170',   ntnOpen: '677',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1170',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 7.0, D: 11.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 117ZZ', nmbZZ: 'L-1170ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1170ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 7.0, D: 13.0, B: 3.0, nskOpen: 'MR 137',nmbOpen: 'L-1370',   ntnOpen: 'BC7-13',   nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1370',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 7.0, D: 13.0, B: 4.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 137ZZ', nmbZZ: 'L-1370ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1370ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 7.0, D: 14.0, B: 3.5, nskOpen: '687',   nmbOpen: 'L-1470',   ntnOpen: '687',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1470',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 7.0, D: 14.0, B: 5.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '687ZZ',    nmbZZ: 'L-1470ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1470KK',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 7.0, D: 17.0, B: 5.0, nskOpen: '697',   nmbOpen: '',         ntnOpen: '697',      nskZZ: '697ZZ',    nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 7.0, D: 19.0, B: 6.0, nskOpen: '607',   nmbOpen: 'R-1970',   ntnOpen: '607',      nskZZ: '607ZZ',    nmbZZ: 'R-1970ZZ',    nmbSymOpen: 'R-1970',  nmbSymZZ: 'R-1970ZZ',       jisOpen: '607', jisZZ: '607ZZ', note: '' },
-  { d: 7.0, D: 22.0, B: 7.0, nskOpen: '627',   nmbOpen: 'R-2270',   ntnOpen: '627',      nskZZ: '627ZZ',    nmbZZ: 'R-2270ZZ',    nmbSymOpen: 'R-2270',  nmbSymZZ: 'R-2270HH',       jisOpen: '627', jisZZ: '627ZZ', note: '' },
-  { d: 7.0, D: 26.0, B: 9.0, nskOpen: '637',   nmbOpen: '',         ntnOpen: '637',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 8.0, D: 12.0, B: 2.5, nskOpen: 'MR 128',nmbOpen: 'L-1280',   ntnOpen: '678',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1280',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 8.0, D: 12.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 8.0, D: 12.0, B: 3.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 128ZZ', nmbZZ: 'L-1280ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1280ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 8.0, D: 14.0, B: 3.5, nskOpen: 'MR 148',nmbOpen: 'L-1480',   ntnOpen: 'BC8-14',   nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1480',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 8.0, D: 14.0, B: 4.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: 'MR 148ZZ', nmbZZ: 'L-1480ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1480ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 8.0, D: 16.0, B: 4.0, nskOpen: '688',   nmbOpen: 'L-1680',   ntnOpen: '688',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1680',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 8.0, D: 16.0, B: 5.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '688ZZ',    nmbZZ: 'L-1680ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1680KK',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 8.0, D: 19.0, B: 6.0, nskOpen: '698',   nmbOpen: 'R-1980',   ntnOpen: '698',      nskZZ: '698ZZ',    nmbZZ: 'R-1980ZZ',    nmbSymOpen: 'R-1980',  nmbSymZZ: 'R-1980KK',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 8.0, D: 22.0, B: 7.0, nskOpen: '608',   nmbOpen: 'R-2280',   ntnOpen: '608',      nskZZ: '608ZZ',    nmbZZ: 'R-2280ZZ',    nmbSymOpen: 'R-2280',  nmbSymZZ: 'R-2280HH',       jisOpen: '608', jisZZ: '608ZZ', note: '' },
-  { d: 8.0, D: 24.0, B: 8.0, nskOpen: '628',   nmbOpen: '',         ntnOpen: '628',      nskZZ: '628ZZ',    nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: 'R-2480KK',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 8.0, D: 28.0, B: 9.0, nskOpen: '638',   nmbOpen: '',         ntnOpen: '638',      nskZZ: '638ZZ',    nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 9.0, D: 14.0, B: 3.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '679',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 9.0, D: 14.0, B: 4.5, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 9.0, D: 17.0, B: 4.0, nskOpen: '689',   nmbOpen: 'L-1790',   ntnOpen: '689',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1790',  nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 9.0, D: 17.0, B: 5.0, nskOpen: '',       nmbOpen: '',         ntnOpen: '',         nskZZ: '689ZZ',    nmbZZ: 'L-1790ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1790ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 9.0, D: 20.0, B: 6.0, nskOpen: '699',   nmbOpen: 'L-2090',   ntnOpen: '699',      nskZZ: '699ZZ',    nmbZZ: 'L-2090ZZ',    nmbSymOpen: 'L-2090',  nmbSymZZ: 'L-2090KK',       jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 9.0, D: 24.0, B: 7.0, nskOpen: '609',   nmbOpen: '',         ntnOpen: '609',      nskZZ: '609ZZ',    nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 9.0, D: 26.0, B: 8.0, nskOpen: '629',   nmbOpen: '',         ntnOpen: '629',      nskZZ: '629ZZ',    nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '629', jisZZ: '629ZZ', note: '' },
-  { d: 9.0, D: 30.0, B: 10.0, nskOpen: '639',  nmbOpen: '',         ntnOpen: '639',      nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 10.0, D: 15.0, B: 3.0, nskOpen: '',      nmbOpen: 'A-1510',   ntnOpen: '',         nskZZ: '',         nmbZZ: '',            nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 10.0, D: 15.0, B: 4.0, nskOpen: '',      nmbOpen: '',         ntnOpen: '',         nskZZ: '',         nmbZZ: 'A-1510ZZ',    nmbSymOpen: '',        nmbSymZZ: '',               jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 10.0, D: 19.0, B: 5.0, nskOpen: '6800',  nmbOpen: 'L-1910',   ntnOpen: '6800',     nskZZ: '',         nmbZZ: '',            nmbSymOpen: 'L-1910',  nmbSymZZ: 'L-1910KKY05',    jisOpen: '',    jisZZ: '',    note: '' },
-  { d: 10.0, D: 19.0, B: 7.0, nskOpen: '',      nmbOpen: '',         ntnOpen: '',         nskZZ: '63800ZZ',  nmbZZ: 'L-1910ZZ',    nmbSymOpen: '',        nmbSymZZ: 'L-1910ZZ',       jisOpen: '',    jisZZ: '',    note: '' },
-];
     /**
- * 旧規格データから「主な使用箇所(note)」を復元
- * 寸法 d・D・B の完全一致で照合
- * 品番データは一切変更しない
- */
-(function restoreBearingNotes() {
+     * 2. ミニチュアベアリング規格データベース
+     */
+    const BEARING_STANDARDS = [
+      { d: 1, D: 3, B: 1, jis: '681', nskOpen: '681', nskZZ: '681ZZ', nmbOpen: 'L-310', nmbZZ: 'DDL-310ZZ', ntnOpen: '681', ntnZZ: '681ZZ', note: '極小マイクロベアリング (1×3×1)' },
+      { d: 1, D: 3, B: 1.5, jis: 'MR31', nskOpen: 'MR31', nskZZ: 'MR31ZZ', nmbOpen: 'L-310W51', nmbZZ: 'DDL-310W51ZZ', ntnOpen: 'MR31', ntnZZ: 'MR31ZZ', note: '極小マイクロベアリング幅広 (1×3×1.5)' },
+      { d: 1, D: 4, B: 1.6, jis: '691', nskOpen: '691', nskZZ: '691ZZ', nmbOpen: 'R-410', nmbZZ: 'DDR-410ZZ', ntnOpen: '691', ntnZZ: '691ZZ', note: '極小マイクロベアリング (1×4×1.6)' },
+      { d: 1.2, D: 4, B: 1.2, jis: '681X-1.2', nskOpen: '681X', nskZZ: '681XZZ', nmbOpen: 'L-412', nmbZZ: 'DDL-412ZZ', ntnOpen: '681X', ntnZZ: '681XZZ', note: '精密小型軸 (1.2×4×1.2)' },
+      { d: 1.5, D: 4, B: 1.2, jis: '681X', nskOpen: '681X', nskZZ: '681XZZ', nmbOpen: 'L-415', nmbZZ: 'DDL-415ZZ', ntnOpen: '681X', ntnZZ: '681XZZ', note: '超小型精密・レベルワインド等' },
+      { d: 1.5, D: 4, B: 2, jis: '691X', nskOpen: '691X', nskZZ: '691XZZ', nmbOpen: 'L-415W2', nmbZZ: 'DDL-415ZZ', ntnOpen: '691X', ntnZZ: '691XZZ', note: '超小型精密機構' },
+      { d: 1.5, D: 5, B: 1.5, jis: '681.5', nskOpen: '681.5', nskZZ: '681.5ZZ', nmbOpen: 'L-515', nmbZZ: 'DDL-515ZZ', ntnOpen: '681.5', ntnZZ: '681.5ZZ', note: '小型精密機構 (1.5×5×1.5)' },
+      { d: 2, D: 5, B: 1.5, jis: '682', nskOpen: '682', nskZZ: '682ZZ', nmbOpen: 'L-520', nmbZZ: 'DDL-520ZZ', ntnOpen: '682', ntnZZ: '682ZZ', note: '小型レベルワインド・精密軸' },
+      { d: 2, D: 5, B: 2.3, jis: '682ZZ', nskOpen: '682', nskZZ: '682ZZ', nmbOpen: 'L-520', nmbZZ: 'DDL-520ZZ', ntnOpen: '682', ntnZZ: '682ZZ', note: 'シールド標準幅' },
+      { d: 2, D: 5, B: 2.5, jis: 'MR52', nskOpen: 'MR52', nskZZ: 'MR52ZZ', nmbOpen: 'L-520W52', nmbZZ: 'DDL-520ZZ', ntnOpen: 'MR52', ntnZZ: 'MR52ZZ', note: 'ウォームシャフト・極小パーツ' },
+      { d: 2, D: 6, B: 1.6, jis: '692-1.6', nskOpen: '692', nskZZ: '692ZZ', nmbOpen: 'L-620W16', nmbZZ: 'DDL-620ZZ', ntnOpen: '692', ntnZZ: '692ZZ', note: '薄型小型軸 (2×6×1.6)' },
+      { d: 2, D: 6, B: 2.3, jis: '692', nskOpen: '692', nskZZ: '692ZZ', nmbOpen: 'L-620', nmbZZ: 'DDL-620ZZ', ntnOpen: '692', ntnZZ: '692ZZ', note: '小型ローラー・ウォーム軸' },
+      { d: 2, D: 6, B: 2.5, jis: 'MR62', nskOpen: 'MR62', nskZZ: 'MR62ZZ', nmbOpen: 'L-620', nmbZZ: 'DDL-620ZZ', ntnOpen: 'MR62', ntnZZ: 'MR62ZZ', note: 'ウォームシャフト受け' },
+      { d: 2, D: 6, B: 3, jis: '692ZZ', nskOpen: '692', nskZZ: '692ZZ', nmbOpen: 'L-620', nmbZZ: 'DDL-620ZZ', ntnOpen: '692', ntnZZ: '692ZZ', note: '小型機構汎用' },
+      { d: 2.5, D: 6, B: 1.8, jis: '682X', nskOpen: '682X', nskZZ: '682XZZ', nmbOpen: 'L-625', nmbZZ: 'DDL-625ZZ', ntnOpen: '682X', ntnZZ: '682XZZ', note: '極薄小型軸' },
+      { d: 2.5, D: 6, B: 2.6, jis: '682XZZ', nskOpen: '682X', nskZZ: '682XZZ', nmbOpen: 'L-625', nmbZZ: 'DDL-625ZZ', ntnOpen: '682X', ntnZZ: '682XZZ', note: 'ウォームシャフト等' },
+      { d: 3, D: 6, B: 2, jis: 'MR63', nskOpen: 'MR63', nskZZ: 'MR63ZZ', nmbOpen: 'L-630', nmbZZ: 'DDL-630ZZ', ntnOpen: 'MR63', ntnZZ: 'MR63ZZ', note: 'ウォームシャフト・極薄' },
+      { d: 3, D: 6, B: 2.5, jis: 'MR63ZZ', nskOpen: 'MR63', nskZZ: 'MR63ZZ', nmbOpen: 'L-630', nmbZZ: 'DDL-630ZZ', ntnOpen: 'MR63', ntnZZ: 'MR63ZZ', note: 'ウォームシャフト定番' },
+      { d: 3, D: 7, B: 2, jis: '683', nskOpen: '683', nskZZ: '683ZZ', nmbOpen: 'L-730', nmbZZ: 'DDL-730ZZ', ntnOpen: '683', ntnZZ: '683ZZ', note: '開放型薄肉・ウォーム軸' },
+      { d: 3, D: 7, B: 3, jis: '683ZZ', nskOpen: '683', nskZZ: '683ZZ', nmbOpen: 'L-730', nmbZZ: 'DDL-730ZZ', ntnOpen: '683', ntnZZ: '683ZZ', note: 'ウォームシャフト・サイドカバー(3×7×3)' },
+      { d: 3, D: 8, B: 3, jis: '693', nskOpen: '693', nskZZ: '693ZZ', nmbOpen: 'L-830', nmbZZ: 'DDL-830ZZ', ntnOpen: '693', ntnZZ: '693ZZ', note: 'BFSスプール・サイドカバー(開放幅)' },
+      { d: 3, D: 8, B: 4, jis: '693ZZ', nskOpen: '693', nskZZ: '693ZZ', nmbOpen: 'L-830', nmbZZ: 'DDL-830ZZ', ntnOpen: '693', ntnZZ: '693ZZ', note: 'BFS機スプール・サイドカップ定番(3×8×4)' },
+      { d: 3, D: 9, B: 3, jis: 'MR93', nskOpen: 'MR93', nskZZ: 'MR93ZZ', nmbOpen: 'L-930', nmbZZ: 'DDL-930ZZ', ntnOpen: 'MR93', ntnZZ: 'MR93ZZ', note: '特殊スプール軸' },
+      { d: 3, D: 9, B: 4, jis: 'MR93ZZ', nskOpen: 'MR93', nskZZ: 'MR93ZZ', nmbOpen: 'L-930', nmbZZ: 'DDL-930ZZ', ntnOpen: 'MR93', ntnZZ: 'MR93ZZ', note: '小型スプール・ローラー' },
+      { d: 3, D: 10, B: 4, jis: '623', nskOpen: '623', nskZZ: '623ZZ', nmbOpen: 'R-1030', nmbZZ: 'DDR-1030ZZ', ntnOpen: '623', ntnZZ: '623ZZ', note: 'ベイトリール スプール/サイドカップ定番(3×10×4)' },
+      { d: 4, D: 7, B: 2, jis: 'MR74', nskOpen: 'MR74', nskZZ: 'MR74ZZ', nmbOpen: 'L-740', nmbZZ: 'DDL-740ZZ', ntnOpen: 'MR74', ntnZZ: 'MR74ZZ', note: 'ハンドルノブ・ウォームシャフト(開放幅)' },
+      { d: 4, D: 7, B: 2.5, jis: 'MR74ZZ', nskOpen: 'MR74', nskZZ: 'MR74ZZ', nmbOpen: 'L-740', nmbZZ: 'DDL-740ZZ', ntnOpen: 'MR74', ntnZZ: 'MR74ZZ', note: 'ハンドルノブ・ウォームシャフト超定番(4×7×2.5)' },
+      { d: 4, D: 8, B: 2, jis: 'MR84', nskOpen: 'MR84', nskZZ: 'MR84ZZ', nmbOpen: 'L-840', nmbZZ: 'DDL-840ZZ', ntnOpen: 'MR84', ntnZZ: 'MR84ZZ', note: 'ウォームシャフト・薄型機構' },
+      { d: 4, D: 8, B: 3, jis: 'MR84ZZ', nskOpen: 'MR84', nskZZ: 'MR84ZZ', nmbOpen: 'L-840', nmbZZ: 'DDL-840ZZ', ntnOpen: 'MR84', ntnZZ: 'MR84ZZ', note: 'ウォームシャフト・ラインローラー(4×8×3)' },
+      { d: 4, D: 9, B: 2.5, jis: '684', nskOpen: '684', nskZZ: '684ZZ', nmbOpen: 'L-940', nmbZZ: 'DDL-940ZZ', ntnOpen: '684', ntnZZ: '684ZZ', note: '開放幅・ラインローラー等' },
+      { d: 4, D: 9, B: 4, jis: '684ZZ', nskOpen: '684', nskZZ: '684ZZ', nmbOpen: 'L-940', nmbZZ: 'DDL-940ZZ', ntnOpen: '684', ntnZZ: '684ZZ', note: 'ラインローラー・ハンドルノブ基部' },
+      { d: 4, D: 10, B: 4, jis: 'MR104ZZ', nskOpen: 'MR104', nskZZ: 'MR104ZZ', nmbOpen: 'L-1040', nmbZZ: 'DDL-1040ZZ', ntnOpen: 'MR104', ntnZZ: 'MR104ZZ', note: 'スプール軸・サイドカップ' },
+      { d: 4, D: 11, B: 4, jis: '694ZZ', nskOpen: '694', nskZZ: '694ZZ', nmbOpen: 'L-1140', nmbZZ: 'DDL-1140ZZ', ntnOpen: '694', ntnZZ: '694ZZ', note: '中型リールスプール・ギア軸' },
+      { d: 5, D: 8, B: 2, jis: 'MR85', nskOpen: 'MR85', nskZZ: 'MR85ZZ', nmbOpen: 'L-850', nmbZZ: 'DDL-850ZZ', ntnOpen: 'MR85', ntnZZ: 'MR85ZZ', note: 'ウォームシャフト・メインシャフト下' },
+      { d: 5, D: 8, B: 2.5, jis: 'MR85ZZ', nskOpen: 'MR85', nskZZ: 'MR85ZZ', nmbOpen: 'L-850', nmbZZ: 'DDL-850ZZ', ntnOpen: 'MR85', ntnZZ: 'MR85ZZ', note: 'ウォームシャフト・ハンドル軸定番(5×8×2.5)' },
+      { d: 5, D: 9, B: 2.5, jis: 'MR95', nskOpen: 'MR95', nskZZ: 'MR95ZZ', nmbOpen: 'L-950', nmbZZ: 'DDL-950ZZ', ntnOpen: 'MR95', ntnZZ: 'MR95ZZ', note: 'スプール軸・ピニオン補助' },
+      { d: 5, D: 9, B: 3, jis: 'MR95ZZ', nskOpen: 'MR95', nskZZ: 'MR95ZZ', nmbOpen: 'L-950', nmbZZ: 'DDL-950ZZ', ntnOpen: 'MR95', ntnZZ: 'MR95ZZ', note: 'スプール軸・ハンドル基部(5×9×3)' },
+      { d: 5, D: 9, B: 4, jis: 'MR95ZZ-W4', nskOpen: 'MR95', nskZZ: 'MR95ZZ', nmbOpen: 'L-950W4', nmbZZ: 'DDL-950ZZ', ntnOpen: 'MR95', ntnZZ: 'MR95ZZ', note: 'スプール軸・ウォームギア側(5×9×4)' },
+      { d: 5, D: 10, B: 3, jis: 'MR105', nskOpen: 'MR105', nskZZ: 'MR105ZZ', nmbOpen: 'L-1050', nmbZZ: 'DDL-1050ZZ', ntnOpen: 'MR105', ntnZZ: 'MR105ZZ', note: 'スプール軸(薄型)' },
+      { d: 5, D: 10, B: 4, jis: 'MR105ZZ', nskOpen: 'MR105', nskZZ: 'MR105ZZ', nmbOpen: 'L-1050', nmbZZ: 'DDL-1050ZZ', ntnOpen: 'MR105', ntnZZ: 'MR105ZZ', note: '中華ベイト スプール/ピニオン定番(5×10×4)' },
+      { d: 5, D: 11, B: 3, jis: '685', nskOpen: '685', nskZZ: '685ZZ', nmbOpen: 'L-1150', nmbZZ: 'DDL-1150ZZ', ntnOpen: '685', ntnZZ: '685ZZ', note: '開放幅・スプール軸' },
+      { d: 5, D: 11, B: 4, jis: 'MR115ZZ', nskOpen: 'MR115', nskZZ: 'MR115ZZ', nmbOpen: 'L-1150W4', nmbZZ: 'DDL-1150ZZ', ntnOpen: 'MR115', ntnZZ: 'MR115ZZ', note: 'ベイトスプール・ピニオン外側最定番(5×11×4)' },
+      { d: 5, D: 11, B: 5, jis: '685ZZ', nskOpen: '685', nskZZ: '685ZZ', nmbOpen: 'L-1150', nmbZZ: 'DDL-1150ZZ', ntnOpen: '685', ntnZZ: '685ZZ', note: 'ピニオン・高負荷ギア軸(5×11×5)' },
+      { d: 6, D: 10, B: 2.5, jis: 'MR106', nskOpen: 'MR106', nskZZ: 'MR106ZZ', nmbOpen: 'L-1060', nmbZZ: 'DDL-1060ZZ', ntnOpen: 'MR106', ntnZZ: 'MR106ZZ', note: 'メインシャフト・スプール受け' },
+      { d: 6, D: 10, B: 3, jis: 'MR106ZZ', nskOpen: 'MR106', nskZZ: 'MR106ZZ', nmbOpen: 'L-1060', nmbZZ: 'DDL-1060ZZ', ntnOpen: 'MR106', ntnZZ: 'MR106ZZ', note: 'スピニングスプール受け・ピニオン内側' },
+      { d: 6, D: 12, B: 4, jis: 'MR126ZZ', nskOpen: 'MR126', nskZZ: 'MR126ZZ', nmbOpen: 'L-1260', nmbZZ: 'DDL-1260ZZ', ntnOpen: 'MR126', ntnZZ: 'MR126ZZ', note: 'ピニオン内側・ドライブ軸' },
+      { d: 7, D: 11, B: 2.5, jis: 'MR117', nskOpen: 'MR117', nskZZ: 'MR117ZZ', nmbOpen: 'L-1170', nmbZZ: 'DDL-1170ZZ', ntnOpen: 'MR117', ntnZZ: 'MR117ZZ', note: 'スピニングラインローラー・スプール受け' },
+      { d: 7, D: 11, B: 3, jis: 'MR117ZZ', nskOpen: 'MR117', nskZZ: 'MR117ZZ', nmbOpen: 'L-1170', nmbZZ: 'DDL-1170ZZ', ntnOpen: 'MR117', ntnZZ: 'MR117ZZ', note: 'スピニングラインローラー・スプール内定番(7×11×3)' },
+      { d: 7, D: 13, B: 4, jis: 'MR137ZZ', nskOpen: 'MR137', nskZZ: 'MR137ZZ', nmbOpen: 'L-1370', nmbZZ: 'DDL-1370ZZ', ntnOpen: 'MR137', ntnZZ: 'MR137ZZ', note: 'スピニング ドライブギア・ピニオン' },
+      { d: 7, D: 14, B: 4, jis: '687', nskOpen: '687', nskZZ: '687ZZ', nmbOpen: 'L-1470', nmbZZ: 'DDL-1470ZZ', ntnOpen: '687', ntnZZ: '687ZZ', note: 'スピニング ドライブギア・メイン軸(7×14×4)' },
+      { d: 7, D: 14, B: 5, jis: '687ZZ', nskOpen: '687', nskZZ: '687ZZ', nmbOpen: 'L-1470', nmbZZ: 'DDL-1470ZZ', ntnOpen: '687', ntnZZ: '687ZZ', note: 'スピニング ドライブギア左右定番(7×14×5)' },
+      { d: 8, D: 12, B: 2.5, jis: 'MR128', nskOpen: 'MR128', nskZZ: 'MR128ZZ', nmbOpen: 'L-1280', nmbZZ: 'DDL-1280ZZ', ntnOpen: 'MR128', ntnZZ: 'MR128ZZ', note: 'ピニオン内側(X-SHIP構造)・クラッチカム' },
+      { d: 8, D: 12, B: 3.5, jis: 'MR128ZZ', nskOpen: 'MR128', nskZZ: 'MR128ZZ', nmbOpen: 'L-1280', nmbZZ: 'DDL-1280ZZ', ntnOpen: 'MR128', ntnZZ: 'MR128ZZ', note: 'ピニオン内側・メインギア軸最定番(8×12×3.5)' },
+      { d: 8, D: 14, B: 4, jis: 'MR148ZZ', nskOpen: 'MR148', nskZZ: 'MR148ZZ', nmbOpen: 'L-1480', nmbZZ: 'DDL-1480ZZ', ntnOpen: 'MR148', ntnZZ: 'MR148ZZ', note: 'メインギア軸・大型ピニオン(8×14×4)' },
+      { d: 8, D: 16, B: 5, jis: '688ZZ', nskOpen: '688', nskZZ: '688ZZ', nmbOpen: 'L-1680', nmbZZ: 'DDL-1680ZZ', ntnOpen: '688', ntnZZ: '688ZZ', note: 'メインギア軸・スピニングドライブギア' },
+      { d: 9, D: 17, B: 5, jis: '689ZZ', nskOpen: '689', nskZZ: '689ZZ', nmbOpen: 'L-1790', nmbZZ: 'DDL-1790ZZ', ntnOpen: '689', ntnZZ: '689ZZ', note: '中型スピニング ドライブギア(Left)' },
+      { d: 10, D: 15, B: 4, jis: '6700ZZ', nskOpen: '6700', nskZZ: '6700ZZ', nmbOpen: 'L-1510', nmbZZ: 'DDL-1510ZZ', ntnOpen: '6700', ntnZZ: '6700ZZ', note: 'メインギアシャフト基部' }
+    ];
 
-  const OLD_BEARING_NOTES = [
-    { d: 1, D: 3, B: 1, note: '極小マイクロベアリング (1×3×1)' },
-    { d: 1, D: 3, B: 1.5, note: '極小マイクロベアリング幅広 (1×3×1.5)' },
-    { d: 1, D: 4, B: 1.6, note: '極小マイクロベアリング (1×4×1.6)' },
-    { d: 1.2, D: 4, B: 1.2, note: '精密小型軸 (1.2×4×1.2)' },
-    { d: 1.5, D: 4, B: 1.2, note: '超小型精密・レベルワインド等' },
-    { d: 1.5, D: 4, B: 2, note: '超小型精密機構' },
-    { d: 1.5, D: 5, B: 1.5, note: '小型精密機構 (1.5×5×1.5)' },
-    { d: 2, D: 5, B: 1.5, note: '小型レベルワインド・精密軸' },
-    { d: 2, D: 5, B: 2.3, note: 'シールド標準幅' },
-    { d: 2, D: 5, B: 2.5, note: 'ウォームシャフト・極小パーツ' },
-    { d: 2, D: 6, B: 1.6, note: '薄型小型軸 (2×6×1.6)' },
-    { d: 2, D: 6, B: 2.3, note: '小型ローラー・ウォーム軸' },
-    { d: 2, D: 6, B: 2.5, note: 'ウォームシャフト受け' },
-    { d: 2, D: 6, B: 3, note: '小型機構汎用' },
-    { d: 2.5, D: 6, B: 1.8, note: '極薄小型軸' },
-    { d: 2.5, D: 6, B: 2.6, note: 'ウォームシャフト等' },
-    { d: 3, D: 6, B: 2, note: 'ウォームシャフト・極薄' },
-    { d: 3, D: 6, B: 2.5, note: 'ウォームシャフト定番' },
-    { d: 3, D: 7, B: 2, note: 'オープン型薄肉・ウォーム軸' },
-    { d: 3, D: 7, B: 3, note: 'ウォームシャフト・サイドカバー(3×7×3)' },
-    { d: 3, D: 8, B: 3, note: 'BFSスプール・サイドカバー(オープン幅)' },
-    { d: 3, D: 8, B: 4, note: 'BFS機スプール・サイドカバー定番(3×8×4)' },
-    { d: 3, D: 9, B: 3, note: '特殊スプール軸' },
-    { d: 3, D: 9, B: 4, note: '小型スプール・ローラー' },
-    { d: 3, D: 10, B: 4, note: 'ベイトリール スプール/サイドカバー定番(3×10×4)' },
-    { d: 4, D: 7, B: 2, note: 'ハンドルノブ・ウォームシャフト(オープン幅)' },
-    { d: 4, D: 7, B: 2.5, note: 'ハンドルノブ・ウォームシャフト超定番(4×7×2.5)' },
-    { d: 4, D: 8, B: 2, note: 'ウォームシャフト・薄型機構' },
-    { d: 4, D: 8, B: 3, note: 'ウォームシャフト・ラインローラー(4×8×3)' },
-    { d: 4, D: 9, B: 2.5, note: 'オープン幅・ラインローラー等' },
-    { d: 4, D: 9, B: 4, note: 'ラインローラー・ハンドルノブ基部' },
-    { d: 4, D: 10, B: 4, note: 'スプール軸・サイドカバー' },
-    { d: 4, D: 11, B: 4, note: '中型リールスプール・ギア軸' },
-    { d: 5, D: 8, B: 2, note: 'ウォームシャフト・メインシャフト下' },
-    { d: 5, D: 8, B: 2.5, note: 'ウォームシャフト・ハンドル軸定番(5×8×2.5)' },
-    { d: 5, D: 9, B: 2.5, note: 'スプール軸・ピニオン補助' },
-    { d: 5, D: 9, B: 3, note: 'スプール軸・ハンドル基部(5×9×3)' },
-    { d: 5, D: 9, B: 4, note: 'スプール軸・ウォームギア側(5×9×4)' },
-    { d: 5, D: 10, B: 3, note: 'スプール軸(薄型)' },
-    { d: 5, D: 10, B: 4, note: '中華ベイト スプール/ピニオン定番(5×10×4)' },
-    { d: 5, D: 11, B: 3, note: 'オープン幅・スプール軸' },
-    { d: 5, D: 11, B: 4, note: 'ベイトスプール・ピニオン外側最定番(5×11×4)' },
-    { d: 5, D: 11, B: 5, note: 'ピニオン・高負荷ギア軸(5×11×5)' },
-    { d: 6, D: 10, B: 2.5, note: 'メインシャフト・スプール受け' },
-    { d: 6, D: 10, B: 3, note: 'スピニングスプール受け・ピニオン内側' },
-    { d: 6, D: 12, B: 4, note: 'ピニオン内側・ドライブ軸' },
-    { d: 7, D: 11, B: 2.5, note: 'スピニングラインローラー・スプール受け' },
-    { d: 7, D: 11, B: 3, note: 'スピニングラインローラー・スプール内定番(7×11×3)' },
-    { d: 7, D: 13, B: 4, note: 'スピニング ドライブギア・ピニオン' },
-    { d: 7, D: 14, B: 4, note: 'スピニング ドライブギア・メイン軸(7×14×4)' },
-    { d: 7, D: 14, B: 5, note: 'スピニング ドライブギア左右定番(7×14×5)' },
-    { d: 8, D: 12, B: 2.5, note: 'ピニオン内側(X-SHIP構造)・クラッチカム' },
-    { d: 8, D: 12, B: 3.5, note: 'ピニオン内側・メインギア軸最定番(8×12×3.5)' },
-    { d: 8, D: 14, B: 4, note: 'メインギア軸・大型ピニオン(8×14×4)' },
-    { d: 8, D: 16, B: 5, note: 'メインギア軸・スピニングドライブギア' },
-    { d: 9, D: 17, B: 5, note: '中型スピニング ドライブギア(Left)' },
-    { d: 10, D: 15, B: 4, note: 'メインギアシャフト基部' }
-  ];
-
-  // 寸法を照合するキー
-  const bearingKey = (item) =>
-    `${Number(item.d)}_${Number(item.D)}_${Number(item.B)}`;
-
-  // 使用箇所データを辞書化
-  const noteMap = new Map(
-    OLD_BEARING_NOTES.map(item => [
-      bearingKey(item),
-      item.note
-    ])
-  );
-
-  // 現行規格データに note のみ復元
-  let restoredCount = 0;
-
-  BEARING_STANDARDS.forEach(item => {
-    const key = bearingKey(item);
-
-    if (noteMap.has(key)) {
-      item.note = noteMap.get(key);
-      restoredCount++;
-    }
-  });
-
-  console.log(
-    `ベアリング使用箇所復元完了: ${restoredCount}件`
-  );
-
-})();
-    
     /**
      * 3. ベイトリール部位定義（8部位）
      */
@@ -1236,8 +1165,8 @@ const BEARING_STANDARDS = [
       { key: 'sideCover', code: '016', label: 'Side cover bearing', jp: 'サイドカバーベアリング (パーミング側)' },
       { key: 'pinionOuter', code: '058', label: 'Pinion bearing', jp: 'ピニオンベアリング外側 (メカニカル側)' },
       { key: 'clutchCam', code: '045', label: 'Clutch cam bearing', jp: 'ピニオンベアリング内側 (X-SHIP/クラッチ側)' },
-      { key: 'handle', code: '084', label: 'Handle bearing', jp: 'ハンドルベアリング (ドライブギア軸ギアカバー側)' },
-      { key: 'gearShaft', code: '067', label: 'Gear SFT bearing', jp: 'メインギアベアリング (ドライブギア軸フレームケース側)' },
+      { key: 'handle', code: '084', label: 'Handle bearing', jp: 'ハンドルベアリング (ノブ/基部)' },
+      { key: 'gearShaft', code: '067', label: 'Gear SFT bearing', jp: 'メインギアベアリング (ドライブギア軸)' },
       { key: 'wormGear', code: '039', label: 'Worm SFT bearing (Gear)', jp: 'ウォームシャフトベアリング (ギア側)' },
       { key: 'wormCover', code: '---', label: 'Worm SFT bearing (Cover)', jp: 'ウォームシャフトベアリング (カバー側)' }
     ];
@@ -1448,7 +1377,7 @@ const BEARING_STANDARDS = [
     /**
      * 6. 状態管理 & Storage Keys
      */
-    const STORAGE_KEY = 'cdm_reel_spec_db_v3';
+    const STORAGE_KEY = 'cdm_reel_spec_db_v4';
     const GAS_URL_KEY = 'cdm_reel_gas_webapp_url';
     const SYNC_META_KEY = 'cdm_reel_sync_meta';
 
@@ -1458,7 +1387,7 @@ const BEARING_STANDARDS = [
 
     const DEFAULT_BAIT_FORM_URL = 'https://forms.gle/3mxGXzVExjvmWM3PA';
     const DEFAULT_SPINNING_FORM_URL = 'https://forms.gle/n1PSKUXYP8RxdFa77';
-    const DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxx1_Te34UYWKKYcFagCJva7sSniFXOdBjZCTLmEbbKOf3xypvK7OFk8U_0c04UJnHZ/exec';
+    const DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzY98CU7DuSaMUX7b3i9sbbxgVg8QbLDS8FrIybuMQ2EuqF5ZLkQ51uFXKeRYw0KVEJ/exec';
 
     let reelsDB = [];
     let selectedBaitId = '';
@@ -1548,14 +1477,14 @@ const BEARING_STANDARDS = [
         Number(s.D) === Number(bb.outer) &&
         Number(s.B) === Number(bb.width)
       );
-      // 寸法が完全一致した規格のみ返す（外径・内径だけの誤照合を防ぐ）
-      return exact || null;
+      if (exact) return exact;
+      return BEARING_STANDARDS.find(s => Number(s.d) === Number(bb.inner) && Number(s.D) === Number(bb.outer)) || null;
     }
 
     function formatBBDim(bb) {
       if (!bb || (!bb.outer && !bb.inner && !bb.width)) return '—';
-      const o = bb.outer ?? '?';
       const i = bb.inner ?? '?';
+      const o = bb.outer ?? '?';
       const w = bb.width ?? '?';
       return `${i} × ${o} × ${w} mm`;
     }
@@ -1661,7 +1590,7 @@ const BEARING_STANDARDS = [
       const outer = parseNum(outerVal);
       const width = parseNum(widthVal);
       if (!outer && !inner && !width) return null;
-      return { outer, inner, width };
+      return { inner, outer, width };
     }
 
     function parseBaitSheetRows(rows) {
@@ -1678,35 +1607,36 @@ const BEARING_STANDARDS = [
           type: 'bait',
           brand: brand || '不明',
           model: model || '名称未設定',
-          bodyType: String(row[4] ?? '').trim(), // E列,
-          gearRatio: parseNum(row[5]),
-          windingLength: parseNum(row[6]),
-          spoolDia: parseNum(row[7]),
-          spoolWidth: parseNum(row[8]),
-          spoolWeightMain: String(row[9] ?? '').trim(),
-          spoolWeightSub: String(row[10] ?? '').trim(),
-          brakeType: String(row[11] ?? '').trim(), // L列,
-          reelWeight: parseNum(row[12]),
-          castWeight: parseNum(row[13]),
-          lineCapacity1: String(row[14] ?? '').trim(),
-          lineCapacity2: String(row[15] ?? '').trim(),
-          lineCapacity3: String(row[16] ?? '').trim(),
-          note: String(row[17] ?? '').trim(),
+          bodyType: String(row[3] ?? '').trim(),
+          gearRatio: parseNum(row[4]),
+          windingLength: parseNum(row[5]),
+          spoolDia: parseNum(row[6]),
+          spoolWidth: parseNum(row[7]),
+          spoolWeightMain: String(row[8] ?? '').trim(),
+          spoolWeightSub: String(row[9] ?? '').trim(),
+          brakeType: String(row[10] ?? '').trim(),
+          reelWeight: parseNum(row[11]),
+          castWeight: parseNum(row[12]),
+          lineCapacity1: String(row[13] ?? '').trim(),
+          lineCapacity2: String(row[14] ?? '').trim(),
+          lineCapacity3: String(row[15] ?? '').trim(),
+          note: String(row[16] ?? '').trim(),
           bearings: {
-            spool:       parseBB(row[19], row[18], row[20]),
-            sideCover:   parseBB(row[22], row[21], row[23]),
-            pinionOuter: parseBB(row[25], row[24], row[26]),
-            clutchCam:   parseBB(row[28], row[27], row[29]),
-            handle:      parseBB(row[31], row[30], row[32]),
-            gearShaft:   parseBB(row[34], row[33], row[35]),
-            wormGear:    parseBB(row[37], row[36], row[38]),
-            wormCover:   parseBB(row[40], row[39], row[41])
+            spool:       parseBB(row[17], row[18], row[19]),
+            sideCover:   parseBB(row[20], row[21], row[22]),
+            pinionOuter: parseBB(row[23], row[24], row[25]),
+            clutchCam:   parseBB(row[26], row[27], row[28]),
+            handle:      parseBB(row[29], row[30], row[31]),
+            gearShaft:   parseBB(row[32], row[33], row[34]),
+            wormGear:    parseBB(row[35], row[36], row[37]),
+            wormCover:   parseBB(row[38], row[39], row[40])
           },
-          notes: String(row[42] ?? '').trim()
+          notes: String(row[41] ?? '').trim()
         });
       }
       return result;
     }
+
     function parseSpinningSheetRows(rows) {
       const result = [];
       for (let r = 4; r < rows.length; r++) {
@@ -1733,12 +1663,12 @@ const BEARING_STANDARDS = [
           spoolWeightMain: null,
           spoolWeightSub: null,
           bearings: {
-            spool:  parseBB(row[12], row[11], row[13]),
-            roller: parseBB(row[15], row[14], row[16]),
-            pinion: parseBB(row[18], row[17], row[19]),
-            driveA: parseBB(row[21], row[20], row[22]),
-            driveB: parseBB(row[24], row[23], row[25]),
-            handle: parseBB(row[27], row[26], row[28])
+            spool:  parseBB(row[11], row[12], row[13]),
+            roller: parseBB(row[14], row[15], row[16]),
+            pinion: parseBB(row[17], row[18], row[19]),
+            driveA: parseBB(row[20], row[21], row[22]),
+            driveB: parseBB(row[23], row[24], row[25]),
+            handle: parseBB(row[26], row[27], row[28])
           },
           notes: String(row[29] ?? '').trim()
         });
@@ -1895,17 +1825,6 @@ const BEARING_STANDARDS = [
       sensitivity: 'base'
     });
 
-    function formatModelWithGearRatio(reel) {
-      if (!reel) return '';
-      const base = String(reel.model ?? '');
-      if (reel.gearRatio === null || reel.gearRatio === undefined || String(reel.gearRatio).trim() === '') {
-        return base;
-      }
-      const num = Number(reel.gearRatio);
-      const ratioStr = !isNaN(num) ? num.toFixed(1) : String(reel.gearRatio).trim();
-      return `${base}【${ratioStr}:1】`;
-    }
-
     function compareModelNames(a, b) {
       return modelNameCollator.compare(
         String(a?.model ?? ''),
@@ -1913,19 +1832,54 @@ const BEARING_STANDARDS = [
       );
     }
 
+    function populateBaitTypeFilters(baitReels) {
+      const bodySelect = document.getElementById('bait-body-type-filter');
+      const brakeSelect = document.getElementById('bait-brake-type-filter');
+
+      if (bodySelect) {
+        const prevBody = bodySelect.value;
+        const bodyTypes = [...new Set(
+          baitReels.map(r => String(r.bodyType ?? '').trim()).filter(Boolean)
+        )].sort((a, b) => a.localeCompare(b, 'ja'));
+
+        bodySelect.innerHTML =
+          '<option value="ALL">すべて</option>' +
+          bodyTypes.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+
+        if (prevBody && (prevBody === 'ALL' || bodyTypes.includes(prevBody))) {
+          bodySelect.value = prevBody;
+        }
+      }
+
+      if (brakeSelect) {
+        const prevBrake = brakeSelect.value;
+        const brakeTypes = [...new Set(
+          baitReels.map(r => String(r.brakeType ?? '').trim()).filter(Boolean)
+        )].sort((a, b) => a.localeCompare(b, 'ja'));
+
+        brakeSelect.innerHTML =
+          '<option value="ALL">すべて</option>' +
+          brakeTypes.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+
+        if (prevBrake && (prevBrake === 'ALL' || brakeTypes.includes(prevBrake))) {
+          brakeSelect.value = prevBrake;
+        }
+      }
+    }
+
     function getFilteredBaitReels() {
       const brandVal = document.getElementById('bait-brand-select').value;
       const kw = document.getElementById('bait-keyword').value.trim().toLowerCase();
       const spoolVal = document.getElementById('bait-spool-filter').value;
-      const bodyVal = document.getElementById('bait-body-filter').value;
-      const brakeVal = document.getElementById('bait-brake-filter').value;
+      const bodyVal = document.getElementById('bait-body-type-filter')?.value ?? 'ALL';
+      const brakeVal = document.getElementById('bait-brake-type-filter')?.value ?? 'ALL';
 
       return reelsDB.filter(r => {
         if (r.type !== 'bait') return false;
         if (brandVal !== 'ALL' && r.brand !== brandVal) return false;
-        if (bodyVal !== 'ALL' && String(r.bodyType || '').trim() !== bodyVal) return false;
-        if (brakeVal !== 'ALL' && String(r.brakeType || '').trim() !== brakeVal) return false;
         if (onlyWithBearings && !hasAnyBearingData(r)) return false;
+
+        // SpoolFilter
         if (spoolVal !== 'ALL') {
           const d = Number(r.spoolDia);
           if (!d) return false;
@@ -1934,44 +1888,30 @@ const BEARING_STANDARDS = [
           if (spoolVal === '32' && Math.round(d) !== 32) return false;
           if (spoolVal === '34+' && d < 33.5) return false;
         }
+
+        // BodyType
+        if (bodyVal !== 'ALL' && String(r.bodyType ?? '').trim() !== bodyVal) {
+          return false;
+        }
+
+        // BrakeType
+        if (brakeVal !== 'ALL' && String(r.brakeType ?? '').trim() !== brakeVal) {
+          return false;
+        }
+
         if (kw) {
-          const hay = `${r.brand} ${r.model} ${r.spoolDia || ''}mm ${r.notes || ''} ${r.note || ''}`.toLowerCase();
+          const hay = `${r.brand} ${r.model} ${r.bodyType || ''} ${r.brakeType || ''} ${r.spoolDia || ''}mm ${r.notes || ''} ${r.note || ''}`.toLowerCase();
           if (!hay.includes(kw)) return false;
         }
         return true;
       });
     }
 
-    function renderTypeFilterChips(containerId, selectId, values) {
-      const container = document.getElementById(containerId);
-      const selected = document.getElementById(selectId).value || 'ALL';
-      const options = ['ALL', ...values];
-      container.innerHTML = options.map(v => {
-        const label = v === 'ALL' ? 'All' : v;
-        const active = v === selected;
-        const classes = active ? 'bg-cyan-500/20 border-cyan-400 text-cyan-300' : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200';
-        return `<button type="button" data-type-filter="${selectId}" data-filter-value="${escapeHtml(v)}" class="type-filter-chip px-2.5 py-1 rounded-lg text-xs font-mono border transition-all ${classes}">${escapeHtml(label)}</button>`;
-      }).join('');
-    }
-
-
     function populateBaitControls() {
       const baitReels = reelsDB.filter(r => r.type === 'bait');
       const brands = [...new Set(baitReels.map(r => r.brand))].sort();
       const brandSelect = document.getElementById('bait-brand-select');
       const prevBrand = brandSelect.value;
-      const bodySelect = document.getElementById('bait-body-filter');
-      const brakeSelect = document.getElementById('bait-brake-filter');
-      const prevBody = bodySelect.value;
-      const prevBrake = brakeSelect.value;
-      const bodyTypes = [...new Set(baitReels.map(r => String(r.bodyType || '').trim()).filter(Boolean))].sort();
-      const brakeTypes = [...new Set(baitReels.map(r => String(r.brakeType || '').trim()).filter(Boolean))].sort();
-      bodySelect.innerHTML = '<option value="ALL">すべて</option>' + bodyTypes.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
-      brakeSelect.innerHTML = '<option value="ALL">すべて</option>' + brakeTypes.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
-      if (bodyTypes.includes(prevBody)) bodySelect.value = prevBody;
-      if (brakeTypes.includes(prevBrake)) brakeSelect.value = prevBrake;
-      renderTypeFilterChips('bait-body-filter-chips', 'bait-body-filter', bodyTypes);
-      renderTypeFilterChips('bait-brake-filter-chips', 'bait-brake-filter', brakeTypes);
 
       brandSelect.innerHTML = `<option value="ALL">すべてのブランド (${baitReels.length})</option>` +
         brands.map(b => {
@@ -1982,6 +1922,8 @@ const BEARING_STANDARDS = [
       if (prevBrand && (prevBrand === 'ALL' || brands.includes(prevBrand))) {
         brandSelect.value = prevBrand;
       }
+
+      populateBaitTypeFilters(baitReels);
       updateBaitModelDropdown();
     }
 
@@ -2000,7 +1942,7 @@ const BEARING_STANDARDS = [
 
       modelSelect.innerHTML =
         '<option value="">選択しない</option>' +
-        filtered.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(formatModelWithGearRatio(r))}</option>`).join('');
+        filtered.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.model)}</option>`).join('');
 
       if (!filtered.some(r => r.id === selectedBaitId)) {
         selectedBaitId = '';
@@ -2017,7 +1959,7 @@ const BEARING_STANDARDS = [
             : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
         }">
           ${hasBB ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>' : ''}
-          <span>${escapeHtml(formatModelWithGearRatio(r))}</span>
+          <span>${escapeHtml(r.model)}</span>
         </button>`;
       }).join('');
 
@@ -2046,101 +1988,6 @@ const BEARING_STANDARDS = [
         .replace(/\(([^()]*)\)/g, (_, text) => `(${text.toUpperCase()})`);
       return `${number}g${suffix}`;
     }
-
-function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
-  const ac = accent === 'emerald' ? 'emerald' : 'cyan';
-  const dim = bb ? formatBBDim(bb) : '—';
-
-  const cardBorderClass =
-    ac === 'emerald' ? 'border-emerald-500/25' : 'border-cyan-500/25';
-  const codeBadgeClass =
-    ac === 'emerald' ? 'text-emerald-300' : 'text-cyan-300';
-  const dimValueClass = bb ? 'text-white' : 'text-slate-600';
-
-  const nmbSymOpenSub =
-    spec?.nmbSymOpen && spec.nmbSymOpen !== spec.nmbOpen
-      ? `<span class="text-[11px] text-cyan-300/90">呼び記号: ${escapeHtml(spec.nmbSymOpen)}</span>`
-      : '';
-  const nmbSymZZSub =
-    spec?.nmbSymZZ && spec.nmbSymZZ !== spec.nmbZZ
-      ? `<span class="text-[11px] text-cyan-300/90">呼び記号: ${escapeHtml(spec.nmbSymZZ)}</span>`
-      : '';
-
-  return `
-    <article class="bearing-slot-card rounded-xl border ${cardBorderClass} bg-slate-950/50 p-4 sm:p-5 min-w-0">
-      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-        <div class="flex items-start gap-2 min-w-0">
-          <span class="shrink-0 px-2 py-1 rounded bg-slate-800 ${codeBadgeClass} font-mono text-[10px]">
-            ${escapeHtml(slot.code)}
-          </span>
-          <div class="min-w-0">
-            <h5 class="text-base font-bold text-slate-100 leading-snug">
-              ${escapeHtml(slot.label)}
-            </h5>
-            <p class="text-xs text-slate-400 mt-0.5">
-              ${escapeHtml(slot.jp)}
-            </p>
-          </div>
-        </div>
-
-        <div class="sm:text-right sm:shrink-0">
-          <div class="text-[11px] text-slate-500">DIMENSION (mm)</div>
-          <div class="font-mono text-lg sm:text-xl font-bold ${dimValueClass} whitespace-nowrap">
-            ${escapeHtml(dim)}
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-4">
-        <!-- JIS呼び記号：ピンク -->
-        <div class="rounded-lg bg-slate-950/70 border border-slate-800 px-3 py-3 min-w-0">
-          <div class="text-xs text-pink-300 font-semibold mb-1.5">JIS呼び記号</div>
-          <div class="flex flex-col gap-1 font-mono">
-            <span class="text-xs text-slate-500">オープン</span>
-            <span class="text-sm text-pink-300 font-semibold break-all">${escapeHtml(spec?.jisOpen || '—')}</span>
-            <span class="text-xs text-slate-500 mt-1">シールド</span>
-            <span class="text-sm text-pink-300 font-semibold break-all">${escapeHtml(spec?.jisZZ || '—')}</span>
-          </div>
-        </div>
-
-        <!-- NSK：オレンジ -->
-        <div class="rounded-lg bg-slate-950/70 border border-slate-800 px-3 py-3 min-w-0">
-          <div class="text-xs text-orange-300 font-semibold mb-1.5">NSK</div>
-          <div class="flex flex-col gap-1 font-mono">
-            <span class="text-xs text-slate-500">オープン</span>
-            <span class="text-sm text-orange-300 font-semibold break-all">${escapeHtml(spec?.nskOpen || '—')}</span>
-            <span class="text-xs text-slate-500 mt-1">シールド</span>
-            <span class="text-sm text-orange-300 font-semibold break-all">${escapeHtml(spec?.nskZZ || '—')}</span>
-          </div>
-        </div>
-
-        <!-- Minebea NMB（基本型番＋呼び記号統合）：緑・水色 -->
-        <div class="rounded-lg bg-slate-950/70 border border-slate-800 px-3 py-3 min-w-0">
-          <div class="text-xs text-emerald-300 font-semibold mb-1.5">Minebea NMB</div>
-          <div class="flex flex-col gap-1 font-mono">
-            <span class="text-xs text-slate-500">オープン</span>
-            <span class="text-sm text-emerald-300 font-semibold break-all">${escapeHtml(spec?.nmbOpen || '—')}</span>
-            ${nmbSymOpenSub}
-            <span class="text-xs text-slate-500 mt-1">シールド</span>
-            <span class="text-sm text-emerald-300 font-semibold break-all">${escapeHtml(spec?.nmbZZ || '—')}</span>
-            ${nmbSymZZSub}
-          </div>
-        </div>
-
-        <!-- NTN：赤 -->
-        <div class="rounded-lg bg-slate-950/70 border border-slate-800 px-3 py-3 min-w-0">
-          <div class="text-xs text-red-300 font-semibold mb-1.5">NTN</div>
-          <div class="flex flex-col gap-1 font-mono">
-            <span class="text-xs text-slate-500">オープン</span>
-            <span class="text-sm text-red-300 font-semibold break-all">${escapeHtml(spec?.ntnOpen || '—')}</span>
-            <span class="text-xs text-slate-500 mt-1">シールド</span>
-            <span class="text-sm text-red-300 font-semibold break-all">${escapeHtml(spec?.ntnZZ || '—')}</span>
-          </div>
-        </div>
-      </div>
-    </article>
-  `.trim();
-}
 
     function renderBaitDetail(reel) {
       const container = document.getElementById('bait-detail-container');
@@ -2178,7 +2025,35 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
       const bearingRowsHtml = BAIT_BEARING_SLOTS.map(slot => {
         const bb = reel.bearings ? reel.bearings[slot.key] : null;
         const spec = findBearingSpec(bb);
-        return renderBearingSlotCard(slot, bb, spec, 'cyan');
+        const dimText = formatBBDim(bb);
+
+        return `
+          <tr class="hover:bg-slate-850/70 transition-colors">
+            <td class="py-3 px-3 sm:px-4">
+              <div class="flex items-center gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-400 font-mono text-[11px]">${escapeHtml(slot.code)}</span>
+                <div>
+                  <div class="font-semibold text-slate-100 text-xs sm:text-sm">${escapeHtml(slot.label)}</div>
+                  <div class="text-[11px] text-slate-400">${escapeHtml(slot.jp)}</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-3 sm:px-4 font-mono text-xs sm:text-sm whitespace-nowrap ${bb ? 'text-white font-semibold' : 'text-slate-600'}">
+              ${escapeHtml(dimText)}
+            </td>
+            <td class="py-3 px-3 sm:px-4 font-mono text-xs whitespace-nowrap">
+              ${spec ? `<span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-semibold">${escapeHtml(spec.jis)}</span>` : '<span class="text-slate-600">—</span>'}
+            </td>
+            <td class="py-3 px-3 sm:px-4 font-mono text-xs text-slate-200 whitespace-nowrap">
+              ${spec ? `${escapeHtml(spec.nskOpen)} / <span class="text-cyan-300">${escapeHtml(spec.nskZZ)}</span>` : '<span class="text-slate-600">—</span>'}
+            </td>
+            <td class="py-3 px-3 sm:px-4 font-mono text-xs text-slate-200 whitespace-nowrap">
+              ${spec ? `${escapeHtml(spec.nmbOpen)} / <span class="text-emerald-300">${escapeHtml(spec.nmbZZ)}</span>` : '<span class="text-slate-600">—</span>'}
+            </td>
+            <td class="py-3 px-3 sm:px-4 font-mono text-xs text-slate-300 whitespace-nowrap">
+              ${spec ? `${escapeHtml(spec.ntnOpen)} / ${escapeHtml(spec.ntnZZ)}` : '<span class="text-slate-600">—</span>'}
+            </td>
+          </tr>`;
       }).join('');
 
       container.innerHTML = `
@@ -2189,8 +2064,13 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
                 <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-bold">${escapeHtml(reel.brand)}</span>
                 <span class="text-xs font-mono text-slate-500">BAITCASTING</span>
               </div>
-              <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">${escapeHtml(formatModelWithGearRatio(reel))}</h3>
-              ${reel.bodyType ? `<div class="text-xs text-slate-400 mt-1">Body Type: ${escapeHtml(reel.bodyType)}</div>` : ''}
+              <div class="flex flex-wrap items-center gap-2.5 mt-1">
+                <h3 class="text-xl sm:text-2xl font-bold text-white">${escapeHtml(reel.model)}</h3>
+                ${reel.bodyType && String(reel.bodyType).trim() !== ''
+                  ? `<span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-semibold">${escapeHtml(reel.bodyType)}</span>`
+                  : `<span class="px-2.5 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-500 text-xs font-mono">—</span>`
+                }
+              </div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" id="detail-compare-toggle" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
@@ -2208,24 +2088,23 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
 
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
             <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 sm:p-3.5">
-              <div class="text-sm font-mono text-slate-400">GEAR RATIO</div>
+              <div class="text-[11px] font-mono text-slate-400">GEAR RATIO</div>
               <div class="text-lg sm:text-xl font-mono font-bold text-white mt-0.5 tabular-nums">${reel.gearRatio ? Number(reel.gearRatio).toFixed(1) + ':1' : '—'}</div>
             </div>
             <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 sm:p-3.5">
-              <div class="text-sm font-mono text-cyan-400">MAX WINDING</div>
+              <div class="text-[11px] font-mono text-cyan-400">MAX WINDING</div>
               <div class="text-lg sm:text-xl font-mono font-bold text-cyan-300 mt-0.5 tabular-nums">${maxWind !== '—' ? maxWind + ' cm' : '—'}</div>
-              <div class="text-[11px] text-slate-400 mt-1 leading-tight">スプール径とギア比からの理論値</div>
             </div>
             <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 sm:p-3.5">
-              <div class="text-sm font-mono text-slate-400">SPOOL DIA</div>
+              <div class="text-[11px] font-mono text-slate-400">SPOOL DIA</div>
               <div class="text-lg sm:text-xl font-mono font-bold text-white mt-0.5 tabular-nums">${reel.spoolDia ? reel.spoolDia + ' mm' : '—'}</div>
             </div>
             <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 sm:p-3.5">
-              <div class="text-sm font-mono text-slate-400">SPOOL WIDTH</div>
+              <div class="text-[11px] font-mono text-slate-400">SPOOL WIDTH</div>
               <div class="text-lg sm:text-xl font-mono font-bold text-white mt-0.5 tabular-nums">${reel.spoolWidth ? reel.spoolWidth + ' mm' : '—'}</div>
             </div>
             <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 sm:p-3.5">
-              <div class="text-sm font-mono text-emerald-400">SPOOL (MAIN)</div>
+              <div class="text-[11px] font-mono text-emerald-400">SPOOL (MAIN)</div>
               <div class="text-lg sm:text-xl font-mono font-bold text-emerald-300 mt-0.5 tabular-nums">
                 ${reel.spoolWeightMain !== undefined && reel.spoolWeightMain !== null && String(reel.spoolWeightMain).trim() !== ''
                   ? formatSpoolWeightDisplay(reel.spoolWeightMain)
@@ -2233,7 +2112,7 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
               </div>
             </div>
             <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 sm:p-3.5">
-              <div class="text-sm font-mono text-emerald-400">SPOOL (SUB)</div>
+              <div class="text-[11px] font-mono text-emerald-400">SPOOL (SUB)</div>
               <div class="text-lg sm:text-xl font-mono font-bold text-emerald-300 mt-0.5 tabular-nums">
                 ${reel.spoolWeightSub !== undefined && reel.spoolWeightSub !== null && String(reel.spoolWeightSub).trim() !== ''
                   ? formatSpoolWeightDisplay(reel.spoolWeightSub)
@@ -2244,30 +2123,30 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
 
           <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 mt-2.5 sm:mt-3">
             <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 sm:p-3.5">
-              <div class="text-sm font-mono text-violet-400">BRAKE TYPE</div>
+              <div class="text-[11px] font-mono text-violet-400">BRAKE TYPE</div>
               <div class="brake-type-auto-fit font-mono font-bold text-violet-300 mt-0.5 leading-snug"
                    style="font-size: 16px; white-space: pre-line; overflow-wrap: anywhere;">${reel.brakeType ? formatMultilineHtml(reel.brakeType) : '—'}</div>
             </div>
             <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 sm:p-3.5">
-              <div class="text-sm font-mono text-pink-400">REEL WEIGHT</div>
+              <div class="text-[11px] font-mono text-pink-400">REEL WEIGHT</div>
               <div class="text-lg sm:text-xl font-mono font-bold text-pink-400 mt-0.5 tabular-nums">${reel.reelWeight != null ? reel.reelWeight + ' g' : '—'}</div>
             </div>
             <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 sm:p-3.5">
-              <div class="text-sm font-mono text-pink-400">CAST WEIGHT</div>
+              <div class="text-[11px] font-mono text-pink-400">CAST WEIGHT</div>
               <div class="text-lg sm:text-xl font-mono font-bold text-pink-400 mt-0.5 tabular-nums">${reel.castWeight != null ? reel.castWeight + ' g' : '—'}</div>
             </div>
             <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 sm:p-3.5">
-              <div class="text-sm font-mono text-yellow-400">LINE CAPACITY 1</div>
+              <div class="text-[11px] font-mono text-yellow-400">LINE CAPACITY 1</div>
               <div class="line-capacity-auto-fit font-mono font-bold text-yellow-400 mt-0.5 leading-snug"
                    style="font-size: 15px; white-space: pre-line; overflow-wrap: anywhere;">${formatMultilineHtml(reel.lineCapacity1)}</div>
             </div>
             <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 sm:p-3.5">
-              <div class="text-sm font-mono text-yellow-400">LINE CAPACITY 2</div>
+              <div class="text-[11px] font-mono text-yellow-400">LINE CAPACITY 2</div>
               <div class="line-capacity-auto-fit font-mono font-bold text-yellow-400 mt-0.5 leading-snug"
                    style="font-size: 15px; white-space: pre-line; overflow-wrap: anywhere;">${formatMultilineHtml(reel.lineCapacity2)}</div>
             </div>
             <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 sm:p-3.5">
-              <div class="text-sm font-mono text-yellow-400">LINE CAPACITY 3</div>
+              <div class="text-[11px] font-mono text-yellow-400">LINE CAPACITY 3</div>
               <div class="line-capacity-auto-fit font-mono font-bold text-yellow-400 mt-0.5 leading-snug"
                    style="font-size: 15px; white-space: pre-line; overflow-wrap: anywhere;">${formatMultilineHtml(reel.lineCapacity3)}</div>
             </div>
@@ -2277,9 +2156,26 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
 
           <div class="bg-slate-900/95 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
             <div class="px-4 sm:px-5 py-3.5 bg-slate-850 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <h4 class="text-xs sm:text-sm font-bold text-white">部位別ベアリング寸法 ＆ 互換メーカー品番自動照合</h4><span class="text-[11px] text-slate-400">寸法表記: 内径 → 外径 → 幅 (mm)</span>
-            </div><div class="flex flex-col gap-2.5 p-3 sm:p-4">${bearingRowsHtml}</div>
+              <h4 class="text-xs sm:text-sm font-bold text-white">部位別ベアリング寸法 ＆ 互換メーカー品番自動照合</h4>
+              <span class="text-[11px] text-slate-400">寸法表記: 内径(d) × 外径(D) × 幅(B)</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-800 bg-slate-950/60 text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                    <th class="py-3 px-3 sm:px-4">部位コード / 名称</th>
+                    <th class="py-3 px-3 sm:px-4">実測寸法 (内×外×幅)</th>
+                    <th class="py-3 px-3 sm:px-4">JIS呼び番号</th>
+                    <th class="py-3 px-3 sm:px-4">NSK (開放 / ZZ)</th>
+                    <th class="py-3 px-3 sm:px-4">Minebea (開放 / ZZ)</th>
+                    <th class="py-3 px-3 sm:px-4">NTN (開放 / ZZ)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/70">${bearingRowsHtml}</tbody>
+              </table>
+            </div>
           </div>
+        </div>
       `;
 
       // 横幅あふれ防止の自動縮小（改行は維持）
@@ -2295,7 +2191,7 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
       document.getElementById('detail-compare-toggle').onclick = () => toggleCompareId(reel.id);
       document.getElementById('copy-reel-spec-btn').onclick = () => {
         const lines = [
-          `【${reel.brand} ${formatModelWithGearRatio(reel)}】`,
+          `【${reel.brand} ${reel.model}】`,
           `ギア比: ${reel.gearRatio || '-'} / 巻上長: ${maxWind}cm / スプール: ${reel.spoolDia || '-'}×${reel.spoolWidth || '-'}mm (${formatSpoolWeight(reel.spoolWeightMain) || '-'})`,
           `Brake Type: ${reel.brakeType || '-'} / Reel Weight: ${reel.reelWeight ?? '-'}g / Cast Weight: ${reel.castWeight ?? '-'}g`,
           `Line Capacity 1:\n${reel.lineCapacity1 || '-'}`,
@@ -2307,7 +2203,7 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
           const bb = reel.bearings?.[s.key];
           if (bb && (bb.outer || bb.inner || bb.width)) {
             const spec = findBearingSpec(bb);
-            lines.push(`・${s.label} (${s.code}): ${formatBBDim(bb)}${spec ? ` [JIS:${spec.jisOpen || spec.jisZZ || '—'} / NMB:${spec.nmbSymOpen || spec.nmbSymZZ || '—'}]` : ''}`);
+            lines.push(`・${s.label} (${s.code}): ${formatBBDim(bb)}${spec ? ` [${spec.jis} / ${spec.nmbZZ}]` : ''}`);
           }
         });
         copyTextToClipboard(lines.join('\n'), '機種スペックとベアリング一覧をコピーしました');
@@ -2352,14 +2248,16 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
         <th class="py-3 px-3 sm:px-4 min-w-[200px] border-l border-slate-800 align-top">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <div class="text-sm font-mono text-cyan-400">${escapeHtml(r.brand)}</div>
-              <div class="text-sm font-bold text-white">${escapeHtml(formatModelWithGearRatio(r))}</div>
+              <div class="text-[11px] font-mono text-cyan-400">${escapeHtml(r.brand)}</div>
+              <div class="text-sm font-bold text-white">${escapeHtml(r.model)}</div>
             </div>
             <button type="button" data-remove-compare="${escapeHtml(r.id)}" class="text-xs text-slate-500 hover:text-rose-400 px-1.5 py-0.5 rounded bg-slate-950">×</button>
           </div>
         </th>`).join('');
 
       const metricRows = [
+        { label: 'ボディタイプ', fn: r => r.bodyType || '—' },
+        { label: 'ブレーキタイプ', fn: r => r.brakeType || '—' },
         { label: 'ギア比', fn: r => r.gearRatio ? `${Number(r.gearRatio).toFixed(1)}:1` : '—' },
         { label: '最大巻上長', fn: r => calcMaxWinding(r) !== '—' ? `${calcMaxWinding(r)} cm` : '—' },
         { label: 'スプール径 × 幅', fn: r => `${r.spoolDia || '—'} × ${r.spoolWidth || '—'} mm` },
@@ -2370,7 +2268,7 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
             const bb = r.bearings?.[s.key];
             if (!bb || (!bb.outer && !bb.inner)) return '—';
             const spec = findBearingSpec(bb);
-            return `${formatBBDim(bb)}${spec ? ` (${spec.jisOpen || spec.jisZZ || '—'})` : ''}`;
+            return `${formatBBDim(bb)}${spec ? ` (${spec.jis})` : ''}`;
           }
         }))
       ].map(row => `
@@ -2436,7 +2334,7 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
 
       modelSelect.innerHTML =
         '<option value="">選択しない</option>' +
-        filtered.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(formatModelWithGearRatio(r))}</option>`).join('');
+        filtered.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.model)}</option>`).join('');
 
       if (!filtered.some(r => r.id === selectedSpinId)) {
         selectedSpinId = '';
@@ -2454,7 +2352,7 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
               ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200 font-semibold'
               : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
           }">
-          ${escapeHtml(formatModelWithGearRatio(r))}
+          ${escapeHtml(r.model)}
         </button>`;
       }).join('');
 
@@ -2481,7 +2379,39 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
       const rowsHtml = SPIN_BEARING_SLOTS.map(slot => {
         const bb = reel.bearings ? reel.bearings[slot.key] : null;
         const spec = findBearingSpec(bb);
-        return renderBearingSlotCard(slot, bb, spec, 'emerald');
+
+        return `
+          <tr class="hover:bg-slate-850/70 transition-colors">
+            <td class="py-3 px-3 sm:px-4">
+              <div class="flex items-center gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-400 font-mono text-[11px]">${escapeHtml(slot.code)}</span>
+                <div>
+                  <div class="font-semibold text-slate-100 text-xs sm:text-sm">${escapeHtml(slot.label)}</div>
+                  <div class="text-[11px] text-slate-400">${escapeHtml(slot.jp)}</div>
+                </div>
+              </div>
+            </td>
+
+            <td class="py-3 px-3 sm:px-4 font-mono text-xs sm:text-sm whitespace-nowrap ${bb ? 'text-white font-semibold' : 'text-slate-600'}">
+              ${escapeHtml(formatBBDim(bb))}
+            </td>
+
+            <td class="py-3 px-3 sm:px-4 font-mono text-xs whitespace-nowrap">
+              ${spec ? `<span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">${escapeHtml(spec.jis)}</span>` : '—'}
+            </td>
+
+            <td class="py-3 px-3 sm:px-4 font-mono text-xs text-slate-200 whitespace-nowrap">
+              ${spec ? `${escapeHtml(spec.nskOpen)} / <span class="text-cyan-300">${escapeHtml(spec.nskZZ)}</span>` : '—'}
+            </td>
+
+            <td class="py-3 px-3 sm:px-4 font-mono text-xs text-slate-200 whitespace-nowrap">
+              ${spec ? `${escapeHtml(spec.nmbOpen)} / <span class="text-emerald-300">${escapeHtml(spec.nmbZZ)}</span>` : '—'}
+            </td>
+
+            <td class="py-3 px-3 sm:px-4 font-mono text-xs text-slate-300 whitespace-nowrap">
+              ${spec ? `${escapeHtml(spec.ntnOpen)} / ${escapeHtml(spec.ntnZZ)}` : '—'}
+            </td>
+          </tr>`;
       }).join('');
 
       const showValue = (value, unit = '') => {
@@ -2514,7 +2444,7 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
             </div>
 
             <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">
-              ${escapeHtml(formatModelWithGearRatio(reel))}
+              ${escapeHtml(reel.model)}
             </h3>
           </div>
 
@@ -2522,42 +2452,42 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3">
 
             <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 sm:p-3.5">
-              <div class="text-sm font-mono text-slate-400">SPOOL SIZE</div>
+              <div class="text-[11px] font-mono text-slate-400">SPOOL SIZE</div>
               <div class="text-lg font-mono font-bold text-white mt-0.5">
                 ${showValue(reel.spoolSize)}
               </div>
             </div>
 
             <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 sm:p-3.5">
-              <div class="text-sm font-mono text-slate-400">SPOOL DIA</div>
+              <div class="text-[11px] font-mono text-slate-400">SPOOL DIA</div>
               <div class="text-lg font-mono font-bold text-white mt-0.5">
                 ${showValue(reel.spoolDia, ' mm')}
               </div>
             </div>
 
             <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 sm:p-3.5">
-              <div class="text-sm font-mono text-slate-400">GEAR RATIO</div>
+              <div class="text-[11px] font-mono text-slate-400">GEAR RATIO</div>
               <div class="text-lg font-mono font-bold text-white mt-0.5">
                 ${reel.gearRatio != null && reel.gearRatio !== '' ? Number(reel.gearRatio).toFixed(1) + ':1' : '—'}
               </div>
             </div>
 
             <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 sm:p-3.5">
-              <div class="text-sm font-mono text-emerald-400">WINDING LENGTH</div>
+              <div class="text-[11px] font-mono text-emerald-400">WINDING LENGTH</div>
               <div class="text-lg font-mono font-bold text-emerald-300 mt-0.5">
                 ${showValue(reel.windingLength, ' cm')}
               </div>
             </div>
 
             <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 sm:p-3.5">
-              <div class="text-sm font-mono text-cyan-400">FIXED HANDLE</div>
+              <div class="text-[11px] font-mono text-cyan-400">FIXED HANDLE</div>
               <div class="text-lg font-mono font-bold text-cyan-300 mt-0.5">
                 ${showValue(reel.fixedHandle)}
               </div>
             </div>
 
             <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 sm:p-3.5">
-              <div class="text-sm font-mono text-pink-400">REEL WEIGHT</div>
+              <div class="text-[11px] font-mono text-pink-400">REEL WEIGHT</div>
               <div class="text-lg font-mono font-bold text-pink-400 mt-0.5">
                 ${showValue(reel.reelWeight, ' g')}
               </div>
@@ -2565,7 +2495,7 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
 
             <!-- LINE CAPACITY（セル内改行を反映） -->
             <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 sm:p-3.5 col-span-2 lg:col-span-2">
-              <div class="text-sm font-mono text-yellow-400">LINE CAPACITY</div>
+              <div class="text-[11px] font-mono text-yellow-400">LINE CAPACITY</div>
               <div class="text-sm sm:text-base font-mono font-bold text-yellow-300 mt-1 leading-snug break-words">
                 ${formatMultilineHtml(reel.lineCapacity)}
               </div>
@@ -2577,151 +2507,112 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
 
         </div>
 
-        <!-- ベアリング適合一覧: カード型 -->
+        <!-- ベアリング適合一覧 -->
         <div class="bg-slate-900/95 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-          <div class="px-4 sm:px-5 py-3.5 bg-slate-850 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1"><h4 class="text-xs sm:text-sm font-bold text-white">スピニング 部位別ベアリング適合一覧</h4><span class="text-[11px] text-slate-400">寸法表記: 内径 → 外径 → 幅 (mm)</span></div>
-          <div class="flex flex-col gap-2.5 p-3 sm:p-4">${rowsHtml}</div>
+
+          <div class="px-4 sm:px-5 py-3.5 bg-slate-850 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <h4 class="text-xs sm:text-sm font-bold text-white">
+              スピニング 部位別ベアリング適合一覧
+            </h4>
+            <span class="text-[11px] text-slate-400">寸法表記: 内径(d) × 外径(D) × 幅(B)</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-800 bg-slate-950/60 text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                  <th class="py-3 px-3 sm:px-4">部位コード / 名称</th>
+                  <th class="py-3 px-3 sm:px-4">実測寸法 (内×外×幅)</th>
+                  <th class="py-3 px-3 sm:px-4">JIS呼び番号</th>
+                  <th class="py-3 px-3 sm:px-4">NSK (開放 / ZZ)</th>
+                  <th class="py-3 px-3 sm:px-4">Minebea (開放 / ZZ)</th>
+                  <th class="py-3 px-3 sm:px-4">NTN (開放 / ZZ)</th>
+                </tr>
+              </thead>
+
+              <tbody class="divide-y divide-slate-800/70">
+                ${rowsHtml}
+              </tbody>
+            </table>
+          </div>
         </div>
       `;
     }
 
+    /**
+     * 14. ベアリング品番逆引き検索
+     */
+    function initBearingLookup() {
+      const innerSel = document.getElementById('bb-inner-select');
+      const outerSel = document.getElementById('bb-outer-select');
+      const widthSel = document.getElementById('bb-width-select');
 
+      const inners = [...new Set(BEARING_STANDARDS.map(b => b.d))].sort((a, b) => a - b);
+      const outers = [...new Set(BEARING_STANDARDS.map(b => b.D))].sort((a, b) => a - b);
+      const widths = [...new Set(BEARING_STANDARDS.map(b => b.B))].sort((a, b) => a - b);
 
-/**
- * 14. ベアリング品番逆引き検索
- */
-function initBearingLookup() {
-  const innerSel = document.getElementById('bb-inner-select');
-  const outerSel = document.getElementById('bb-outer-select');
-  const widthSel = document.getElementById('bb-width-select');
+      innerSel.innerHTML += inners.map(v => `<option value="${v}">${v} mm</option>`).join('');
+      outerSel.innerHTML += outers.map(v => `<option value="${v}">${v} mm</option>`).join('');
+      widthSel.innerHTML += widths.map(v => `<option value="${v}">${v} mm</option>`).join('');
 
-  const inners = [...new Set(BEARING_STANDARDS.map(b => b.d))].sort((a, b) => a - b);
-  const outers = [...new Set(BEARING_STANDARDS.map(b => b.D))].sort((a, b) => a - b);
-  const widths = [...new Set(BEARING_STANDARDS.map(b => b.B))].sort((a, b) => a - b);
+      const filterBearings = () => {
+        const dVal = innerSel.value;
+        const DVal = outerSel.value;
+        const BVal = widthSel.value;
+        const codeKw = document.getElementById('bb-code-search').value.trim().toLowerCase();
 
-  innerSel.innerHTML += inners.map(v => `<option value="${v}">${v} mm</option>`).join('');
-  outerSel.innerHTML += outers.map(v => `<option value="${v}">${v} mm</option>`).join('');
-  widthSel.innerHTML += widths.map(v => `<option value="${v}">${v} mm</option>`).join('');
+        const matches = BEARING_STANDARDS.filter(b => {
+          if (dVal && Number(b.d) !== Number(dVal)) return false;
+          if (DVal && Number(b.D) !== Number(DVal)) return false;
+          if (BVal && Number(b.B) !== Number(BVal)) return false;
+          if (codeKw) {
+            const hay = `${b.jis} ${b.nskOpen} ${b.nskZZ} ${b.nmbOpen} ${b.nmbZZ} ${b.ntnOpen} ${b.ntnZZ} ${b.note}`.toLowerCase();
+            if (!hay.includes(codeKw)) return false;
+          }
+          return true;
+        });
 
-  const filterBearings = () => {
-    const dVal = innerSel.value;
-    const DVal = outerSel.value;
-    const BVal = widthSel.value;
-    const codeKw = document.getElementById('bb-code-search').value.trim().toLowerCase();
-    const typeVal = document.getElementById('bb-type-select').value;
+        document.getElementById('bb-result-count').textContent = matches.length;
+        const tbody = document.getElementById('bb-table-body');
+        if (matches.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-slate-500">一致するベアリング規格が見つかりませんでした</td></tr>';
+          return;
+        }
 
-    const matches = BEARING_STANDARDS.filter(b => {
-      const hasAnyPartNumber = Boolean(
-        b.jisOpen || b.jisZZ ||
-        b.nmbSymOpen || b.nmbSymZZ ||
-        b.nskOpen || b.nskZZ ||
-        b.nmbOpen || b.nmbZZ ||
-        b.ntnOpen || b.ntnZZ
-      );
-      if (!hasAnyPartNumber) return false;
+        tbody.innerHTML = matches.map(b => `
+          <tr class="hover:bg-slate-850/70 transition-colors">
+            <td class="py-3 px-3 sm:px-4 font-mono font-bold text-white whitespace-nowrap">${b.d} × ${b.D} × ${b.B} <span class="text-slate-500 font-normal">mm</span></td>
+            <td class="py-3 px-3 sm:px-4 font-mono whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-semibold">${escapeHtml(b.jis)}</span></td>
+            <td class="py-3 px-3 sm:px-4 font-mono text-slate-200 whitespace-nowrap">${escapeHtml(b.nskOpen)} / <span class="text-cyan-300">${escapeHtml(b.nskZZ)}</span></td>
+            <td class="py-3 px-3 sm:px-4 font-mono text-slate-200 whitespace-nowrap">${escapeHtml(b.nmbOpen)} / <span class="text-emerald-300">${escapeHtml(b.nmbZZ)}</span></td>
+            <td class="py-3 px-3 sm:px-4 font-mono text-slate-300 whitespace-nowrap">${escapeHtml(b.ntnOpen)} / ${escapeHtml(b.ntnZZ)}</td>
+            <td class="py-3 px-3 sm:px-4 text-xs text-slate-400">${escapeHtml(b.note)}</td>
+          </tr>`).join('');
+      };
 
-      if (dVal && Number(b.d) !== Number(dVal)) return false;
-      if (DVal && Number(b.D) !== Number(DVal)) return false;
-      if (BVal && Number(b.B) !== Number(BVal)) return false;
-      if (typeVal === 'open' && !(b.nskOpen || b.nmbOpen || b.ntnOpen || b.nmbSymOpen || b.jisOpen)) return false;
-      if (typeVal === 'zz' && !(b.nskZZ || b.nmbZZ || b.ntnZZ || b.nmbSymZZ || b.jisZZ)) return false;
+      [innerSel, outerSel, widthSel].forEach(el => el.addEventListener('change', filterBearings));
+      document.getElementById('bb-code-search').addEventListener('input', filterBearings);
 
-      if (codeKw) {
-        const hay = `${b.jisOpen} ${b.jisZZ} ${b.nmbSymOpen} ${b.nmbSymZZ} ${b.nskOpen} ${b.nskZZ} ${b.nmbOpen} ${b.nmbZZ} ${b.ntnOpen} ${b.ntnZZ} ${b.note}`.toLowerCase();
-        if (!hay.includes(codeKw)) return false;
-      }
-      return true;
-    });
+      document.getElementById('bb-reset-btn').addEventListener('click', () => {
+        innerSel.value = '';
+        outerSel.value = '';
+        widthSel.value = '';
+        document.getElementById('bb-code-search').value = '';
+        filterBearings();
+      });
 
-    document.getElementById('bb-result-count').textContent = matches.length;
-    const tbody = document.getElementById('bb-table-body');
+      document.querySelectorAll('.bb-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          innerSel.value = btn.getAttribute('data-inner-d');
+          outerSel.value = btn.getAttribute('data-outer-d');
+          widthSel.value = btn.getAttribute('data-width-b');
+          document.getElementById('bb-code-search').value = '';
+          filterBearings();
+        });
+      });
 
-    if (matches.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-slate-500">条件に一致するベアリングがありません。寸法・種類・品番を変更してください。</td></tr>';
-      return;
-    }
-
-    tbody.innerHTML = matches.map(b => `
-      <tr class="hover:bg-slate-850/70 transition-colors">
-        <td class="bearing-lookup-sticky-left py-3 px-3 sm:px-4 font-mono font-bold text-white whitespace-nowrap">
-          <div class="inline-flex flex-col gap-0.5">
-            <span class="text-base">${b.d} × ${b.D} × ${b.B}</span>
-            <span class="text-xs text-slate-500 font-normal">内径 × 外径 × 幅 (mm)</span>
-          </div>
-        </td>
-
-        <!-- JIS呼び記号：ピンク -->
-        <td class="py-3 px-3 sm:px-4 font-mono whitespace-nowrap">
-          <div class="flex flex-col gap-1">
-            <span class="text-xs text-slate-500">オープン</span>
-            <span class="text-pink-300 font-semibold">${escapeHtml(b.jisOpen || '—')}</span>
-            <span class="text-xs text-slate-500 mt-1">シールド</span>
-            <span class="text-pink-300 font-semibold">${escapeHtml(b.jisZZ || '—')}</span>
-          </div>
-        </td>
-
-        <!-- NSK：オレンジ -->
-        <td class="py-3 px-3 sm:px-4 font-mono whitespace-nowrap">
-          <div class="flex flex-col gap-1">
-            <span class="text-xs text-slate-500">オープン</span>
-            <span class="text-orange-300 font-semibold">${escapeHtml(b.nskOpen || '—')}</span>
-            <span class="text-xs text-slate-500 mt-1">シールド</span>
-            <span class="text-orange-300 font-semibold">${escapeHtml(b.nskZZ || '—')}</span>
-          </div>
-        </td>
-
-        <!-- Minebea NMB（基本型番＋呼び記号統合）：緑・水色 -->
-        <td class="py-3 px-3 sm:px-4 font-mono whitespace-nowrap">
-          <div class="flex flex-col gap-1">
-            <span class="text-xs text-slate-500">オープン</span>
-            <span class="text-emerald-300 font-semibold">${escapeHtml(b.nmbOpen || '—')}</span>
-            ${b.nmbSymOpen && b.nmbSymOpen !== b.nmbOpen ? `<span class="text-[11px] text-cyan-300/90">呼び記号: ${escapeHtml(b.nmbSymOpen)}</span>` : ''}
-            <span class="text-xs text-slate-500 mt-1">シールド</span>
-            <span class="text-emerald-300 font-semibold">${escapeHtml(b.nmbZZ || '—')}</span>
-            ${b.nmbSymZZ && b.nmbSymZZ !== b.nmbZZ ? `<span class="text-[11px] text-cyan-300/90">呼び記号: ${escapeHtml(b.nmbSymZZ)}</span>` : ''}
-          </div>
-        </td>
-
-        <!-- NTN：赤 -->
-        <td class="py-3 px-3 sm:px-4 font-mono whitespace-nowrap">
-          <div class="flex flex-col gap-1">
-            <span class="text-xs text-slate-500">オープン</span>
-            <span class="text-red-300 font-semibold">${escapeHtml(b.ntnOpen || '—')}</span>
-            <span class="text-xs text-slate-500 mt-1">シールド</span>
-            <span class="text-red-300 font-semibold">${escapeHtml(b.ntnZZ || '—')}</span>
-          </div>
-        </td>
-
-        <td class="py-3 px-3 sm:px-4 text-xs text-slate-400">${escapeHtml(b.note)}</td>
-      </tr>
-    `).join('');
-  };
-
-  [innerSel, outerSel, widthSel, document.getElementById('bb-type-select')].forEach(el => el.addEventListener('change', filterBearings));
-  document.getElementById('bb-code-search').addEventListener('input', filterBearings);
-
-  document.getElementById('bb-reset-btn').addEventListener('click', () => {
-    innerSel.value = '';
-    outerSel.value = '';
-    widthSel.value = '';
-    document.getElementById('bb-type-select').value = 'all';
-    document.getElementById('bb-code-search').value = '';
-    filterBearings();
-  });
-
-  document.querySelectorAll('.bb-preset-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      innerSel.value = btn.getAttribute('data-inner-d');
-      outerSel.value = btn.getAttribute('data-outer-d');
-      widthSel.value = btn.getAttribute('data-width-b');
-      document.getElementById('bb-code-search').value = '';
       filterBearings();
-    });
-  });
-
-  filterBearings();
-}
-
+    }
 
     /**
      * 15. タブ切替 & 全ビュー再描画
@@ -2818,13 +2709,6 @@ function initBearingLookup() {
         btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
       });
 
-      document.querySelectorAll('[data-open-terms-tab]').forEach(el => {
-        el.addEventListener('click', () => {
-          switchTab('terms');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      });
-
       document.getElementById('header-quick-sync-btn').addEventListener('click', () => {
         const url = localStorage.getItem(GAS_URL_KEY);
         if (isSyncUnlocked && url) {
@@ -2845,20 +2729,8 @@ function initBearingLookup() {
         updateBaitModelDropdown();
       });
       document.getElementById('bait-keyword').addEventListener('input', updateBaitModelDropdown);
-      ['bait-body-filter-chips', 'bait-brake-filter-chips'].forEach(containerId => {
-        document.getElementById(containerId).addEventListener('click', (e) => {
-          const chip = e.target.closest('[data-type-filter]');
-          if (!chip) return;
-          const selectId = chip.getAttribute('data-type-filter');
-          const select = document.getElementById(selectId);
-          select.value = chip.getAttribute('data-filter-value');
-          const values = [...select.options].slice(1).map(o => o.value);
-          renderTypeFilterChips(containerId, selectId, values);
-          updateBaitModelDropdown();
-        });
-      });
-      document.getElementById('bait-body-filter').addEventListener('change', updateBaitModelDropdown);
-      document.getElementById('bait-brake-filter').addEventListener('change', updateBaitModelDropdown);
+      document.getElementById('bait-body-type-filter').addEventListener('change', updateBaitModelDropdown);
+      document.getElementById('bait-brake-type-filter').addEventListener('change', updateBaitModelDropdown);
       document.getElementById('bait-spool-filter').addEventListener('change', (e) => {
         const val = e.target.value;
         document.querySelectorAll('.spool-chip').forEach(chip => {
@@ -2898,10 +2770,8 @@ function initBearingLookup() {
         document.getElementById('bait-brand-select').value = 'ALL';
         document.getElementById('bait-keyword').value = '';
         document.getElementById('bait-spool-filter').value = 'ALL';
-        document.getElementById('bait-body-filter').value = 'ALL';
-        document.getElementById('bait-brake-filter').value = 'ALL';
-        renderTypeFilterChips('bait-body-filter-chips', 'bait-body-filter', [...document.getElementById('bait-body-filter').options].slice(1).map(o => o.value));
-        renderTypeFilterChips('bait-brake-filter-chips', 'bait-brake-filter', [...document.getElementById('bait-brake-filter').options].slice(1).map(o => o.value));
+        document.getElementById('bait-body-type-filter').value = 'ALL';
+        document.getElementById('bait-brake-type-filter').value = 'ALL';
         onlyWithBearings = false;
         document.querySelectorAll('.spool-chip').forEach(c => {
           const isAll = c.getAttribute('data-spool-chip') === 'ALL';
@@ -3047,7 +2917,7 @@ function initBearingLookup() {
 
       document.getElementById('export-csv-btn').addEventListener('click', () => {
         if (!isSyncUnlocked) return;
-        const headers = ['type', 'brand', 'model', 'gearRatio', 'windingLength', 'spoolDia', 'spoolWidth', 'spoolWeightMain', 'spoolWeightSub', 'brakeType', 'reelWeight', 'castWeight', 'lineCapacity1', 'lineCapacity2', 'lineCapacity3', 'notes'];
+        const headers = ['type', 'brand', 'model', 'bodyType', 'gearRatio', 'windingLength', 'spoolDia', 'spoolWidth', 'spoolWeightMain', 'spoolWeightSub', 'brakeType', 'reelWeight', 'castWeight', 'lineCapacity1', 'lineCapacity2', 'lineCapacity3', 'notes'];
         const csvLines = [headers.join(',')].concat(
           reelsDB.map(r => headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','))
         );
@@ -3069,15 +2939,6 @@ function initBearingLookup() {
           showToast('初期プリセットデータにリセットしました', 'info');
         });
       });
-
-      // Keep the bearing lookup column headings pinned below the main sticky header.
-      const updateStickyBearingHeaderOffset = () => {
-        const appHeader = document.querySelector('header.sticky');
-        const headerHeight = appHeader ? Math.ceil(appHeader.getBoundingClientRect().height) : 0;
-        document.documentElement.style.setProperty('--sticky-header-offset', `${headerHeight}px`);
-      };
-      updateStickyBearingHeaderOffset();
-      window.addEventListener('resize', updateStickyBearingHeaderOffset, { passive: true });
 
       syncFromGasApi(DEFAULT_GAS_API_URL, true);
 
