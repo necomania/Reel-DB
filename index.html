@@ -266,9 +266,9 @@
     <!-- =================================================================== -->
     <!-- TAB 1: ベイトリール検索・スペックビューア                           -->
     <!-- =================================================================== -->
-    <section id="tab-bait" class="tab-panel space-y-4 sm:space-y-6">
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-5 shadow-xl">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-slate-800/80">
+    <section id="tab-bait" class="tab-panel space-y-6">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-800/80">
           <div>
             <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
               <span class="w-2 h-5 bg-cyan-400 rounded-full inline-block"></span>
@@ -282,50 +282,41 @@
           </button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
           <div class="lg:col-span-3">
             <label for="bait-brand-select" class="block text-xs font-medium text-slate-400 mb-1.5">Brand (メーカー)</label>
             <select id="bait-brand-select" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors">
               <option value="ALL">すべてのブランド</option>
             </select>
           </div>
-          <div class="lg:col-span-3">
-            <label for="bait-model-select" class="block text-xs font-medium text-slate-400 mb-1.5">Model (機種名)</label>
+          <div class="lg:col-span-4">
+            <label for="bait-model-select" class="block text-xs font-medium text-slate-400 mb-1.5">Model(機種名)</label>
             <select id="bait-model-select" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-cyan-500 transition-colors"></select>
           </div>
-          <div class="lg:col-span-2">
+          <div class="lg:col-span-3">
             <label for="bait-keyword" class="block text-xs font-medium text-slate-400 mb-1.5">キーワード検索</label>
             <div class="relative">
-              <input id="bait-keyword" type="text" placeholder="例: Aurora, DC..." class="w-full bg-slate-950 border border-slate-700/80 rounded-xl pl-9 pr-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors">
+              <input id="bait-keyword" type="text" placeholder="例: Aurora, 28mm, DC..." class="w-full bg-slate-950 border border-slate-700/80 rounded-xl pl-9 pr-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors">
               <svg class="w-4 h-4 text-slate-500 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
             </div>
           </div>
           <div class="lg:col-span-2">
-            <label for="bait-body-type-filter" class="block text-xs font-medium text-slate-400 mb-1.5">BodyType</label>
-            <select id="bait-body-type-filter" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors">
-              <option value="ALL">すべて</option>
-            </select>
-          </div>
-          <div class="lg:col-span-2">
-            <label for="bait-brake-type-filter" class="block text-xs font-medium text-slate-400 mb-1.5">BrakeType</label>
-            <select id="bait-brake-type-filter" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors">
-              <option value="ALL">すべて</option>
+            <label for="bait-spool-filter" class="block text-xs font-medium text-slate-400 mb-1.5">スプール径</label>
+            <select id="bait-spool-filter" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors">
+              <option value="ALL">全サイズ</option>
+              <option value="28">28mm (BFS)</option>
+              <option value="30">30mm</option>
+              <option value="32">32mm</option>
+              <option value="34+">34mm以上</option>
             </select>
           </div>
         </div>
 
-        <!-- SpoolFilter クイックチップ＆候補リスト -->
-        <div class="mt-3.5 pt-3 border-t border-slate-800/70 flex flex-col gap-2.5">
+        <!-- クイックチップ＆候補リスト -->
+        <div class="mt-4 pt-3.5 border-t border-slate-800/70 flex flex-col gap-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[11px] font-mono text-slate-400 mr-1">SpoolFilter:</span>
-              <select id="bait-spool-filter" class="hidden">
-                <option value="ALL">ALL</option>
-                <option value="28">28</option>
-                <option value="30">30</option>
-                <option value="32">32</option>
-                <option value="34+">34+</option>
-              </select>
+              <span class="text-[11px] font-mono text-slate-500 mr-1">FILTER:</span>
               <button type="button" data-spool-chip="ALL" class="spool-chip px-2.5 py-1 rounded-lg text-xs font-mono border transition-all bg-cyan-500/20 border-cyan-400 text-cyan-300">All</button>
               <button type="button" data-spool-chip="28" class="spool-chip px-2.5 py-1 rounded-lg text-xs font-mono border transition-all bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200">28mm</button>
               <button type="button" data-spool-chip="30" class="spool-chip px-2.5 py-1 rounded-lg text-xs font-mono border transition-all bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200">30mm</button>
@@ -351,7 +342,7 @@
       </div>
 
       <!-- 機種比較ビューア -->
-      <div id="compare-section" class="hidden bg-slate-900/95 border border-amber-500/30 rounded-2xl p-3.5 sm:p-6 shadow-2xl space-y-4">
+      <div id="compare-section" class="hidden bg-slate-900/95 border border-amber-500/30 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-800">
           <h3 class="text-base font-bold text-white flex items-center gap-2">
             <span class="w-2 h-5 bg-amber-400 rounded-full inline-block"></span>
@@ -363,7 +354,7 @@
       </div>
 
       <!-- 選択中ベイトリール詳細ビュー -->
-      <div id="bait-detail-container" class="space-y-4 sm:space-y-6"></div>
+      <div id="bait-detail-container" class="space-y-6"></div>
     </section>
 
 
@@ -2580,6 +2571,7 @@ function parseBB(innerVal, outerVal, widthVal) {
     /**
      * 11. ベイトリール検索 & 詳細描画
      */
+    // MODEL名を数字も考慮して自然順（1, 2, 10）で比較
     const modelNameCollator = new Intl.Collator('ja', {
       numeric: true,
       sensitivity: 'base'
@@ -2592,54 +2584,15 @@ function parseBB(innerVal, outerVal, widthVal) {
       );
     }
 
-    function populateBaitTypeFilters(baitReels) {
-      const bodySelect = document.getElementById('bait-body-type-filter');
-      const brakeSelect = document.getElementById('bait-brake-type-filter');
-
-      if (bodySelect) {
-        const prevBody = bodySelect.value;
-        const bodyTypes = [...new Set(
-          baitReels.map(r => String(r.bodyType ?? '').trim()).filter(Boolean)
-        )].sort((a, b) => a.localeCompare(b, 'ja'));
-
-        bodySelect.innerHTML =
-          '<option value="ALL">すべて</option>' +
-          bodyTypes.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
-
-        if (prevBody && (prevBody === 'ALL' || bodyTypes.includes(prevBody))) {
-          bodySelect.value = prevBody;
-        }
-      }
-
-      if (brakeSelect) {
-        const prevBrake = brakeSelect.value;
-        const brakeTypes = [...new Set(
-          baitReels.map(r => String(r.brakeType ?? '').trim()).filter(Boolean)
-        )].sort((a, b) => a.localeCompare(b, 'ja'));
-
-        brakeSelect.innerHTML =
-          '<option value="ALL">すべて</option>' +
-          brakeTypes.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
-
-        if (prevBrake && (prevBrake === 'ALL' || brakeTypes.includes(prevBrake))) {
-          brakeSelect.value = prevBrake;
-        }
-      }
-    }
-
     function getFilteredBaitReels() {
       const brandVal = document.getElementById('bait-brand-select').value;
       const kw = document.getElementById('bait-keyword').value.trim().toLowerCase();
       const spoolVal = document.getElementById('bait-spool-filter').value;
-      const bodyVal = document.getElementById('bait-body-type-filter')?.value ?? 'ALL';
-      const brakeVal = document.getElementById('bait-brake-type-filter')?.value ?? 'ALL';
 
       return reelsDB.filter(r => {
         if (r.type !== 'bait') return false;
         if (brandVal !== 'ALL' && r.brand !== brandVal) return false;
         if (onlyWithBearings && !hasAnyBearingData(r)) return false;
-
-        // SpoolFilter
         if (spoolVal !== 'ALL') {
           const d = Number(r.spoolDia);
           if (!d) return false;
@@ -2648,19 +2601,8 @@ function parseBB(innerVal, outerVal, widthVal) {
           if (spoolVal === '32' && Math.round(d) !== 32) return false;
           if (spoolVal === '34+' && d < 33.5) return false;
         }
-
-        // BodyType
-        if (bodyVal !== 'ALL' && String(r.bodyType ?? '').trim() !== bodyVal) {
-          return false;
-        }
-
-        // BrakeType
-        if (brakeVal !== 'ALL' && String(r.brakeType ?? '').trim() !== brakeVal) {
-          return false;
-        }
-
         if (kw) {
-          const hay = `${r.brand} ${r.model} ${r.bodyType || ''} ${r.brakeType || ''} ${r.spoolDia || ''}mm ${r.notes || ''} ${r.note || ''}`.toLowerCase();
+          const hay = `${r.brand} ${r.model} ${r.spoolDia || ''}mm ${r.notes || ''}`.toLowerCase();
           if (!hay.includes(kw)) return false;
         }
         return true;
@@ -2682,295 +2624,367 @@ function parseBB(innerVal, outerVal, widthVal) {
       if (prevBrand && (prevBrand === 'ALL' || brands.includes(prevBrand))) {
         brandSelect.value = prevBrand;
       }
-
-      populateBaitTypeFilters(baitReels);
       updateBaitModelDropdown();
     }
 
-    function updateBaitModelDropdown() {
-      const filtered = getFilteredBaitReels().sort(compareModelNames);
-      const modelSelect = document.getElementById('bait-model-select');
-      const pillsContainer = document.getElementById('bait-quick-pills');
-      document.getElementById('bait-match-count').textContent = filtered.length;
 
-      if (filtered.length === 0) {
-        modelSelect.innerHTML = '<option value="">条件に一致する機種がありません</option>';
-        pillsContainer.innerHTML = '<span class="text-xs text-slate-500">該当なし</span>';
-        renderBaitDetail(null);
-        return;
-      }
+		function updateBaitModelDropdown() {
+		  const filtered = getFilteredBaitReels().sort(compareModelNames);
+		  const modelSelect = document.getElementById('bait-model-select');
+		  const pillsContainer = document.getElementById('bait-quick-pills');
+		  document.getElementById('bait-match-count').textContent = filtered.length;
 
-      modelSelect.innerHTML =
-        '<option value="">選択しない</option>' +
-        filtered.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.model)}</option>`).join('');
+		  if (filtered.length === 0) {
+		    modelSelect.innerHTML = '<option value="">条件に一致する機種がありません</option>';
+		    pillsContainer.innerHTML = '<span class="text-xs text-slate-500">該当なし</span>';
+		    renderBaitDetail(null);
+		    return;
+		  }
 
-      if (!filtered.some(r => r.id === selectedBaitId)) {
-        selectedBaitId = '';
-      }
-      modelSelect.value = selectedBaitId;
+		  // 機種名の先頭に「選択しない」を追加
+		  modelSelect.innerHTML =
+		    '<option value="">選択しない</option>' +
+		    filtered.map(r => {
+		      return `<option value="${escapeHtml(r.id)}">${escapeHtml(r.model)}</option>`;
+		    }).join('');
 
-      pillsContainer.innerHTML = filtered.slice(0, 30).map(r => {
-        const active = r.id === selectedBaitId;
-        const hasBB = hasAnyBearingData(r);
+		  // 初期状態は機種未選択
+		  if (!filtered.some(r => r.id === selectedBaitId)) {
+		    selectedBaitId = '';
+		  }
+		  modelSelect.value = selectedBaitId;
 
-        return `<button type="button" data-select-bait="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border transition-all flex items-center gap-1.5 ${
-          active
-            ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200 font-semibold'
-            : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
-        }">
-          ${hasBB ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>' : ''}
-          <span>${escapeHtml(r.model)}</span>
-        </button>`;
-      }).join('');
+		  // クイック選択ボタン
+		  pillsContainer.innerHTML = filtered.slice(0, 30).map(r => {
+		    const active = r.id === selectedBaitId;
+		    const hasBB = hasAnyBearingData(r);
 
-      const currentReel = filtered.find(r => r.id === selectedBaitId) || null;
-      renderBaitDetail(currentReel);
+		    return `<button type="button" data-select-bait="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border transition-all flex items-center gap-1.5 ${
+		      active
+		        ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200 font-semibold'
+		        : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+		    }">
+		      ${hasBB ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>' : ''}
+		      <span>${escapeHtml(r.model)}</span>
+		    </button>`;
+		  }).join('');
 
-      pillsContainer.querySelectorAll('[data-select-bait]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          selectedBaitId = btn.getAttribute('data-select-bait');
-          modelSelect.value = selectedBaitId;
-          updateBaitModelDropdown();
-        });
-      });
-    }
 
-    function formatSpoolWeight(value) {
-      if (value === null || value === undefined || String(value).trim() === '') {
-        return '';
-      }
-      const raw = String(value).trim();
-      const match = raw.match(/^(\s*[約≈]?\s*\d+(?:\.\d+)?)(?:\s*g)?(.*)$/i);
-      if (!match) return raw;
-      const number = match[1].trim();
-      const suffix = match[2]
-        .trim()
-        .replace(/\(([^()]*)\)/g, (_, text) => `(${text.trim()})`);
-      return `${number}g${suffix ? ' ' + suffix : ''}`;
-    }
+		// 未選択なら詳細を表示しない
+		const currentReel = filtered.find(r => r.id === selectedBaitId) || null;
+		renderBaitDetail(currentReel);
 
-    function renderBaitDetail(reel) {
-      const container = document.getElementById('bait-detail-container');
-      if (!reel) {
-        container.innerHTML = `<div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-10 text-center space-y-2">
-          <p class="text-sm font-semibold text-slate-300">機種が選択されていません</p>
-          <p class="text-xs text-slate-400">上部の「Model (機種名)」または「候補機種」からリールを選択してください。</p>
-        </div>`;
-        return;
-      }
+		// 候補機種のクリックイベント
+		pillsContainer.querySelectorAll('[data-select-bait]').forEach(btn => {
+		  btn.addEventListener('click', () => {
+		    selectedBaitId = btn.getAttribute('data-select-bait');
 
-      const maxWinding = calcMaxWinding(reel);
-      const isCompared = compareIds.includes(reel.id);
+		    // MODEL選択欄にも反映
+		    modelSelect.value = selectedBaitId;
 
-      const spoolWeightDisplay = [
-        formatSpoolWeight(reel.spoolWeightMain),
-        formatSpoolWeight(reel.spoolWeightSub)
-      ].filter(Boolean).join(' / ') || '—';
+		    // 選択状態と詳細情報を更新
+		    updateBaitModelDropdown();
+		  });
+		});
 
-      const lineCapacities = [
-        reel.lineCapacity1,
-        reel.lineCapacity2,
-        reel.lineCapacity3
-      ].filter(v => v && String(v).trim() !== '');
+		}
 
-      const specItems = [
-        { label: 'BodyType', value: reel.bodyType ? formatMultilineHtml(reel.bodyType) : '—', unit: '' },
-        { label: 'ギア比', value: reel.gearRatio ? `${reel.gearRatio}` : '—', unit: '' },
-        { label: '最大巻上長', value: maxWinding, unit: maxWinding !== '—' ? 'cm' : '' },
-        { label: 'スプール外径', value: reel.spoolDia ? `${reel.spoolDia}` : '—', unit: reel.spoolDia ? 'mm' : '' },
-        { label: 'スプール幅', value: reel.spoolWidth ? `${reel.spoolWidth}` : '—', unit: reel.spoolWidth ? 'mm' : '' },
-        { label: 'スプール重量', value: spoolWeightDisplay, unit: '' },
-        { label: 'Brake Type', value: reel.brakeType ? formatMultilineHtml(reel.brakeType) : '—', unit: '' },
-        { label: '自重', value: reel.reelWeight ? `${reel.reelWeight}` : '—', unit: reel.reelWeight ? 'g' : '' },
-        { label: 'Cast Weight', value: reel.castWeight ? `${reel.castWeight}` : '—', unit: reel.castWeight ? 'g' : '' }
-      ];
+/**
+ * スプールウェイトの表示形式を統一
+ * 例: 16(dc) → 16g(DC)
+ */
+function formatSpoolWeight(value) {
+  if (value === null || value === undefined || String(value).trim() === '') {
+    return '';
+  }
 
-      const bearingCardsHtml = BAIT_BEARING_SLOTS.map(slot => {
-        const bb = reel.bearings ? reel.bearings[slot.key] : null;
-        const hasDim = bb && (bb.outer || bb.inner || bb.width);
-        const spec = hasDim ? findBearingSpec(bb) : null;
+  const raw = String(value).trim();
 
-        return `<div class="bg-slate-950/80 border ${hasDim ? 'border-slate-700/90 hover:border-cyan-500/50' : 'border-slate-800/60 opacity-75'} rounded-xl p-3.5 sm:p-4 flex flex-col justify-between gap-3 transition-all">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="text-[11px] font-mono text-slate-400">${escapeHtml(slot.label)}</span>
-              <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-[10px] text-cyan-400">図番 ${slot.code}</span>
-            </div>
-            <div class="text-xs font-semibold text-slate-200 mb-2.5">${escapeHtml(slot.jp)}</div>
+  const match = raw.match(
+    /^(\s*[約≈]?\s*\d+(?:\.\d+)?)(?:\s*g)?(.*)$/i
+  );
 
-            ${hasDim ? `
-              <div class="bg-slate-900/90 border border-slate-800 rounded-lg px-3 py-2 mb-2.5 flex items-center justify-between">
-                <span class="text-[11px] text-slate-400">内×外×幅</span>
-                <span class="font-mono text-sm font-bold text-white tabular-nums">${escapeHtml(formatBBDim(bb))}</span>
-              </div>
-              ${spec ? `
-                <div class="space-y-1.5 text-xs">
-                  <div class="flex items-center justify-between">
-                    <span class="text-slate-400">JIS呼び番号</span>
-                    <span class="font-mono font-bold text-emerald-300">${escapeHtml(spec.jis)}</span>
-                  </div>
-                  <div class="flex items-center justify-between">
-                    <span class="text-slate-400">NSK</span>
-                    <span class="font-mono text-slate-200">${escapeHtml(spec.nskOpen)} <span class="text-slate-500">/</span> ${escapeHtml(spec.nskZZ)}</span>
-                  </div>
-                  <div class="flex items-center justify-between">
-                    <span class="text-slate-400">Minebea</span>
-                    <span class="font-mono text-cyan-300">${escapeHtml(spec.nmbOpen)} <span class="text-slate-500">/</span> ${escapeHtml(spec.nmbZZ)}</span>
-                  </div>
-                  <div class="flex items-center justify-between">
-                    <span class="text-slate-400">NTN</span>
-                    <span class="font-mono text-slate-200">${escapeHtml(spec.ntnOpen)} <span class="text-slate-500">/</span> ${escapeHtml(spec.ntnZZ)}</span>
-                  </div>
-                </div>
-              ` : `
-                <div class="text-[11px] text-amber-400/90 bg-amber-950/30 border border-amber-800/40 rounded-lg px-2.5 py-1.5">
-                  規格表に完全一致する型番がありません（実測寸法を参照）
-                </div>
-              `}
-            ` : `
-              <div class="py-4 text-center text-xs font-mono text-slate-500 border border-dashed border-slate-800/80 rounded-lg">
-                寸法データ未登録
-              </div>
-            `}
-          </div>
+  if (!match) return raw;
 
-          ${hasDim ? `
-            <button type="button" data-copy-bb="${escapeHtml(`${slot.jp}: ${formatBBDim(bb)}${spec ? ` (NMB: ${spec.nmbZZ} / JIS: ${spec.jis})` : ''}`)}" class="w-full py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[11px] font-mono text-slate-300 hover:text-cyan-300 transition-colors">
-              寸法・型番をコピー
-            </button>
-          ` : ''}
-        </div>`;
-      }).join('');
+  const number = match[1].trim();
+  const suffix = match[2]
+    .trim()
+    .replace(/\(([^()]*)\)/g, (_, text) => `(${text.toUpperCase()})`);
 
-      container.innerHTML = `
-        <!-- 機種ヘッダーカード -->
-        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl space-y-5">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+  return `${number}g${suffix}`;
+}
+
+
+
+
+
+function renderBaitDetail(reel) {
+
+  console.log('ベイトNOTE確認:', reel?.note, reel);
+  const container = document.getElementById('bait-detail-container');
+  if (!reel) {
+    container.innerHTML = `
+      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-10 text-center text-slate-400">
+        条件に一致するベイトリールがありません。フィルタを解除してください。
+      </div>`;
+    return;
+  }
+
+  const maxWind = calcMaxWinding(reel);
+  const isCompared = compareIds.includes(reel.id);
+// スプール重量：gの後ろに文字列があれば改行
+const formatSpoolWeightDisplay = (value) => {
+  const formatted = String(formatSpoolWeight(value) ?? '');
+  const match = formatted.match(/^([\s\S]*?[gｇＧ])\s*(\S[\s\S]*)$/);
+
+  if (match) {
+    return `${escapeHtml(match[1])}<br>${escapeHtml(match[2])}`;
+  }
+
+  return escapeHtml(formatted);
+};
+
+
+// 空欄でも常に表示する NOTE ブロック（空のときは「—」）
+  const baitNoteDisplay = reel.note
+    ? escapeHtml(reel.note)
+    : '<span class="text-slate-600">—</span>';
+
+  const baitNoteHtml = `
+    <div class="bg-slate-950/70 border border-slate-800 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-300 flex items-start gap-2.5">
+      <span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-mono text-[11px] font-bold shrink-0 mt-0.5">NOTE</span>
+      <span class="whitespace-pre-line leading-relaxed">${baitNoteDisplay}</span>
+    </div>
+  `;
+
+  const bearingRowsHtml = BAIT_BEARING_SLOTS.map(slot => {
+    const bb = reel.bearings ? reel.bearings[slot.key] : null;
+    const spec = findBearingSpec(bb);
+    const dimText = formatBBDim(bb);
+
+    return `
+      <tr class="hover:bg-slate-850/70 transition-colors">
+        <td class="py-3.5 px-4">
+          <div class="flex items-center gap-2">
+            <span class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-400 font-mono text-[11px]">${escapeHtml(slot.code)}</span>
             <div>
-              <div class="flex flex-wrap items-center gap-2 mb-1">
-                <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-mono text-xs font-bold">${escapeHtml(reel.brand)}</span>
-                <span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-400 font-mono text-[11px]">BAITCAST REEL</span>
-                ${reel.spoolDia ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 font-mono text-[11px]">${reel.spoolDia}mm Spool</span>` : ''}
-              </div>
-              <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">${escapeHtml(reel.model)}</h3>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" id="toggle-this-compare-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5 ${
-                isCompared
-                  ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-lg shadow-amber-500/20'
-                  : 'bg-slate-850 hover:bg-slate-800 text-amber-300 border-amber-500/40'
-              }">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                ${isCompared ? '比較リストに追加済み' : '比較リストに追加'}
-              </button>
-              <button type="button" id="copy-all-spec-btn" class="px-3.5 py-2 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition-colors">
-                <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-                スペック一括コピー
-              </button>
+              <div class="font-semibold text-slate-100 text-xs sm:text-sm">${escapeHtml(slot.label)}</div>
+              <div class="text-[11px] text-slate-400">${escapeHtml(slot.jp)}</div>
             </div>
           </div>
+        </td>
+        <td class="py-3.5 px-4 font-mono text-xs sm:text-sm ${bb ? 'text-white font-semibold' : 'text-slate-600'}">
+          ${escapeHtml(dimText)}
+        </td>
+        <td class="py-3.5 px-4 font-mono text-xs">
+          ${spec ? `<span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-semibold">${escapeHtml(spec.jis)}</span>` : '<span class="text-slate-600">—</span>'}
+        </td>
+        <td class="py-3.5 px-4 font-mono text-xs text-slate-200">
+          ${spec ? `${escapeHtml(spec.nskOpen)} / <span class="text-cyan-300">${escapeHtml(spec.nskZZ)}</span>` : '<span class="text-slate-600">—</span>'}
+        </td>
+        <td class="py-3.5 px-4 font-mono text-xs text-slate-200">
+          ${spec ? `${escapeHtml(spec.nmbOpen)} / <span class="text-emerald-300">${escapeHtml(spec.nmbZZ)}</span>` : '<span class="text-slate-600">—</span>'}
+        </td>
+        <td class="py-3.5 px-4 font-mono text-xs text-slate-300">
+          ${spec ? `${escapeHtml(spec.ntnOpen)} / ${escapeHtml(spec.ntnZZ)}` : '<span class="text-slate-600">—</span>'}
+        </td>
+      </tr>`;
+  }).join('');
 
-          <!-- スペックグリッド -->
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
-            ${specItems.map(item => `
-              <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 sm:p-3.5">
-                <div class="text-[11px] text-slate-400 mb-1">${escapeHtml(item.label)}</div>
-                <div class="font-mono text-sm sm:text-base font-bold text-white tabular-nums break-words">
-                  ${item.value}${item.unit ? `<span class="text-xs font-normal text-slate-400 ml-1">${escapeHtml(item.unit)}</span>` : ''}
-                </div>
-              </div>
-            `).join('')}
-
-            ${lineCapacities.length > 0 ? `
-              <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 sm:p-3.5">
-                <div class="text-[11px] text-slate-400 mb-1">Line Capacity</div>
-                <div class="font-mono text-xs sm:text-sm font-semibold text-cyan-200 tabular-nums space-y-0.5 break-words">
-                  ${lineCapacities.map(lc => `<div>${formatMultilineHtml(lc)}</div>`).join('')}
-                </div>
-              </div>
-            ` : ''}
-
-            ${reel.note && String(reel.note).trim() !== '' ? `
-              <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 sm:p-3.5">
-                <div class="text-[11px] text-slate-400 mb-1">Note</div>
-                <div class="text-xs sm:text-sm font-medium text-amber-200 break-words leading-relaxed">${formatMultilineHtml(reel.note)}</div>
-              </div>
-            ` : ''}
+  container.innerHTML = `
+    <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-bold">${escapeHtml(reel.brand)}</span>
+            <span class="text-xs font-mono text-slate-500">BAITCASTING</span>
           </div>
-
-          ${reel.notes ? `
-            <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl px-4 py-3 text-xs text-slate-300 leading-relaxed">
-              <span class="font-mono text-cyan-400 font-semibold mr-2">NOTES:</span>${formatMultilineHtml(reel.notes)}
-            </div>
-          ` : ''}
+          <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">${escapeHtml(reel.model)}</h3>
         </div>
-
-        <!-- 8部位ベアリング適合表 -->
-        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
-            <div>
-              <h4 class="text-base font-bold text-white flex items-center gap-2">
-                <span class="w-2 h-4 bg-emerald-400 rounded-full inline-block"></span>
-                搭載ベアリング寸法＆国産互換型番 (全8部位)
-              </h4>
-              <p class="text-xs text-slate-400 mt-0.5">実測/スペック表の「内径 × 外径 × 幅」からJIS / NSK / Minebea(NMB) / NTNの適合型番を自動照合</p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
-            ${bearingCardsHtml}
-          </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="detail-compare-toggle" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
+            isCompared
+              ? 'bg-amber-500/20 border-amber-400 text-amber-200'
+              : 'bg-slate-850 hover:bg-slate-800 border-slate-700 text-slate-300'
+          }">
+            ${isCompared ? '✓ 比較リスト追加済み' : '+ 比較リストに追加'}
+          </button>
+          <button type="button" id="copy-reel-spec-btn" class="px-3.5 py-2 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700 text-xs text-cyan-300 font-semibold transition-colors">
+            スペックをコピー
+          </button>
         </div>
-      `;
+      </div>
 
-      container.querySelectorAll('[data-copy-bb]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          copyTextToClipboard(btn.getAttribute('data-copy-bb'), 'ベアリング情報をコピーしました');
-        });
-      });
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5">
+          <div class="text-[11px] font-mono text-slate-400">GEAR RATIO</div>
+          <div class="text-lg sm:text-xl font-mono font-bold text-white mt-0.5 tabular-nums">${reel.gearRatio ? Number(reel.gearRatio).toFixed(1) + ':1' : '—'}</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5">
+          <div class="text-[11px] font-mono text-cyan-400">MAX WINDING</div>
+          <div class="text-lg sm:text-xl font-mono font-bold text-cyan-300 mt-0.5 tabular-nums">${maxWind !== '—' ? maxWind + ' cm' : '—'}</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5">
+          <div class="text-[11px] font-mono text-slate-400">SPOOL DIA</div>
+          <div class="text-lg sm:text-xl font-mono font-bold text-white mt-0.5 tabular-nums">${reel.spoolDia ? reel.spoolDia + ' mm' : '—'}</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5">
+          <div class="text-[11px] font-mono text-slate-400">SPOOL WIDTH</div>
+          <div class="text-lg sm:text-xl font-mono font-bold text-white mt-0.5 tabular-nums">${reel.spoolWidth ? reel.spoolWidth + ' mm' : '—'}</div>
+        </div>
+		<div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5">
+		  <div class="text-[11px] font-mono text-emerald-400">
+		    SPOOL (MAIN)
+		  </div>
+		  <div class="text-lg sm:text-xl font-mono font-bold text-emerald-300 mt-0.5 tabular-nums">
+		    ${reel.spoolWeightMain !== undefined &&
+  reel.spoolWeightMain !== null &&
+  String(reel.spoolWeightMain).trim() !== ''
+    ? formatSpoolWeightDisplay(reel.spoolWeightMain)
+    : '—'}
+		  </div>
+		</div>
+			
+		<div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5">
+		  <div class="text-[11px] font-mono text-emerald-400">
+		    SPOOL (SUB)
+		  </div>
+		  <div class="text-lg sm:text-xl font-mono font-bold text-emerald-300 mt-0.5 tabular-nums">
+		    ${reel.spoolWeightSub !== undefined &&
+  reel.spoolWeightSub !== null &&
+  String(reel.spoolWeightSub).trim() !== ''
+    ? formatSpoolWeightDisplay(reel.spoolWeightSub)
+    : '—'}
+		  </div>
+		</div>
 
-      document.getElementById('toggle-this-compare-btn').addEventListener('click', () => {
-        toggleCompareReel(reel.id);
-        renderBaitDetail(reel);
-      });
 
-      document.getElementById('copy-all-spec-btn').addEventListener('click', () => {
-        const bbLines = BAIT_BEARING_SLOTS.map(s => {
-          const b = reel.bearings?.[s.key];
-          if (!b || (!b.outer && !b.inner && !b.width)) return null;
-          const sp = findBearingSpec(b);
-          return `・${s.jp}: ${formatBBDim(b)}${sp ? ` [JIS:${sp.jis} / NMB:${sp.nmbZZ}]` : ''}`;
-        }).filter(Boolean);
+		</div>
+		
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-3">
+        <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5">
+          <div class="text-[11px] font-mono text-violet-400">BRAKE TYPE</div>
+			<div class="brake-type-auto-fit text-lg sm:text-xl font-mono font-bold text-violet-300 mt-0.5 overflow-hidden"
+			     style="font-size: 20px; white-space: pre-wrap; overflow-wrap: anywhere;">${reel.brakeType ? escapeHtml(reel.brakeType) : '—'}</div>
+			</div>
+        <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5">
+          <div class="text-[11px] font-mono text-pink-400">REEL WEIGHT</div>
+          <div class="text-lg sm:text-xl font-mono font-bold text-pink-400 mt-0.5 tabular-nums">${reel.reelWeight != null ? reel.reelWeight + ' g' : '—'}</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5">
+          <div class="text-[11px] font-mono text-pink-400">CAST WEIGHT</div>
+          <div class="text-lg sm:text-xl font-mono font-bold text-pink-400 mt-0.5 tabular-nums">${reel.castWeight != null ? reel.castWeight + ' g' : '—'}</div>
+        </div>
+		<div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5">
+		  <div class="text-[11px] font-mono text-yellow-400">LINE CAPACITY 1</div>
+		  <div class="line-capacity-auto-fit text-base sm:text-lg font-mono font-bold text-yellow-400 mt-0.5 overflow-hidden"
+		       style="font-size: 20px; white-space: pre-wrap; overflow-wrap: anywhere;">${reel.lineCapacity1 ? escapeHtml(reel.lineCapacity1) : '—'}</div>
+		</div>
+		
+		<div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5">
+		  <div class="text-[11px] font-mono text-yellow-400">LINE CAPACITY 2</div>
+		  <div class="line-capacity-auto-fit text-base sm:text-lg font-mono font-bold text-yellow-400 mt-0.5 overflow-hidden"
+		       style="font-size: 20px; white-space: pre-wrap; overflow-wrap: anywhere;">${reel.lineCapacity2 ? escapeHtml(reel.lineCapacity2) : '—'}</div>
+		</div>
+		
+		<div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5">
+		  <div class="text-[11px] font-mono text-yellow-400">LINE CAPACITY 3</div>
+		  <div class="line-capacity-auto-fit text-base sm:text-lg font-mono font-bold text-yellow-400 mt-0.5 overflow-hidden"
+		       style="font-size: 20px; white-space: pre-wrap; overflow-wrap: anywhere;">${reel.lineCapacity3 ? escapeHtml(reel.lineCapacity3) : '—'}</div>
+		</div>
+      </div>
 
-        const lcLines = lineCapacities.length > 0
-          ? [`Line Capacity: ${lineCapacities.join(' / ')}`]
-          : [];
-        const noteLine = reel.note && String(reel.note).trim() !== ''
-          ? [`Note: ${String(reel.note).trim()}`]
-          : [];
+      <!-- 追加した NOTE 枠（画像を表示する場合は <img ... /> の直下に移動してください） -->
+      ${baitNoteHtml}
 
-        const text = [
-          `【${reel.brand} ${reel.model}】`,
-          `ギア比: ${reel.gearRatio || '—'} / 最大巻上長: ${maxWinding}cm`,
-          `スプール: ${reel.spoolDia || '—'}mm × ${reel.spoolWidth || '—'}mm / 重量: ${spoolWeightDisplay}`,
-          ...lcLines,
-          ...noteLine,
-          reel.notes ? `備考: ${reel.notes}` : '',
-          bbLines.length ? `--- ベアリング ---\n${bbLines.join('\n')}` : ''
-        ].filter(Boolean).join('\n');
 
-        copyTextToClipboard(text, `${reel.model} のスペックをコピーしました`);
-      });
-    }
+
+    <div class="bg-slate-900/95 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+      <div class="px-5 py-3.5 bg-slate-850 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+        <h4 class="text-xs sm:text-sm font-bold text-white">部位別ベアリング寸法 ＆ 互換メーカー品番自動照合</h4>
+        <span class="text-[11px] text-slate-400">寸法表記: 外径(D) × 内径(d) × 幅(B)</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800 bg-slate-950/60 text-[11px] font-mono uppercase tracking-wider text-slate-400">
+              <th class="py-3 px-4">部位コード / 名称</th>
+              <th class="py-3 px-4">実測寸法 (外×内×幅)</th>
+              <th class="py-3 px-4">JIS呼び番号</th>
+              <th class="py-3 px-4">NSK (開放 / ZZ)</th>
+              <th class="py-3 px-4">Minebea (開放 / ZZ)</th>
+              <th class="py-3 px-4">NTN (開放 / ZZ)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/70">${bearingRowsHtml}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+		// BRAKE TYPE：改行を維持しながらカード幅に合わせて文字サイズを調整
+		container.querySelectorAll('.brake-type-auto-fit').forEach(el => {
+		  const maxFontSize = 20;
+		  const minFontSize = 8;
+
+		  el.style.fontSize = maxFontSize + 'px';
+
+		  while (
+		    el.scrollHeight > el.clientHeight + 1 ||
+		    el.scrollWidth > el.clientWidth + 1
+		  ) {
+		    const currentSize = parseFloat(el.style.fontSize);
+
+		    if (currentSize <= minFontSize) break;
+
+		    el.style.fontSize = Math.max(minFontSize, currentSize - 0.5) + 'px';
+		  }
+		});
+			// LINE CAPACITY 1〜3：改行を維持しながら文字サイズを自動調整
+		container.querySelectorAll('.line-capacity-auto-fit').forEach(el => {
+		  const maxFontSize = 20;
+		  const minFontSize = 8;
+
+		  el.style.fontSize = maxFontSize + 'px';
+
+		  while (
+		    el.scrollHeight > el.clientHeight + 1 ||
+		    el.scrollWidth > el.clientWidth + 1
+		  ) {
+		    const currentSize = parseFloat(el.style.fontSize);
+
+		    if (currentSize <= minFontSize) break;
+
+		    el.style.fontSize = Math.max(minFontSize, currentSize - 0.5) + 'px';
+		  }
+		});
+
+  document.getElementById('detail-compare-toggle').onclick = () => toggleCompareId(reel.id);
+  document.getElementById('copy-reel-spec-btn').onclick = () => {
+const lines = [
+  `【${reel.brand} ${reel.model}】`,
+  `ギア比: ${reel.gearRatio || '-'} / 巻上長: ${maxWind}cm / スプール: ${reel.spoolDia || '-'}×${reel.spoolWidth || '-'}mm (${formatSpoolWeight(reel.spoolWeightMain) || '-'})`,
+  `Brake Type: ${reel.brakeType || '-'} / Reel Weight: ${reel.reelWeight ?? '-'}g / Cast Weight: ${reel.castWeight ?? '-'}g`,
+  `Line Capacity 1: ${reel.lineCapacity1 || '-'} / 2: ${reel.lineCapacity2 || '-'} / 3: ${reel.lineCapacity3 || '-'}`,
+  ...(reel.note ? [`NOTE: ${reel.note}`] : [])
+];
+    BAIT_BEARING_SLOTS.forEach(s => {
+      const bb = reel.bearings?.[s.key];
+      if (bb && (bb.outer || bb.inner || bb.width)) {
+        const spec = findBearingSpec(bb);
+        lines.push(`・${s.label} (${s.code}): ${formatBBDim(bb)}${spec ? ` [${spec.jis} / ${spec.nmbZZ}]` : ''}`);
+      }
+    });
+    copyTextToClipboard(lines.join('\n'), '機種スペックとベアリング一覧をコピーしました');
+  };
+}
 
     /**
-     * 12. 機種比較機能
+     * 12. 機種比較ロジック
      */
-    function toggleCompareReel(id) {
-      if (compareIds.includes(id)) {
-        compareIds = compareIds.filter(x => x !== id);
-        showToast('比較リストから外しました', 'info');
+    function toggleCompareId(id) {
+      const idx = compareIds.indexOf(id);
+      if (idx >= 0) {
+        compareIds.splice(idx, 1);
       } else {
         if (compareIds.length >= 3) {
           showToast('比較できるのは最大3機種までです', 'error');
@@ -2978,91 +2992,73 @@ function parseBB(innerVal, outerVal, widthVal) {
         }
         compareIds.push(id);
         compareOpen = true;
-        showToast('比較リストに追加しました', 'success');
       }
       updateCompareUI();
+      updateBaitModelDropdown();
     }
 
     function updateCompareUI() {
       document.getElementById('compare-count-badge').textContent = compareIds.length;
       const clearBtn = document.getElementById('clear-compare-btn');
+      clearBtn.classList.toggle('hidden', compareIds.length === 0);
+
       const section = document.getElementById('compare-section');
+      const grid = document.getElementById('compare-grid-container');
 
-      if (compareIds.length > 0) {
-        clearBtn.classList.remove('hidden');
-      } else {
-        clearBtn.classList.add('hidden');
-      }
-
-      if (compareOpen && compareIds.length > 0) {
-        section.classList.remove('hidden');
-        renderCompareTable();
-      } else {
+      if (!compareOpen || compareIds.length === 0) {
         section.classList.add('hidden');
+        return;
       }
-    }
+      section.classList.remove('hidden');
 
-    function renderCompareTable() {
-      const container = document.getElementById('compare-grid-container');
-      const targets = compareIds.map(id => reelsDB.find(r => r.id === id)).filter(Boolean);
-      if (targets.length === 0) return;
+      const items = compareIds.map(id => reelsDB.find(r => r.id === id)).filter(Boolean);
+      const headerCols = items.map(r => `
+        <th class="py-3 px-4 min-w-[200px] border-l border-slate-800 align-top">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-mono text-cyan-400">${escapeHtml(r.brand)}</div>
+              <div class="text-sm font-bold text-white">${escapeHtml(r.model)}</div>
+            </div>
+            <button type="button" data-remove-compare="${escapeHtml(r.id)}" class="text-xs text-slate-500 hover:text-rose-400 px-1.5 py-0.5 rounded bg-slate-950">×</button>
+          </div>
+        </th>`).join('');
 
-      const rows = [
-        { label: 'Brand', fn: r => `<span class="font-bold text-cyan-300">${escapeHtml(r.brand)}</span>` },
-        { label: 'ギア比', fn: r => r.gearRatio ? `${r.gearRatio}` : '—' },
-        { label: '最大巻上長', fn: r => `${calcMaxWinding(r)} cm` },
-        { label: 'スプール外径', fn: r => r.spoolDia ? `${r.spoolDia} mm` : '—' },
-        { label: 'スプール幅', fn: r => r.spoolWidth ? `${r.spoolWidth} mm` : '—' },
-        {
-          label: 'スプール重量',
+      const metricRows = [
+        { label: 'ギア比', fn: r => r.gearRatio ? `${Number(r.gearRatio).toFixed(1)}:1` : '—' },
+        { label: '最大巻上長', fn: r => calcMaxWinding(r) !== '—' ? `${calcMaxWinding(r)} cm` : '—' },
+        { label: 'スプール径 × 幅', fn: r => `${r.spoolDia || '—'} × ${r.spoolWidth || '—'} mm` },
+        { label: 'メインスプール重量', fn: r => r.spoolWeightMain ? `${r.spoolWeightMain} g` : '—' },
+        ...BAIT_BEARING_SLOTS.slice(0, 6).map(s => ({
+          label: `${s.label} (${s.code})`,
           fn: r => {
-            const w = [formatSpoolWeight(r.spoolWeightMain), formatSpoolWeight(r.spoolWeightSub)]
-              .filter(Boolean)
-              .join(' / ');
-            return w || '—';
-          }
-        },
-        ...BAIT_BEARING_SLOTS.map(slot => ({
-          label: `BB: ${slot.label}`,
-          fn: r => {
-            const bb = r.bearings?.[slot.key];
-            if (!bb || (!bb.outer && !bb.inner && !bb.width)) return '<span class="text-slate-600">—</span>';
-            const sp = findBearingSpec(bb);
-            return `<div class="font-mono text-xs text-white">${escapeHtml(formatBBDim(bb))}</div>${sp ? `<div class="font-mono text-[11px] text-emerald-400">${escapeHtml(sp.nmbZZ)} (${escapeHtml(sp.jis)})</div>` : ''}`;
+            const bb = r.bearings?.[s.key];
+            if (!bb || (!bb.outer && !bb.inner)) return '—';
+            const spec = findBearingSpec(bb);
+            return `${formatBBDim(bb)}${spec ? ` (${spec.jis})` : ''}`;
           }
         }))
-      ];
+      ].map(row => `
+        <tr class="border-t border-slate-800/80">
+          <td class="py-2.5 px-4 text-xs font-medium text-slate-400 bg-slate-950/50 whitespace-nowrap">${escapeHtml(row.label)}</td>
+          ${items.map(r => `<td class="py-2.5 px-4 text-xs font-mono text-slate-200 border-l border-slate-800">${escapeHtml(row.fn(r))}</td>`).join('')}
+        </tr>`).join('');
 
-      container.innerHTML = `<table class="w-full text-left border-collapse text-xs sm:text-sm">
-        <thead>
-          <tr class="border-b border-slate-800 bg-slate-950/80">
-            <th class="py-3 px-4 font-mono text-xs text-slate-400 w-40">比較項目</th>
-            ${targets.map(r => `
-              <th class="py-3 px-4 min-w-[180px]">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-bold text-white">${escapeHtml(r.model)}</span>
-                  <button type="button" data-remove-cmp="${escapeHtml(r.id)}" class="text-xs text-slate-500 hover:text-rose-400">✕</button>
-                </div>
-              </th>
-            `).join('')}
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-slate-800/70">
-          ${rows.map(row => `
-            <tr class="hover:bg-slate-850/40">
-              <td class="py-2.5 px-4 font-mono text-xs text-slate-400 bg-slate-950/40">${escapeHtml(row.label)}</td>
-              ${targets.map(r => `<td class="py-2.5 px-4 font-mono tabular-nums">${row.fn(r)}</td>`).join('')}
+      grid.innerHTML = `
+        <table class="w-full text-left border-collapse border border-slate-800 rounded-xl overflow-hidden">
+          <thead>
+            <tr class="bg-slate-950/80">
+              <th class="py-3 px-4 text-xs font-mono text-slate-400 w-44">項目</th>
+              ${headerCols}
             </tr>
-          `).join('')}
-        </tbody>
-      </table>`;
+          </thead>
+          <tbody>${metricRows}</tbody>
+        </table>`;
 
-      container.querySelectorAll('[data-remove-cmp]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          toggleCompareReel(btn.getAttribute('data-remove-cmp'));
-        });
+      grid.querySelectorAll('[data-remove-compare]').forEach(btn => {
+        btn.onclick = () => toggleCompareId(btn.getAttribute('data-remove-compare'));
       });
     }
+
 
     /**
      * 13. スピニングリール検索 & 詳細描画
