@@ -2360,49 +2360,50 @@ function parseBB(innerVal, outerVal, widthVal) {
       return { inner, outer, width };
     }
 
-    function parseBaitSheetRows(rows) {
-      const result = [];
-      for (let r = 4; r < rows.length; r++) {
-        const row = rows[r] || [];
-        const brand = String(row[1] ?? '').trim();
-        const model = String(row[2] ?? '').trim();
-        if (!brand && !model) continue;
-        if (brand.toLowerCase() === 'brand' && model.toLowerCase() === 'model') continue;
+function parseBaitSheetRows(rows) {
+  const result = [];
+  for (let r = 4; r < rows.length; r++) {
+    const row = rows[r] || [];
+    // C列(2)=Brand, D列(3)=Model, E列(4)=BodyType, ..., L列(11)=BrakeType
+    const brand = String(row[2] ?? '').trim();
+    const model = String(row[3] ?? '').trim();
+    if (!brand && !model) continue;
+    if (brand.toLowerCase() === 'brand' && model.toLowerCase() === 'model') continue;
 
-        result.push({
-          id: `bait-imp-${r}-${(brand + '-' + model).toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-          type: 'bait',
-          brand: brand || '不明',
-          model: model || '名称未設定',
-          bodyType: String(row[3] ?? '').trim(),
-          gearRatio: parseNum(row[4]),
-          windingLength: parseNum(row[5]),
-          spoolDia: parseNum(row[6]),
-          spoolWidth: parseNum(row[7]),
-          spoolWeightMain: String(row[8] ?? '').trim(),
-          spoolWeightSub: String(row[9] ?? '').trim(),
-          brakeType: String(row[10] ?? '').trim(),
-          reelWeight: parseNum(row[11]),
-          castWeight: parseNum(row[12]),
-          lineCapacity1: String(row[13] ?? '').trim(),
-          lineCapacity2: String(row[14] ?? '').trim(),
-          lineCapacity3: String(row[15] ?? '').trim(),
-          note: String(row[16] ?? '').trim(),
-          bearings: {
-            spool:       parseBB(row[17], row[18], row[19]),
-            sideCover:   parseBB(row[20], row[21], row[22]),
-            pinionOuter: parseBB(row[23], row[24], row[25]),
-            clutchCam:   parseBB(row[26], row[27], row[28]),
-            handle:      parseBB(row[29], row[30], row[31]),
-            gearShaft:   parseBB(row[32], row[33], row[34]),
-            wormGear:    parseBB(row[35], row[36], row[37]),
-            wormCover:   parseBB(row[38], row[39], row[40])
-          },
-          notes: String(row[41] ?? '').trim()
-        });
-      }
-      return result;
-    }
+    result.push({
+      id: `bait-imp-${r}-${(brand + '-' + model).toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+      type: 'bait',
+      brand: brand || '不明',
+      model: model || '名称未設定',
+      bodyType: String(row[4] ?? '').trim(),
+      gearRatio: parseNum(row[5]),
+      windingLength: parseNum(row[6]),
+      spoolDia: parseNum(row[7]),
+      spoolWidth: parseNum(row[8]),
+      spoolWeightMain: String(row[9] ?? '').trim(),
+      spoolWeightSub: String(row[10] ?? '').trim(),
+      brakeType: String(row[11] ?? '').trim(),
+      reelWeight: parseNum(row[12]),
+      castWeight: parseNum(row[13]),
+      lineCapacity1: String(row[14] ?? '').trim(),
+      lineCapacity2: String(row[15] ?? '').trim(),
+      lineCapacity3: String(row[16] ?? '').trim(),
+      note: String(row[17] ?? '').trim(),
+      bearings: {
+        spool:       parseBB(row[18], row[19], row[20]),
+        sideCover:   parseBB(row[21], row[22], row[23]),
+        pinionOuter: parseBB(row[24], row[25], row[26]),
+        clutchCam:   parseBB(row[27], row[28], row[29]),
+        handle:      parseBB(row[30], row[31], row[32]),
+        gearShaft:   parseBB(row[33], row[34], row[35]),
+        wormGear:    parseBB(row[36], row[37], row[38]),
+        wormCover:   parseBB(row[39], row[40], row[41])
+      },
+      notes: String(row[42] ?? '').trim()
+    });
+  }
+  return result;
+}
 
     function parseSpinningSheetRows(rows) {
       const result = [];
