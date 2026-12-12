@@ -510,53 +510,123 @@
     <!-- =================================================================== -->
     <!-- TAB: マグネットブレーキ小話                                         -->
     <!-- =================================================================== -->
-    <section id="tab-mag-brake" class="tab-panel hidden space-y-4 sm:space-y-6">
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl space-y-6">
+    <section id="tab-mag-brake" class="tab-panel hidden space-y-5 sm:space-y-6">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl space-y-6 sm:space-y-8">
         <!-- ヘッダー -->
-        <div class="pb-4 border-b border-slate-800 space-y-2">
-          <h2 class="text-base sm:text-xl font-bold text-white flex items-center gap-2">
-            <span class="w-2 h-5 bg-amber-400 rounded-full inline-block"></span>
+        <div class="pb-4 border-b border-slate-800 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono text-[11px] font-bold">MAG BRAKE GUIDE</span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-bold text-white leading-snug">
             ベイトリールのマグネットブレーキ特性まとめ
           </h2>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <p class="text-sm text-slate-300 leading-relaxed">
             マグネットブレーキの制動力（ローレンツ力）は、回転するスプールやローター（導体）が<strong class="text-amber-300">「磁束密度の変化（磁界の出入りや極性の切り替わり）」</strong>を通過する際に発生する渦電流によって生まれます。そのため、同じサイズ・個数の磁石であっても、<strong class="text-cyan-300">配置・可動機構・作用位置・構造方式</strong>の組み合わせによってブレーキの性格が大きく変わります。
           </p>
         </div>
 
         <!-- 1. 磁石の「配置パターン」による特性の違い -->
-        <div class="space-y-3">
-          <h3 class="text-sm sm:text-base font-bold text-amber-400 flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 font-mono text-xs">1</span>
-            磁石の「配置パターン」による特性の違い
+        <div class="space-y-3.5">
+          <h3 class="text-base font-bold text-amber-400 flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/40 font-mono text-xs flex items-center justify-center shrink-0">1</span>
+            <span>磁石の「配置パターン」による特性の違い</span>
           </h3>
-          <div class="overflow-x-auto border border-slate-800 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+
+          <!-- スマホ用カードレイアウト (md未満) -->
+          <div class="grid grid-cols-1 gap-3 md:hidden">
+            <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+                <div class="font-bold text-white text-sm">① 集中配置 <span class="text-xs font-normal text-slate-400">（5個×2対向など）</span></div>
+                <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">メリハリ型・ピーク重視</span>
+              </div>
+              <div class="space-y-2 text-sm leading-relaxed">
+                <div>
+                  <span class="text-[11px] font-mono text-slate-400 block">磁界の作り方</span>
+                  <span class="text-slate-200">局所的に強い「磁束の塊」と広い空白エリアを作る</span>
+                </div>
+                <div>
+                  <span class="text-[11px] font-mono text-slate-400 block">ブレーキの性格</span>
+                  <span class="text-slate-300">初速の立ち上がりを強く抑え、後半の空白区間で抜けが出やすい</span>
+                </div>
+                <div class="pt-1.5 border-t border-slate-800/60">
+                  <span class="text-[11px] font-mono text-amber-400/90 block">向いている用途・特性</span>
+                  <span class="text-slate-200">初速の暴れ抑え、遠投時のピーク制御、可動機構と組んだ強弱表現</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+                <div class="font-bold text-white text-sm">② 全周均等配置 <span class="text-xs font-normal text-slate-400">（等間隔リング）</span></div>
+                <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold">リニア型・フラット重視</span>
+              </div>
+              <div class="space-y-2 text-sm leading-relaxed">
+                <div>
+                  <span class="text-[11px] font-mono text-slate-400 block">磁界の作り方</span>
+                  <span class="text-slate-200">全周に細かい磁界の出入り（エッジ）を均一に配置</span>
+                </div>
+                <div>
+                  <span class="text-[11px] font-mono text-slate-400 block">ブレーキの性格</span>
+                  <span class="text-slate-300">脈動がなく最初から最後まで一定の抵抗感で滑らかに減速</span>
+                </div>
+                <div class="pt-1.5 border-t border-slate-800/60">
+                  <span class="text-[11px] font-mono text-cyan-400/90 block">向いている用途・特性</span>
+                  <span class="text-slate-200">近〜中距離の安定キャスト、風の中での弾道安定、微調整向き</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+                <div class="font-bold text-white text-sm">③ 少数均等配置 <span class="text-xs font-normal text-slate-400">（3個3組を等間隔など）</span></div>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">軽量・高レスポンス型</span>
+              </div>
+              <div class="space-y-2 text-sm leading-relaxed">
+                <div>
+                  <span class="text-[11px] font-mono text-slate-400 block">磁界の作り方</span>
+                  <span class="text-slate-200">離散配置により磁界の空白（非作用区間）を広く確保</span>
+                </div>
+                <div>
+                  <span class="text-[11px] font-mono text-slate-400 block">ブレーキの性格</span>
+                  <span class="text-slate-300">低抵抗で立ち上がりと抜けが軽く、可変機構と組むと幅が広がる</span>
+                </div>
+                <div class="pt-1.5 border-t border-slate-800/60">
+                  <span class="text-[11px] font-mono text-emerald-400/90 block">向いている用途・特性</span>
+                  <span class="text-slate-200">軽量ルアーのフィネス、可変シュー等と組み合わせた広域対応</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PC用テーブルレイアウト (md以上) -->
+          <div class="hidden md:block overflow-x-auto border border-slate-800 rounded-xl">
+            <table class="w-full text-left border-collapse text-sm">
               <thead>
-                <tr class="border-b border-slate-800 bg-slate-950/80 text-[11px] font-mono text-slate-400">
-                  <th class="py-3 px-3 sm:px-4 whitespace-nowrap">配置パターン</th>
-                  <th class="py-3 px-3 sm:px-4">磁界の作り方</th>
-                  <th class="py-3 px-3 sm:px-4">ブレーキの性格</th>
-                  <th class="py-3 px-3 sm:px-4">向いている用途・特性</th>
+                <tr class="border-b border-slate-800 bg-slate-950/80 text-xs font-mono text-slate-400">
+                  <th class="py-3.5 px-4 whitespace-nowrap">配置パターン</th>
+                  <th class="py-3.5 px-4">磁界の作り方</th>
+                  <th class="py-3.5 px-4">ブレーキの性格</th>
+                  <th class="py-3.5 px-4">向いている用途・特性</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-800/70 bg-slate-950/40">
                 <tr class="hover:bg-slate-850/60">
-                  <td class="py-3 px-3 sm:px-4 font-bold text-white whitespace-nowrap">① 集中配置<br><span class="text-[11px] font-normal text-slate-400">（5個×2対向など）</span></td>
-                  <td class="py-3 px-3 sm:px-4 text-slate-300">局所的に強い「磁束の塊」と広い空白エリアを作る</td>
-                  <td class="py-3 px-3 sm:px-4 text-slate-200"><strong class="text-amber-300">メリハリ型・ピーク重視</strong><br><span class="text-xs text-slate-400">初速の立ち上がりを強く抑え、後半の空白区間で抜けが出やすい</span></td>
-                  <td class="py-3 px-3 sm:px-4 text-slate-300">初速の暴れ抑え、遠投時のピーク制御、可動機構と組んだ強弱表現</td>
+                  <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">① 集中配置<br><span class="text-xs font-normal text-slate-400">（5個×2対向など）</span></td>
+                  <td class="py-3.5 px-4 text-slate-300">局所的に強い「磁束の塊」と広い空白エリアを作る</td>
+                  <td class="py-3.5 px-4 text-slate-200"><strong class="text-amber-300">メリハリ型・ピーク重視</strong><br><span class="text-xs text-slate-400">初速の立ち上がりを強く抑え、後半の空白区間で抜けが出やすい</span></td>
+                  <td class="py-3.5 px-4 text-slate-300">初速の暴れ抑え、遠投時のピーク制御、可動機構と組んだ強弱表現</td>
                 </tr>
                 <tr class="hover:bg-slate-850/60">
-                  <td class="py-3 px-3 sm:px-4 font-bold text-white whitespace-nowrap">② 全周均等配置<br><span class="text-[11px] font-normal text-slate-400">（等間隔リング）</span></td>
-                  <td class="py-3 px-3 sm:px-4 text-slate-300">全周に細かい磁界の出入り（エッジ）を均一に配置</td>
-                  <td class="py-3 px-3 sm:px-4 text-slate-200"><strong class="text-cyan-300">リニア型・フラット重視</strong><br><span class="text-xs text-slate-400">脈動がなく最初から最後まで一定の抵抗感で滑らかに減速</span></td>
-                  <td class="py-3 px-3 sm:px-4 text-slate-300">近〜中距離の安定キャスト、風の中での弾道安定、微調整向き</td>
+                  <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">② 全周均等配置<br><span class="text-xs font-normal text-slate-400">（等間隔リング）</span></td>
+                  <td class="py-3.5 px-4 text-slate-300">全周に細かい磁界の出入り（エッジ）を均一に配置</td>
+                  <td class="py-3.5 px-4 text-slate-200"><strong class="text-cyan-300">リニア型・フラット重視</strong><br><span class="text-xs text-slate-400">脈動がなく最初から最後まで一定の抵抗感で滑らかに減速</span></td>
+                  <td class="py-3.5 px-4 text-slate-300">近〜中距離の安定キャスト、風の中での弾道安定、微調整向き</td>
                 </tr>
                 <tr class="hover:bg-slate-850/60">
-                  <td class="py-3 px-3 sm:px-4 font-bold text-white whitespace-nowrap">③ 少数均等配置<br><span class="text-[11px] font-normal text-slate-400">（3個3組が等間隔などなど）</span></td>
-                  <td class="py-3 px-3 sm:px-4 text-slate-300">離散配置により磁界の空白（非作用区間）を広く確保</td>
-                  <td class="py-3 px-3 sm:px-4 text-slate-200"><strong class="text-emerald-300">軽量・高レスポンス型</strong><br><span class="text-xs text-slate-400">低抵抗で立ち上がりと抜けが軽く、可変機構と組むと幅が広がる</span></td>
-                  <td class="py-3 px-3 sm:px-4 text-slate-300">軽量ルアーのフィネス、可変シュー等と組み合わせた広域対応</td>
+                  <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">③ 少数均等配置<br><span class="text-xs font-normal text-slate-400">（3個3組を等間隔など）</span></td>
+                  <td class="py-3.5 px-4 text-slate-300">離散配置により磁界の空白（非作用区間）を広く確保</td>
+                  <td class="py-3.5 px-4 text-slate-200"><strong class="text-emerald-300">軽量・高レスポンス型</strong><br><span class="text-xs text-slate-400">低抵抗で立ち上がりと抜けが軽く、可変機構と組むと幅が広がる</span></td>
+                  <td class="py-3.5 px-4 text-slate-300">軽量ルアーのフィネス、可変シュー等と組み合わせた広域対応</td>
                 </tr>
               </tbody>
             </table>
@@ -564,71 +634,139 @@
         </div>
 
         <!-- 2. 「固定式」と「可動式（回転数連動）」による違い -->
-        <div class="space-y-3">
-          <h3 class="text-sm sm:text-base font-bold text-cyan-400 flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 font-mono text-xs">2</span>
-            「固定式」と「可動式（回転数連動）」による違い
+        <div class="space-y-3.5">
+          <h3 class="text-base font-bold text-cyan-400 flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-cyan-500/20 border border-cyan-500/40 font-mono text-xs flex items-center justify-center shrink-0">2</span>
+            <span>「固定式」と「可動式（回転数連動）」による違い</span>
           </h3>
-          <p class="text-xs text-slate-400">磁石（または対向するローター）が回転数に応じて動くかどうかで、減速カーブの描き方が変わります。</p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-            <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-2">
-              <div class="font-bold text-slate-100 flex items-center justify-between">
+          <p class="text-sm text-slate-400 leading-relaxed">磁石（または対向するローター）が回転数に応じて動くかどうかで、減速カーブの描き方が変わります。</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 text-sm">
+            <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+              <div class="font-bold text-slate-100 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
                 <span>固定式（エアギャップ一定）</span>
                 <span class="font-mono text-xs px-2 py-0.5 rounded bg-slate-800 text-cyan-300">F ∝ ω</span>
               </div>
-              <ul class="list-disc list-inside space-y-1.5 text-slate-300 leading-relaxed">
-                <li>ブレーキ力はスプール回転数に比例（<span class="font-mono text-cyan-300">F ∝ ω</span>）します。</li>
-                <li>挙動が予測しやすく安定感に優れますが、初速に合わせて強めると中〜後半の回転が落ちた領域でも抵抗が残りやすい傾向があります。</li>
+              <ul class="space-y-2 text-slate-300 leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <span class="text-cyan-400 mt-1 shrink-0">•</span>
+                  <span>ブレーキ力はスプール回転数に比例（<span class="font-mono text-cyan-300">F ∝ ω</span>）します。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-cyan-400 mt-1 shrink-0">•</span>
+                  <span>挙動が予測しやすく安定感に優れますが、初速に合わせて強めると中〜後半の回転が落ちた領域でも抵抗が残りやすい傾向があります。</span>
+                </li>
               </ul>
             </div>
-            <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-2">
-              <div class="font-bold text-amber-300 flex items-center justify-between">
+            <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+              <div class="font-bold text-amber-300 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
                 <span>可動式（FTB・マグフォースZ・AURORA AIR等）</span>
                 <span class="font-mono text-xs px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">回転数連動</span>
               </div>
-              <ul class="list-disc list-inside space-y-1.5 text-slate-300 leading-relaxed">
-                <li>遠心力や磁力バランスによって高回転時だけ磁石（またはローター）が接近・展開し、回転が落ちるとスプリングで元の位置に戻ります。</li>
-                <li><strong class="text-white">高回転のピークだけを抑え込み、中〜後半は直線的な減速よりも早くブレーキを抜く</strong>ことができるため、バックラッシュ防止と飛距離（後半の伸び）を両立しやすくなります。</li>
+              <ul class="space-y-2 text-slate-300 leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <span class="text-amber-400 mt-1 shrink-0">•</span>
+                  <span>遠心力や磁力バランスによって高回転時だけ磁石（またはローター）が接近・展開し、回転が落ちるとスプリングで元の位置に戻ります。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-amber-400 mt-1 shrink-0">•</span>
+                  <span><strong class="text-white">高回転のピークだけを抑え込み、中〜後半は直線的な減速よりも早くブレーキを抜く</strong>ことができるため、バックラッシュ防止と飛距離（後半の伸び）を両立しやすくなります。</span>
+                </li>
               </ul>
             </div>
           </div>
         </div>
 
         <!-- 3. 磁界を当てる「位置・面の向き」による違い -->
-        <div class="space-y-3">
-          <h3 class="text-sm sm:text-base font-bold text-emerald-400 flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 font-mono text-xs">3</span>
-            磁界を当てる「位置・面の向き」による違い
+        <div class="space-y-3.5">
+          <h3 class="text-base font-bold text-emerald-400 flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-500/40 font-mono text-xs flex items-center justify-center shrink-0">3</span>
+            <span>磁界を当てる「位置・面の向き」による違い</span>
           </h3>
-          <p class="text-xs text-slate-400">スプールのどの部位に、どの向きで磁束を通すかによっても効率とフィーリングが変わります。</p>
-          <div class="overflow-x-auto border border-slate-800 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <p class="text-sm text-slate-400 leading-relaxed">スプールのどの部位に、どの向きで磁束を通すかによっても効率とフィーリングが変わります。</p>
+
+          <!-- スマホ用カードレイアウト (md未満) -->
+          <div class="grid grid-cols-1 gap-3 md:hidden">
+            <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+                <span class="font-bold text-white text-sm">① スプール側面</span>
+                <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-mono text-xs">軸方向（横から当てる）</span>
+              </div>
+              <div class="space-y-2 text-sm leading-relaxed">
+                <div>
+                  <span class="text-[11px] font-mono text-slate-400 block">特性・メリット</span>
+                  <span class="text-slate-200">面積を広く使いやすく、ギャップ調整による効き方の変化が素直</span>
+                </div>
+                <div class="pt-1.5 border-t border-slate-800/60">
+                  <span class="text-[11px] font-mono text-amber-400/90 block">設計上の注意点</span>
+                  <span class="text-slate-300">作用する半径位置（内周寄りか外周寄りか）でトルクが変わる</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+                <span class="font-bold text-white text-sm">② スプール内側（外周方向）</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-xs">径方向（内→外へ当てる）</span>
+              </div>
+              <div class="space-y-2 text-sm leading-relaxed">
+                <div>
+                  <span class="text-[11px] font-mono text-slate-400 block">特性・メリット</span>
+                  <span class="text-slate-200">周速が速い外周側を狙いやすく、初速〜中速域の制動に効きやすい</span>
+                </div>
+                <div class="pt-1.5 border-t border-slate-800/60">
+                  <span class="text-[11px] font-mono text-amber-400/90 block">設計上の注意点</span>
+                  <span class="text-slate-300">内径スペースの制約と、スプール重量・慣性への配慮が必要</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+                <span class="font-bold text-white text-sm">③ 最外周延長部（リム・スカート）</span>
+                <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono text-xs">径方向（最外周の内→外）</span>
+              </div>
+              <div class="space-y-2 text-sm leading-relaxed">
+                <div>
+                  <span class="text-[11px] font-mono text-slate-400 block">特性・メリット</span>
+                  <span class="text-slate-200">回転半径が最大のため<strong class="text-amber-300">制動トルク効率が最も高く</strong>、エッジ効果で立ち上がりがシャープ</span>
+                </div>
+                <div class="pt-1.5 border-t border-slate-800/60">
+                  <span class="text-[11px] font-mono text-amber-400/90 block">設計上の注意点</span>
+                  <span class="text-slate-300">延長部の剛性確保や、微小な振れ・クリアランス管理がシビア</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PC用テーブルレイアウト (md以上) -->
+          <div class="hidden md:block overflow-x-auto border border-slate-800 rounded-xl">
+            <table class="w-full text-left border-collapse text-sm">
               <thead>
-                <tr class="border-b border-slate-800 bg-slate-950/80 text-[11px] font-mono text-slate-400">
-                  <th class="py-3 px-3 sm:px-4 whitespace-nowrap">作用位置・向き</th>
-                  <th class="py-3 px-3 sm:px-4 whitespace-nowrap">磁束の向き</th>
-                  <th class="py-3 px-3 sm:px-4">特性・メリット</th>
-                  <th class="py-3 px-3 sm:px-4">設計上の注意点</th>
+                <tr class="border-b border-slate-800 bg-slate-950/80 text-xs font-mono text-slate-400">
+                  <th class="py-3.5 px-4 whitespace-nowrap">作用位置・向き</th>
+                  <th class="py-3.5 px-4 whitespace-nowrap">磁束の向き</th>
+                  <th class="py-3.5 px-4">特性・メリット</th>
+                  <th class="py-3.5 px-4">設計上の注意点</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-800/70 bg-slate-950/40">
                 <tr class="hover:bg-slate-850/60">
-                  <td class="py-3 px-3 sm:px-4 font-bold text-white whitespace-nowrap">① スプール側面</td>
-                  <td class="py-3 px-3 sm:px-4 text-cyan-300 font-mono text-xs whitespace-nowrap">軸方向（横から当てる）</td>
-                  <td class="py-3 px-3 sm:px-4 text-slate-300">面積を広く使いやすく、ギャップ調整による効き方の変化が素直</td>
-                  <td class="py-3 px-3 sm:px-4 text-slate-400">作用する半径位置（内周寄りか外周寄りか）でトルクが変わる</td>
+                  <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">① スプール側面</td>
+                  <td class="py-3.5 px-4 text-cyan-300 font-mono text-xs whitespace-nowrap">軸方向（横から当てる）</td>
+                  <td class="py-3.5 px-4 text-slate-300">面積を広く使いやすく、ギャップ調整による効き方の変化が素直</td>
+                  <td class="py-3.5 px-4 text-slate-400">作用する半径位置（内周寄りか外周寄りか）でトルクが変わる</td>
                 </tr>
                 <tr class="hover:bg-slate-850/60">
-                  <td class="py-3 px-3 sm:px-4 font-bold text-white whitespace-nowrap">② スプール内側（外周方向）</td>
-                  <td class="py-3 px-3 sm:px-4 text-emerald-300 font-mono text-xs whitespace-nowrap">径方向（内→外へ当てる）</td>
-                  <td class="py-3 px-3 sm:px-4 text-slate-300">周速が速い外周側を狙いやすく、初速〜中速域の制動に効きやすい</td>
-                  <td class="py-3 px-3 sm:px-4 text-slate-400">内径スペースの制約と、スプール重量・慣性への配慮が必要</td>
+                  <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">② スプール内側（外周方向）</td>
+                  <td class="py-3.5 px-4 text-emerald-300 font-mono text-xs whitespace-nowrap">径方向（内→外へ当てる）</td>
+                  <td class="py-3.5 px-4 text-slate-300">周速が速い外周側を狙いやすく、初速〜中速域の制動に効きやすい</td>
+                  <td class="py-3.5 px-4 text-slate-400">内径スペースの制約と、スプール重量・慣性への配慮が必要</td>
                 </tr>
                 <tr class="hover:bg-slate-850/60">
-                  <td class="py-3 px-3 sm:px-4 font-bold text-white whitespace-nowrap">③ 最外周延長部（リム・スカート）</td>
-                  <td class="py-3 px-3 sm:px-4 text-amber-300 font-mono text-xs whitespace-nowrap">径方向（最外周の内→外）</td>
-                  <td class="py-3 px-3 sm:px-4 text-slate-300">回転半径が最大のため<strong class="text-amber-300">制動トルク効率が最も高く</strong>、エッジ効果で立ち上がりがシャープ</td>
-                  <td class="py-3 px-3 sm:px-4 text-slate-400">延長部の剛性確保や、微小な振れ・クリアランス管理がシビア</td>
+                  <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">③ 最外周延長部（リム・スカート）</td>
+                  <td class="py-3.5 px-4 text-amber-300 font-mono text-xs whitespace-nowrap">径方向（最外周の内→外）</td>
+                  <td class="py-3.5 px-4 text-slate-300">回転半径が最大のため<strong class="text-amber-300">制動トルク効率が最も高く</strong>、エッジ効果で立ち上がりがシャープ</td>
+                  <td class="py-3.5 px-4 text-slate-400">延長部の剛性確保や、微小な振れ・クリアランス管理がシビア</td>
                 </tr>
               </tbody>
             </table>
@@ -636,47 +774,75 @@
         </div>
 
         <!-- 4. ブレーキ形状・構造方式ごとの特性まとめ -->
-        <div class="space-y-3">
-          <h3 class="text-sm sm:text-base font-bold text-violet-400 flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-violet-500/15 border border-violet-500/30 font-mono text-xs">4</span>
-            ブレーキ形状・構造方式ごとの特性まとめ
+        <div class="space-y-3.5">
+          <h3 class="text-base font-bold text-violet-400 flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-violet-500/20 border border-violet-500/40 font-mono text-xs flex items-center justify-center shrink-0">4</span>
+            <span>ブレーキ形状・構造方式ごとの特性まとめ</span>
           </h3>
-          <p class="text-xs text-slate-400">上記の要素を組み合わせた、代表的なマグネットブレーキの形状・構造ごとの特徴です。</p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-            <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-2">
-              <div class="font-bold text-cyan-300">A. サイドプレート固定マグネット＋スプール側面（シンプルマグネット式）</div>
-              <p class="text-slate-300 leading-relaxed"><strong class="text-slate-100">構造：</strong>サイドカップ側に並んだ磁石が、スプールのアルミ側面（または固定リング）に直接作用する構造。</p>
-              <p class="text-slate-300 leading-relaxed"><strong class="text-slate-100">特性：</strong>部品点数が少なく軽量化しやすい反面、回転数に応じた可変幅は磁石の配置（集中か均等か）やダイヤルでのギャップ調整に依存します。全周均等ならリニアで扱いやすく、集中配置なら初速重視の性格になります。</p>
+          <p class="text-sm text-slate-400 leading-relaxed">上記の要素を組み合わせた、代表的なマグネットブレーキの形状・構造ごとの特徴です。</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 text-sm">
+            <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+              <div class="font-bold text-cyan-300 pb-2 border-b border-slate-800/80 leading-snug">
+                A. サイドプレート固定マグネット＋スプール側面（シンプルマグネット式）
+              </div>
+              <div class="space-y-2 text-slate-300 leading-relaxed">
+                <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>サイドカップ側に並んだ磁石が、スプールのアルミ側面（または固定リング）に直接作用する構造。</p>
+                <p><span class="inline-block px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-mono text-xs mr-1.5">特性</span>部品点数が少なく軽量化しやすい反面、回転数に応じた可変幅は磁石の配置（集中か均等か）やダイヤルでのギャップ調整に依存します。全周均等ならリニアで扱いやすく、集中配置なら初速重視の性格になります。</p>
+              </div>
             </div>
-            <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-2">
-              <div class="font-bold text-emerald-300">B. 遠心可動マグネットアーム式（FTB / AURORA AIR 系）</div>
-              <p class="text-slate-300 leading-relaxed"><strong class="text-slate-100">構造：</strong>スプール側には磁性体リング（またはスプールリム自体）のみを置き、サイドカップ側の磁石ユニットが回転数（渦電流の引き寄せや遠心力）でスイング・傾斜する構造。</p>
-              <p class="text-slate-300 leading-relaxed"><strong class="text-slate-100">特性：</strong><strong class="text-white">スプール側に可動パーツを持たないためスプールを極限まで軽量化でき</strong>、超軽量ルアーの立ち上がりが非常に軽快です。少数配置や集中配置と組み合わせることで、低回転時の抜けの良さと高回転時のガバナー効果を両立します。</p>
+
+            <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+              <div class="font-bold text-emerald-300 pb-2 border-b border-slate-800/80 leading-snug">
+                B. 遠心可動マグネットアーム式（FTB / AURORA AIR 系）
+              </div>
+              <div class="space-y-2 text-slate-300 leading-relaxed">
+                <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>スプール側には磁性体リング（またはスプールリム自体）のみを置き、サイドカップ側の磁石ユニットが回転数（渦電流の引き寄せや遠心力）でスイング・傾斜する構造。</p>
+                <p><span class="inline-block px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-xs mr-1.5">特性</span><strong class="text-white">スプール側に可動パーツを持たないためスプールを極限まで軽量化でき</strong>、超軽量ルアーの立ち上がりが非常に軽快です。少数配置や集中配置と組み合わせることで、低回転時の抜けの良さと高回転時のガバナー効果を両立します。</p>
+              </div>
             </div>
-            <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-2">
-              <div class="font-bold text-amber-300">C. インダクトローター可動式（マグフォースZ / SV 系）</div>
-              <p class="text-slate-300 leading-relaxed"><strong class="text-slate-100">構造：</strong>サイドカップ側のリング状磁石（二重リングなど）の隙間に、スプール側の可動式インダクトローターが遠心力で飛び出して入り込む構造。</p>
-              <p class="text-slate-300 leading-relaxed"><strong class="text-slate-100">特性：</strong>ローターが磁界の「筒」の中に入るため<strong class="text-white">磁束の密度と効きが非常に強力で安定</strong>しています。ここでも磁石側の配列（全周均等か、極性配置や間隔の工夫があるか）と、ローターのストローク・スプリング設定の組み合わせで、遠投重視からトラブルレス重視まで幅広く味付けされます。</p>
+
+            <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+              <div class="font-bold text-amber-300 pb-2 border-b border-slate-800/80 leading-snug">
+                C. インダクトローター可動式（マグフォースZ / SV 系）
+              </div>
+              <div class="space-y-2 text-slate-300 leading-relaxed">
+                <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>サイドカップ側のリング状磁石（二重リングなど）の隙間に、スプール側の可動式インダクトローターが遠心力で飛び出して入り込む構造。</p>
+                <p><span class="inline-block px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono text-xs mr-1.5">特性</span>ローターが磁界の「筒」の中に入るため<strong class="text-white">磁束の密度と効きが非常に強力で安定</strong>しています。ここでも磁石側の配列（全周均等か、極性配置や間隔の工夫があるか）と、ローターのストローク・スプリング設定の組み合わせで、遠投重視からトラブルレス重視まで幅広く味付けされます。</p>
+              </div>
             </div>
-            <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-2">
-              <div class="font-bold text-pink-300">D. スプール最外周延長リム／特殊ローター式</div>
-              <p class="text-slate-300 leading-relaxed"><strong class="text-slate-100">構造：</strong>スプール外周端を延長したスカート部や段差部に対し、内側から外側へ向けて磁界を作用させる構造。</p>
-              <p class="text-slate-300 leading-relaxed"><strong class="text-slate-100">特性：</strong>最も回転半径が大きい位置で制動をかけるため、<strong class="text-white">小さな磁石や少ない磁束でも強いブレーキ力</strong>を生み出せます。立ち上がりの反応が鋭く、コンパクトな機構で高いピーク制動を得たい設計に向いています。</p>
+
+            <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+              <div class="font-bold text-pink-300 pb-2 border-b border-slate-800/80 leading-snug">
+                D. スプール最外周延長リム／特殊ローター式
+              </div>
+              <div class="space-y-2 text-slate-300 leading-relaxed">
+                <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>スプール外周端を延長したスカート部や段差部に対し、内側から外側へ向けて磁界を作用させる構造。</p>
+                <p><span class="inline-block px-1.5 py-0.5 rounded bg-pink-500/15 text-pink-300 font-mono text-xs mr-1.5">特性</span>最も回転半径が大きい位置で制動をかけるため、<strong class="text-white">小さな磁石や少ない磁束でも強いブレーキ力</strong>を生み出せます。立ち上がりの反応が鋭く、コンパクトな機構で高いピーク制動を得たい設計に向いています。</p>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- 5. 全体の結論 -->
-        <div class="bg-gradient-to-r from-amber-500/10 via-slate-950 to-cyan-500/10 border border-amber-500/30 rounded-xl p-4 sm:p-5 space-y-2.5">
-          <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-xs">5</span>
-            全体の結論：マグネットブレーキのフィーリングを決める3要素
+        <div class="bg-gradient-to-br from-amber-500/10 via-slate-950 to-cyan-500/10 border border-amber-500/35 rounded-xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-base font-bold text-white flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-amber-500/25 text-amber-300 font-mono text-xs flex items-center justify-center shrink-0">5</span>
+            <span>全体の結論：フィーリングを決める3要素</span>
           </h3>
-          <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
-            <li><strong class="text-amber-300">磁石の配置・極性：</strong>塊でピークを作るか、均等で滑らかにするか（および同極かN/S交互か）</li>
-            <li><strong class="text-emerald-300">作用する半径位置：</strong>回転中心からの距離による周速とトルク効率</li>
-            <li><strong class="text-cyan-300">可動機構の有無と設定：</strong>回転数に応じたエアギャップ変化と抜けの良さ</li>
-          </ol>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3 text-sm">
+            <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5 space-y-1">
+              <div class="font-bold text-amber-300">1. 磁石の配置・極性</div>
+              <p class="text-slate-300 leading-relaxed text-xs sm:text-sm">塊でピークを作るか、均等で滑らかにするか（および同極かN/S交互か）</p>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5 space-y-1">
+              <div class="font-bold text-emerald-300">2. 作用する半径位置</div>
+              <p class="text-slate-300 leading-relaxed text-xs sm:text-sm">回転中心からの距離による周速とトルク効率</p>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5 space-y-1">
+              <div class="font-bold text-cyan-300">3. 可動機構の有無と設定</div>
+              <p class="text-slate-300 leading-relaxed text-xs sm:text-sm">回転数に応じたエアギャップ変化と抜けの良さ</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
