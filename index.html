@@ -3577,6 +3577,57 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
         updateBaitModelDropdown();
       });
 
+      // BodyType / BrakeType チップクリック
+      document.addEventListener('click', (e) => {
+        const chip = e.target.closest('.type-filter-chip');
+        if (!chip) return;
+        const selectId = chip.getAttribute('data-type-filter');
+        const val = chip.getAttribute('data-filter-value') ?? 'ALL';
+        const targetSelect = document.getElementById(selectId);
+        if (!targetSelect) return;
+
+        targetSelect.value = val;
+        selectedBaitId = '';
+        updateBaitModelDropdown();
+
+        const containerId =
+          selectId === 'bait-body-filter'
+            ? 'bait-body-filter-chips'
+            : 'bait-brake-filter-chips';
+        const container = document.getElementById(containerId);
+        if (container) {
+          container.querySelectorAll('.type-filter-chip').forEach((btn) => {
+            const active = btn.getAttribute('data-filter-value') === val;
+            btn.className = `type-filter-chip px-2.5 py-1 rounded-lg text-xs font-mono border transition-all ${
+              active
+                ? 'bg-cyan-500/20 border-cyan-400 text-cyan-300 font-semibold'
+                : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
+            }`;
+          });
+        }
+      });
+
+      // ベイトリール検索フィルタ
+      document.getElementById('bait-brand-select').addEventListener('change', () => {
+        selectedBaitId = '';
+        updateBaitModelDropdown();
+      });
+      document.getElementById('bait-model-select').addEventListener('change', (e) => {
+        selectedBaitId = e.target.value;
+        updateBaitModelDropdown();
+      });
+      document.getElementById('bait-keyword').addEventListener('input', () => {
+        updateBaitModelDropdown();
+      });
+      document.getElementById('bait-body-filter')?.addEventListener('change', () => {
+        selectedBaitId = '';
+        updateBaitModelDropdown();
+      });
+      document.getElementById('bait-brake-filter')?.addEventListener('change', () => {
+        selectedBaitId = '';
+        updateBaitModelDropdown();
+      });
+
       // フィルタ解除
       document.getElementById('bait-reset-filter').addEventListener('click', () => {
         document.getElementById('bait-brand-select').value = 'ALL';
