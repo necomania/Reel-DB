@@ -44,20 +44,6 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* スマホではスクロール中、ナビゲーションタブだけを固定表示 */
-    @media (max-width: 639px) {
-      #site-header.mobile-tabs-only > div > div {
-        padding-top: 0;
-        padding-bottom: 0;
-        gap: 0;
-      }
-      #site-header.mobile-tabs-only > div > div > :not(#main-tabs-wrapper) {
-        display: none !important;
-      }
-      #main-tabs-wrapper {
-        padding-top: 0;
-      }
-    }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
@@ -116,7 +102,7 @@
   </div>
 
   <!-- ヘッダー -->
-  <header id="site-header" class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+  <header id="site-header" class="relative z-20 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
       <div class="flex flex-col py-3 sm:py-3.5 gap-2.5">
         <!-- 1行目: ロゴ & タイトル -->
@@ -213,6 +199,13 @@
           </div>
         </div>
 
+      </div>
+    </div>
+  </header>
+
+  <!-- タブをヘッダーから独立。スマホでは元の位置までスクロールした後、自然に上端へ固定 -->
+  <div class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 sm:static sm:bg-transparent sm:backdrop-blur-none sm:border-0">
+    <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
       <!-- ナビゲーションタブ（ラッパー・左右スクロールボタン・フェードオーバーレイ） -->
       <div id="main-tabs-wrapper" class="relative -mb-px flex items-center">
         <!-- 左フェードオーバーレイ -->
@@ -265,7 +258,7 @@
         </button>
       </div>
     </div>
-  </header>
+  </div>
 
   <!-- メインコンテンツ領域（スマホ時も横幅を広く確保） -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-2 sm:px-6 lg:px-8 py-4 sm:py-6">
@@ -3017,28 +3010,8 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
     }
 
 function initMobileHeaderCollapse() {
-  const header = document.getElementById('site-header');
-  if (!header) return;
-
-  const mobileQuery = window.matchMedia('(max-width: 639px)');
-  const updateHeader = () => {
-    // PC表示では従来どおりヘッダー全体を表示する。
-    if (!mobileQuery.matches) {
-      header.classList.remove('mobile-tabs-only');
-      return;
-    }
-    // ページ先頭付近では案内・各種ボタンも表示し、下へ進んだらタブだけにする。
-    header.classList.toggle('mobile-tabs-only', window.scrollY > 80);
-  };
-
-  window.addEventListener('scroll', updateHeader, { passive: true });
-  window.addEventListener('resize', updateHeader, { passive: true });
-  if (mobileQuery.addEventListener) {
-    mobileQuery.addEventListener('change', updateHeader);
-  } else {
-    mobileQuery.addListener(updateHeader);
-  }
-  updateHeader();
+  // タブを独立したCSS sticky要素にしたため、スクロール方向による
+  // ヘッダーの表示切替は不要。高さの変化による画面の跳ねを防ぐ。
 }
 
 function initTabScrollControls() {
