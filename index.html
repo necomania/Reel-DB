@@ -610,7 +610,26 @@
             <span id="oil-product-count-mobile" class="text-xs text-slate-400">※グループ分類順・メーカー別整理</span>
           </div>
 
-         <!-- スマホ用カードレイアウト：DATA(オイル)から動的生成 -->
+          <!-- スマホ用並び替えパネル：PC版と同じソート状態を共有 -->
+          <div id="oil-mobile-sort" class="md:hidden rounded-xl border border-slate-700/80 bg-slate-950/80 p-3 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono font-bold tracking-wider text-slate-400">SORT PRODUCTS</span>
+              <span id="oil-mobile-sort-status" class="text-[11px] text-amber-300 font-mono">標準（分類順）</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" class="oil-mobile-sort-btn rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors" data-sort-col="-1">標準（分類順）</button>
+              <button type="button" class="oil-mobile-sort-btn rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors" data-sort-col="2">製品容量</button>
+              <button type="button" class="oil-mobile-sort-btn rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors" data-sort-col="3">1ml参考価格</button>
+              <button type="button" class="oil-mobile-sort-btn rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors" data-sort-col="4">適合重量帯</button>
+              <button type="button" class="oil-mobile-sort-btn rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors col-span-2" data-sort-col="5">ソルト耐性</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2 border-t border-slate-800 pt-3">
+              <button type="button" id="oil-mobile-sort-asc" class="oil-mobile-direction-btn rounded-lg border px-3 py-2.5 text-sm font-bold transition-colors">↑ 昇順</button>
+              <button type="button" id="oil-mobile-sort-desc" class="oil-mobile-direction-btn rounded-lg border px-3 py-2.5 text-sm font-bold transition-colors">↓ 降順</button>
+            </div>
+          </div>
+
+          <!-- スマホ用カードレイアウト：DATA(オイル)から動的生成 -->
           <div id="oil-product-cards" class="grid grid-cols-1 gap-3 md:hidden">
             <p class="text-sm text-slate-400">オイル製品データを読み込んでいます…</p>
           </div>
@@ -3486,7 +3505,7 @@ function initEventListeners() {
       if (count) count.textContent = countText;
       if (mobileCount) mobileCount.textContent = countText;
       if (!oilProducts.length) {
-        const message = 'オイル製品データがありません。DATA(オイル)シートのA6:K以降を確認してください。';
+        const message = 'オイル製品データがありません。DATA(オイル)シートのB6:L以降を確認してください。';
         if (cards) cards.innerHTML = `<p class="text-sm text-slate-400">${message}</p>`;
         if (tbody) tbody.innerHTML = `<tr><td colspan="9" class="py-6 px-3 text-center text-slate-500">${message}</td></tr>`;
         return;
@@ -3534,9 +3553,39 @@ function initEventListeners() {
         const indicator = button.querySelector('.oil-sort-indicator');
         if (indicator) indicator.textContent = active ? (oilSortDirection === 'asc' ? '↑' : '↓') : '↕';
       });
+      updateOilMobileSortUI();
     }
 
-    // オイル製品一覧：容量・価格・適合重量帯・ソルト耐性の昇順／降順
+    // スマホ用ソートUIを現在の共通ソート状態に同期
+    function updateOilMobileSortUI() {
+      const labels = { '-1': '標準（分類順）', '2': '製品容量', '3': '1ml参考価格', '4': '適合重量帯', '5': 'ソルト耐性' };
+      const status = document.getElementById('oil-mobile-sort-status');
+      if (status) {
+        status.textContent = `${labels[String(oilSortColumn)] || '標準（分類順）'}${oilSortColumn < 0 ? '' : (oilSortDirection === 'asc' ? ' ／ 昇順' : ' ／ 降順')}`;
+      }
+
+      document.querySelectorAll('#oil-mobile-sort .oil-mobile-sort-btn').forEach(button => {
+        const active = Number(button.dataset.sortCol) === oilSortColumn;
+        button.className = `oil-mobile-sort-btn rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors ${active
+          ? 'bg-amber-500/15 border-amber-400/70 text-amber-200 shadow-sm'
+          : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500 hover:text-white'}`;
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      ['asc', 'desc'].forEach(direction => {
+        const button = document.getElementById(`oil-mobile-sort-${direction}`);
+        if (!button) return;
+        const active = oilSortColumn >= 0 && oilSortDirection === direction;
+        button.className = `oil-mobile-direction-btn rounded-lg border px-3 py-2.5 text-sm font-bold transition-colors ${active
+          ? 'bg-cyan-500/15 border-cyan-400/70 text-cyan-200'
+          : 'bg-slate-900 border-slate-700 text-slate-400 hover:border-slate-500 hover:text-white'}`;
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        button.disabled = oilSortColumn < 0;
+        button.classList.toggle('opacity-40', oilSortColumn < 0);
+      });
+    }
+
+    // オイル製品一覧：PC・スマホ共通のソート状態を更新
     function initOilProductSorting() {
       document.querySelectorAll('#tab-oil-story .oil-sort-btn').forEach(button => {
         button.addEventListener('click', () => {
@@ -3546,6 +3595,35 @@ function initEventListeners() {
           renderOilProducts();
         });
       });
+
+      document.querySelectorAll('#oil-mobile-sort .oil-mobile-sort-btn').forEach(button => {
+        button.addEventListener('click', () => {
+          const col = Number(button.dataset.sortCol);
+          if (col < 0) {
+            oilSortColumn = -1;
+            oilSortDirection = 'asc';
+          } else {
+            if (oilSortColumn !== col) oilSortDirection = 'asc';
+            oilSortColumn = col;
+          }
+          renderOilProducts();
+        });
+      });
+
+      const ascButton = document.getElementById('oil-mobile-sort-asc');
+      const descButton = document.getElementById('oil-mobile-sort-desc');
+      if (ascButton) ascButton.addEventListener('click', () => {
+        if (oilSortColumn < 0) return;
+        oilSortDirection = 'asc';
+        renderOilProducts();
+      });
+      if (descButton) descButton.addEventListener('click', () => {
+        if (oilSortColumn < 0) return;
+        oilSortDirection = 'desc';
+        renderOilProducts();
+      });
+
+      updateOilMobileSortUI();
     }
 
     /**
