@@ -3834,89 +3834,142 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
     }
 
 function initTabScrollControls() {
-      const nav = document.getElementById('main-tabs-nav');
-      const leftBtn = document.getElementById('tab-scroll-left-btn');
-      const rightBtn = document.getElementById('tab-scroll-right-btn');
-      const leftFade = document.getElementById('tab-fade-left');
-      const rightFade = document.getElementById('tab-fade-right');
 
-      if (!nav || !leftBtn || !rightBtn) return;
+const nav = document.getElementById('main-tabs-nav');
 
-      const setControlVisible = (el, visible, isFlex = false) => {
-        if (!el) return;
-        if (visible) {
-          el.classList.remove('hidden');
-          if (isFlex) el.classList.add('flex');
-          requestAnimationFrame(() => {
-            el.classList.remove('opacity-0');
-            el.classList.add('opacity-100');
-          });
-        } else {
-          el.classList.remove('opacity-100');
-          el.classList.add('opacity-0');
-          el.classList.add('hidden');
-          if (isFlex) el.classList.remove('flex');
-        }
-      };
+const leftBtn = document.getElementById('tab-scroll-left-btn');
 
-      const updateControls = () => {
-        const maxScrollLeft = nav.scrollWidth - nav.clientWidth;
-        const hasOverflow = maxScrollLeft > 4;
+const rightBtn = document.getElementById('tab-scroll-right-btn');
 
-        if (!hasOverflow) {
-          setControlVisible(leftBtn, false, true);
-          setControlVisible(rightBtn, false, true);
-          setControlVisible(leftFade, false, false);
-          setControlVisible(rightFade, false, false);
-          return;
-        }
+const leftFade = document.getElementById('tab-fade-left');
 
-        const canScrollLeft = nav.scrollLeft > 4;
-        const canScrollRight = nav.scrollLeft < maxScrollLeft - 4;
+const rightFade = document.getElementById('tab-fade-right');
 
-        setControlVisible(leftBtn, canScrollLeft, true);
-        setControlVisible(leftFade, canScrollLeft, false);
-        setControlVisible(rightBtn, canScrollRight, true);
-        setControlVisible(rightFade, canScrollRight, false);
-      };
 
-      window.updateTabScrollControls = updateControls;
 
-      leftBtn.addEventListener('click', () => {
-        const step = Math.max(160, Math.round(nav.clientWidth * 0.6));
-        nav.scrollBy({ left: -step, behavior: 'smooth' });
-      });
+if (!nav || !leftBtn || !rightBtn) return;
 
-      rightBtn.addEventListener('click', () => {
-        const step = Math.max(160, Math.round(nav.clientWidth * 0.6));
-        nav.scrollBy({ left: step, behavior: 'smooth' });
-      });
 
-      // カーソルを合わせた状態でマウスホイールを動かしたときに横スクロールへ変換
-      nav.addEventListener('wheel', (e) => {
-        const maxScrollLeft = nav.scrollWidth - nav.clientWidth;
-        if (maxScrollLeft <= 4) return;
 
-        // 縦方向のホイール操作（deltaY）の方が大きい場合のみ横スクロールに変換
-        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-          e.preventDefault();
-          nav.scrollBy({
-            left: e.deltaY,
-            behavior: 'auto'
-          });
-        }
-      }, { passive: false });
+const setControlVisible = (el, visible, isFlex = false) => {
 
-      nav.addEventListener('scroll', updateControls, { passive: true });
-      window.addEventListener('resize', updateControls, { passive: true });
+if (!el) return;
 
-      if (typeof ResizeObserver !== 'undefined') {
-        const ro = new ResizeObserver(updateControls);
-        ro.observe(nav);
-      }
+if (visible) {
 
-      setTimeout(updateControls, 60);
-    }
+el.classList.remove('hidden');
+
+if (isFlex) el.classList.add('flex');
+
+requestAnimationFrame(() => {
+
+el.classList.remove('opacity-0');
+
+el.classList.add('opacity-100');
+
+});
+
+} else {
+
+el.classList.remove('opacity-100');
+
+el.classList.add('opacity-0');
+
+el.classList.add('hidden');
+
+if (isFlex) el.classList.remove('flex');
+
+}
+
+};
+
+
+
+const updateControls = () => {
+
+const maxScrollLeft = nav.scrollWidth - nav.clientWidth;
+
+const hasOverflow = maxScrollLeft > 4;
+
+
+
+if (!hasOverflow) {
+
+setControlVisible(leftBtn, false, true);
+
+setControlVisible(rightBtn, false, true);
+
+setControlVisible(leftFade, false, false);
+
+setControlVisible(rightFade, false, false);
+
+return;
+
+}
+
+
+
+const canScrollLeft = nav.scrollLeft > 4;
+
+const canScrollRight = nav.scrollLeft < maxScrollLeft - 4;
+
+
+
+setControlVisible(leftBtn, canScrollLeft, true);
+
+setControlVisible(leftFade, canScrollLeft, false);
+
+setControlVisible(rightBtn, canScrollRight, true);
+
+setControlVisible(rightFade, canScrollRight, false);
+
+};
+
+
+
+window.updateTabScrollControls = updateControls;
+
+
+
+leftBtn.addEventListener('click', () => {
+
+const step = Math.max(160, Math.round(nav.clientWidth * 0.6));
+
+nav.scrollBy({ left: -step, behavior: 'smooth' });
+
+});
+
+
+
+rightBtn.addEventListener('click', () => {
+
+const step = Math.max(160, Math.round(nav.clientWidth * 0.6));
+
+nav.scrollBy({ left: step, behavior: 'smooth' });
+
+});
+
+
+
+nav.addEventListener('scroll', updateControls, { passive: true });
+
+window.addEventListener('resize', updateControls, { passive: true });
+
+
+
+if (typeof ResizeObserver !== 'undefined') {
+
+const ro = new ResizeObserver(updateControls);
+
+ro.observe(nav);
+
+}
+
+
+
+setTimeout(updateControls, 60);
+
+}
     function initEventListeners() {
       // タブ切り替え
       document.querySelectorAll('.tab-btn').forEach(btn => {
