@@ -211,7 +211,7 @@
         <!-- 左フェードオーバーレイ -->
         <div id="tab-fade-left" class="pointer-events-none hidden opacity-0 transition-opacity duration-200 absolute left-0 top-0 bottom-0 w-10 sm:w-14 bg-gradient-to-r from-slate-900 via-slate-900/80 to-transparent z-10"></div>
         <!-- 左スクロールボタン -->
-        <button type="button" id="tab-scroll-left-btn" aria-label="左のタブへスクロール" class="hidden opacity-0 transition-opacity duration-200 items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800/95 hover:bg-slate-700 border border-slate-600/80 text-cyan-300 shadow-lg backdrop-blur-sm absolute left-1 top-1/2 -translate-y-1/2 z-20 cursor-pointer">
+        <button type="button" id="tab-scroll-left-btn" aria-label="左のタブへスクロール" class="hidden sm:flex opacity-100 transition-opacity duration-200 items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800/95 hover:bg-slate-700 border border-slate-600/80 text-cyan-300 shadow-lg backdrop-blur-sm absolute left-1 top-1/2 -translate-y-1/2 z-20 cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/></svg>
         </button>
 
@@ -253,7 +253,7 @@
         <!-- 右フェードオーバーレイ -->
         <div id="tab-fade-right" class="pointer-events-none hidden opacity-0 transition-opacity duration-200 absolute right-0 top-0 bottom-0 w-10 sm:w-14 bg-gradient-to-l from-slate-900 via-slate-900/80 to-transparent z-10"></div>
         <!-- 右スクロールボタン -->
-        <button type="button" id="tab-scroll-right-btn" aria-label="右のタブへスクロール" class="hidden opacity-0 transition-opacity duration-200 items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800/95 hover:bg-slate-700 border border-slate-600/80 text-cyan-300 shadow-lg backdrop-blur-sm absolute right-1 top-1/2 -translate-y-1/2 z-20 cursor-pointer">
+        <button type="button" id="tab-scroll-right-btn" aria-label="右のタブへスクロール" class="hidden sm:flex opacity-100 transition-opacity duration-200 items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800/95 hover:bg-slate-700 border border-slate-600/80 text-cyan-300 shadow-lg backdrop-blur-sm absolute right-1 top-1/2 -translate-y-1/2 z-20 cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
@@ -3834,143 +3834,79 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
     }
 
 function initTabScrollControls() {
+  const nav = document.getElementById('main-tabs-nav');
+  const leftBtn = document.getElementById('tab-scroll-left-btn');
+  const rightBtn = document.getElementById('tab-scroll-right-btn');
+  const leftFade = document.getElementById('tab-fade-left');
+  const rightFade = document.getElementById('tab-fade-right');
 
-const nav = document.getElementById('main-tabs-nav');
+  if (!nav || !leftBtn || !rightBtn) return;
 
-const leftBtn = document.getElementById('tab-scroll-left-btn');
+  // PC幅では矢印を常時表示し、端では該当方向を操作不可にする。
+  const updateControls = () => {
+    const maxScrollLeft = Math.max(0, nav.scrollWidth - nav.clientWidth);
+    const hasOverflow = maxScrollLeft > 4;
+    const canScrollLeft = hasOverflow && nav.scrollLeft > 4;
+    const canScrollRight = hasOverflow && nav.scrollLeft < maxScrollLeft - 4;
 
-const rightBtn = document.getElementById('tab-scroll-right-btn');
+    leftBtn.disabled = !canScrollLeft;
+    rightBtn.disabled = !canScrollRight;
 
-const leftFade = document.getElementById('tab-fade-left');
+    [[leftBtn, canScrollLeft], [rightBtn, canScrollRight]].forEach(([btn, enabled]) => {
+      btn.classList.toggle('opacity-40', !enabled);
+      btn.classList.toggle('opacity-100', enabled);
+      btn.classList.toggle('cursor-not-allowed', !enabled);
+      btn.classList.toggle('cursor-pointer', enabled);
+      btn.setAttribute('aria-disabled', String(!enabled));
+    });
 
-const rightFade = document.getElementById('tab-fade-right');
+    const desktop = window.matchMedia('(min-width: 640px)').matches;
+    const setFade = (el, visible) => {
+      if (!el) return;
+      el.classList.toggle('hidden', !(desktop && visible));
+      el.classList.toggle('opacity-100', desktop && visible);
+      el.classList.toggle('opacity-0', !(desktop && visible));
+    };
+    setFade(leftFade, canScrollLeft);
+    setFade(rightFade, canScrollRight);
+  };
 
+  window.updateTabScrollControls = updateControls;
 
+  leftBtn.addEventListener('click', () => {
+    if (leftBtn.disabled) return;
+    const step = Math.max(160, Math.round(nav.clientWidth * 0.6));
+    nav.scrollBy({ left: -step, behavior: 'smooth' });
+  });
 
-if (!nav || !leftBtn || !rightBtn) return;
+  rightBtn.addEventListener('click', () => {
+    if (rightBtn.disabled) return;
+    const step = Math.max(160, Math.round(nav.clientWidth * 0.6));
+    nav.scrollBy({ left: step, behavior: 'smooth' });
+  });
 
+  // PCではタブ上でホイールを回すと、タブ列が横にスライドする。
+  nav.addEventListener('wheel', (event) => {
+    if (!window.matchMedia('(min-width: 640px)').matches) return;
+    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY)
+      ? event.deltaX
+      : event.deltaY;
+    if (delta === 0) return;
+    event.preventDefault();
+    nav.scrollBy({ left: delta, behavior: 'auto' });
+  }, { passive: false });
 
+  nav.addEventListener('scroll', updateControls, { passive: true });
+  window.addEventListener('resize', updateControls, { passive: true });
 
-const setControlVisible = (el, visible, isFlex = false) => {
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(updateControls);
+    ro.observe(nav);
+  }
 
-if (!el) return;
-
-if (visible) {
-
-el.classList.remove('hidden');
-
-if (isFlex) el.classList.add('flex');
-
-requestAnimationFrame(() => {
-
-el.classList.remove('opacity-0');
-
-el.classList.add('opacity-100');
-
-});
-
-} else {
-
-el.classList.remove('opacity-100');
-
-el.classList.add('opacity-0');
-
-el.classList.add('hidden');
-
-if (isFlex) el.classList.remove('flex');
-
+  setTimeout(updateControls, 60);
 }
-
-};
-
-
-
-const updateControls = () => {
-
-const maxScrollLeft = nav.scrollWidth - nav.clientWidth;
-
-const hasOverflow = maxScrollLeft > 4;
-
-
-
-if (!hasOverflow) {
-
-setControlVisible(leftBtn, false, true);
-
-setControlVisible(rightBtn, false, true);
-
-setControlVisible(leftFade, false, false);
-
-setControlVisible(rightFade, false, false);
-
-return;
-
-}
-
-
-
-const canScrollLeft = nav.scrollLeft > 4;
-
-const canScrollRight = nav.scrollLeft < maxScrollLeft - 4;
-
-
-
-setControlVisible(leftBtn, canScrollLeft, true);
-
-setControlVisible(leftFade, canScrollLeft, false);
-
-setControlVisible(rightBtn, canScrollRight, true);
-
-setControlVisible(rightFade, canScrollRight, false);
-
-};
-
-
-
-window.updateTabScrollControls = updateControls;
-
-
-
-leftBtn.addEventListener('click', () => {
-
-const step = Math.max(160, Math.round(nav.clientWidth * 0.6));
-
-nav.scrollBy({ left: -step, behavior: 'smooth' });
-
-});
-
-
-
-rightBtn.addEventListener('click', () => {
-
-const step = Math.max(160, Math.round(nav.clientWidth * 0.6));
-
-nav.scrollBy({ left: step, behavior: 'smooth' });
-
-});
-
-
-
-nav.addEventListener('scroll', updateControls, { passive: true });
-
-window.addEventListener('resize', updateControls, { passive: true });
-
-
-
-if (typeof ResizeObserver !== 'undefined') {
-
-const ro = new ResizeObserver(updateControls);
-
-ro.observe(nav);
-
-}
-
-
-
-setTimeout(updateControls, 60);
-
-}
-    function initEventListeners() {
+function initEventListeners() {
       // タブ切り替え
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
