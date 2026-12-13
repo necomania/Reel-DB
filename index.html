@@ -38,9 +38,26 @@
     ::-webkit-scrollbar-track { background: #0f172a; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    /* スマホブラウザによるページ内テキストの自動拡大を防ぎ、元の表示感を維持 */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* スマホではスクロール中、ナビゲーションタブだけを固定表示 */
+    @media (max-width: 639px) {
+      #site-header.mobile-tabs-only > div > div {
+        padding-top: 0;
+        padding-bottom: 0;
+        gap: 0;
+      }
+      #site-header.mobile-tabs-only > div > div > :not(#main-tabs-wrapper) {
+        display: none !important;
+      }
+      #main-tabs-wrapper {
+        padding-top: 0;
+      }
+    }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
@@ -99,7 +116,7 @@
   </div>
 
   <!-- ヘッダー -->
-  <header class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+  <header id="site-header" class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
       <div class="flex flex-col py-3 sm:py-3.5 gap-2.5">
         <!-- 1行目: ロゴ & タイトル -->
@@ -2999,6 +3016,31 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
       }
     }
 
+function initMobileHeaderCollapse() {
+  const header = document.getElementById('site-header');
+  if (!header) return;
+
+  const mobileQuery = window.matchMedia('(max-width: 639px)');
+  const updateHeader = () => {
+    // PC表示では従来どおりヘッダー全体を表示する。
+    if (!mobileQuery.matches) {
+      header.classList.remove('mobile-tabs-only');
+      return;
+    }
+    // ページ先頭付近では案内・各種ボタンも表示し、下へ進んだらタブだけにする。
+    header.classList.toggle('mobile-tabs-only', window.scrollY > 80);
+  };
+
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  window.addEventListener('resize', updateHeader, { passive: true });
+  if (mobileQuery.addEventListener) {
+    mobileQuery.addEventListener('change', updateHeader);
+  } else {
+    mobileQuery.addListener(updateHeader);
+  }
+  updateHeader();
+}
+
 function initTabScrollControls() {
   const nav = document.getElementById('main-tabs-nav');
   const leftBtn = document.getElementById('tab-scroll-left-btn');
@@ -3476,20 +3518,52 @@ function initEventListeners() {
     function oilSortedProducts() {
       const items = [...oilProducts];
       if (oilSortColumn < 0) return items;
+
       const numeric = value => {
         const match = String(value ?? '').replace(/,/g, '').match(/[0-9]+(?:\.[0-9]+)?/);
         return match ? Number(match[0]) : Number.POSITIVE_INFINITY;
       };
+      // 重量欄は「0.5g」などの表記から数値を取得。未入力は null として扱う。
+      const weightNumber = value => {
+        const match = String(value ?? '').replace(/,/g, '').match(/[0-9]+(?:\.[0-9]+)?/);
+        return match ? Number(match[0]) : null;
+      };
       const getValue = item => {
         if (oilSortColumn === 2) return numeric(item.capacity);
         if (oilSortColumn === 3) return numeric(item.price);
-        if (oilSortColumn === 4) return numeric(item.weightMin);
         if (oilSortColumn === 5) return ({ '◎': 3, '○': 2, '△': 1, '×': 0 })[String(item.salt || '').match(/[◎○△×]/)?.[0] || ''] ?? -1;
         return '';
       };
+
       items.sort((a, b) => {
+        // 適合重量帯：最小重量を主キー、最大重量を副キーとして比較する。
+        if (oilSortColumn === 4) {
+          const aMin = weightNumber(a.weightMin);
+          const bMin = weightNumber(b.weightMin);
+          const aMax = weightNumber(a.weightMax);
+          const bMax = weightNumber(b.weightMax);
+          const direction = oilSortDirection === 'desc' ? -1 : 1;
+
+          // 最小重量が未設定の製品は、昇順・降順にかかわらず最後にする。
+          if (aMin === null && bMin !== null) return 1;
+          if (aMin !== null && bMin === null) return -1;
+          if (aMin !== null && bMin !== null && aMin !== bMin) {
+            return (aMin - bMin) * direction;
+          }
+
+          // 最小重量が同じ場合は最大重量で比較。未設定は最後にする。
+          if (aMax === null && bMax !== null) return 1;
+          if (aMax !== null && bMax === null) return -1;
+          if (aMax !== null && bMax !== null && aMax !== bMax) {
+            return (aMax - bMax) * direction;
+          }
+          return 0;
+        }
+
         const av = getValue(a), bv = getValue(b);
-        let result = typeof av === 'number' && typeof bv === 'number' ? av - bv : String(av).localeCompare(String(bv), 'ja');
+        let result = typeof av === 'number' && typeof bv === 'number'
+          ? av - bv
+          : String(av).localeCompare(String(bv), 'ja');
         if (oilSortDirection === 'desc') result *= -1;
         return result;
       });
@@ -3633,6 +3707,7 @@ function initEventListeners() {
     document.addEventListener('DOMContentLoaded', async () => {
       loadDatabase();
       initEventListeners();
+      initMobileHeaderCollapse();
       initTabScrollControls();
       initBearingLookup();
       initOilProductSorting();
