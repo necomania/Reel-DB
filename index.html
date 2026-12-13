@@ -3833,7 +3833,7 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
       }
     }
 
-    function initTabScrollControls() {
+function initTabScrollControls() {
       const nav = document.getElementById('main-tabs-nav');
       const leftBtn = document.getElementById('tab-scroll-left-btn');
       const rightBtn = document.getElementById('tab-scroll-right-btn');
@@ -3892,6 +3892,21 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
         nav.scrollBy({ left: step, behavior: 'smooth' });
       });
 
+      // カーソルを合わせた状態でマウスホイールを動かしたときに横スクロールへ変換
+      nav.addEventListener('wheel', (e) => {
+        const maxScrollLeft = nav.scrollWidth - nav.clientWidth;
+        if (maxScrollLeft <= 4) return;
+
+        // 縦方向のホイール操作（deltaY）の方が大きい場合のみ横スクロールに変換
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          nav.scrollBy({
+            left: e.deltaY,
+            behavior: 'auto'
+          });
+        }
+      }, { passive: false });
+
       nav.addEventListener('scroll', updateControls, { passive: true });
       window.addEventListener('resize', updateControls, { passive: true });
 
@@ -3902,7 +3917,6 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
 
       setTimeout(updateControls, 60);
     }
-
     function initEventListeners() {
       // タブ切り替え
       document.querySelectorAll('.tab-btn').forEach(btn => {
