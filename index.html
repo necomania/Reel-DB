@@ -1405,12 +1405,24 @@
 
   <!-- フッター -->
   <footer class="border-t border-slate-800/80 bg-slate-950 py-5 mt-8">
-    <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p>CDM Reel Journal｜中華リールスペックとベアリングとあれこれ。 &mdash; Private Google Sheets Sync &amp; Bearing Cross-Reference</p>
-      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-3 font-mono">
-        <span>LocalStorage Cached &bull; Zero Public Sheet Exposure</span>
-        <span class="text-slate-700">|</span>
-        <span class="text-slate-300 font-semibold">Created by necomania</span>
+    <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 flex flex-col items-center gap-3 text-center">
+      <!-- サイト名・説明：スマホでは縦、PCでは横一列 -->
+      <div class="flex flex-col items-center gap-1 lg:flex-row lg:flex-nowrap lg:items-baseline lg:justify-center lg:gap-2">
+        <span class="text-sm font-semibold text-slate-300 whitespace-nowrap">CDM Reel Journal</span>
+        <span class="text-xs text-slate-400 lg:whitespace-nowrap">中華リールスペックとベアリングとあれこれ。 &mdash; Private Google Sheets Sync &amp; Bearing Cross-Reference</span>
+      </div>
+
+      <!-- システム情報・制作者表記：スマホでは縦、PCでは横一列 -->
+      <div class="flex flex-col items-center gap-1 text-xs font-mono sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-3 sm:gap-y-1">
+        <span>LocalStorage Cached</span>
+        <span>Zero Public Sheet Exposure</span>
+        <span class="text-slate-300 font-semibold font-sans">Created by necomania</span>
+      </div>
+
+      <div class="w-full border-t border-slate-800/80 pt-3">
+        <p class="text-[11px] text-slate-500">
+          &copy; 2026 necomania / necomaniaFactory All Rights Reserved.
+        </p>
       </div>
     </div>
   </footer>
