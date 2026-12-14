@@ -3564,8 +3564,8 @@ function initEventListeners() {
       const tbody = document.getElementById('oil-product-tbody');
       const count = document.getElementById('oil-product-count');
       const mobileCount = document.getElementById('oil-product-count-mobile');
-      const countText = `※グループ分類順・メーカー別整理｜取得数：${oilProducts.length}製品｜価格などの情報は、2026/12/14 時点`;
-      const mobileCountText = `※グループ分類順・メーカー別整理\n取得数：${oilProducts.length}製品\n価格などの情報は、2026/12/14 時点`;
+      const countText = `※グループ分類順・メーカー別整理｜取得数：${oilProducts.length}製品｜価格などの情報は、2026年12月14日時点`;
+      const mobileCountText = `※グループ分類順・メーカー別整理\n取得数：${oilProducts.length}製品\n価格などの情報は、2026年12月14日時点`;
       const items = oilSortedProducts();
       if (count) count.textContent = countText;
       if (mobileCount) mobileCount.textContent = mobileCountText;
@@ -3657,8 +3657,18 @@ function initEventListeners() {
       document.querySelectorAll('#tab-oil-story .oil-sort-btn').forEach(button => {
         button.addEventListener('click', () => {
           const col = Number(button.dataset.sortCol);
-          oilSortDirection = oilSortColumn === col && oilSortDirection === 'asc' ? 'desc' : 'asc';
-          oilSortColumn = col;
+          if (oilSortColumn !== col) {
+            // 別の列を押した場合は、その列の昇順から開始
+            oilSortColumn = col;
+            oilSortDirection = 'asc';
+          } else if (oilSortDirection === 'asc') {
+            // 同じ列をもう一度押すと降順
+            oilSortDirection = 'desc';
+          } else {
+            // 同じ列を3回目に押すとソート解除（元の分類順）
+            oilSortColumn = -1;
+            oilSortDirection = 'asc';
+          }
           renderOilProducts();
         });
       });
