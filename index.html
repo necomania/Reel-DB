@@ -618,7 +618,7 @@
               <span class="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/40 font-mono text-xs flex items-center justify-center shrink-0">3</span>
               <span>主要メーカー・製品ラインナップと容量・価格・ソルト耐性・適合重量帯まとめ</span>
             </h3>
-            <span id="oil-product-count-mobile" class="text-xs text-slate-400">※グループ分類順・メーカー別整理</span>
+            <span id="oil-product-count-mobile" class="text-xs text-slate-400 whitespace-pre-line">※グループ分類順・メーカー別整理</span>
           </div>
 
           <!-- スマホ用並び替えパネル：PC版と同じソート状態を共有 -->
@@ -648,12 +648,12 @@
 
           <!-- PC用テーブルレイアウト：タイトルと見出しを固定し、製品行のみスクロール -->
           <div class="hidden md:block border border-slate-800 rounded-xl overflow-hidden">
-            <div class="px-4 py-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-3">
+            <div class="px-4 py-3 bg-slate-900 border-b border-slate-800 flex flex-col items-start gap-1.5">
               <h3 class="text-base font-bold text-amber-400 flex items-center gap-2.5 min-w-0">
                 <span class="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/40 font-mono text-xs flex items-center justify-center shrink-0">3</span>
                 <span>主要メーカー・製品ラインナップと容量・価格・ソルト耐性・適合重量帯まとめ</span>
               </h3>
-              <span id="oil-product-count" class="text-xs text-slate-400 whitespace-nowrap shrink-0">※グループ分類順・メーカー別整理</span>
+              <span id="oil-product-count" class="text-xs text-slate-400">※グループ分類順・メーカー別整理｜取得数：読み込み中｜価格などの情報は、2026年12月14日時点</span>
             </div>
             <div class="max-h-[65vh] overflow-auto oil-product-table-scroll">
               <table class="w-full text-left border-collapse text-sm min-w-[1150px]">
@@ -3564,12 +3564,13 @@ function initEventListeners() {
       const tbody = document.getElementById('oil-product-tbody');
       const count = document.getElementById('oil-product-count');
       const mobileCount = document.getElementById('oil-product-count-mobile');
-      const countText = `※グループ分類順・メーカー別整理（全${oilProducts.length}製品）`;
+      const countText = `※グループ分類順・メーカー別整理｜取得数：${oilProducts.length}製品｜価格などの情報は、2026/12/14 時点`;
+      const mobileCountText = `※グループ分類順・メーカー別整理\n取得数：${oilProducts.length}製品\n価格などの情報は、2026/12/14 時点`;
       const items = oilSortedProducts();
       if (count) count.textContent = countText;
-      if (mobileCount) mobileCount.textContent = countText;
+      if (mobileCount) mobileCount.textContent = mobileCountText;
       if (!oilProducts.length) {
-        const message = 'オイル製品データがありません。DATA(オイル)シートのB6:L以降を確認してください。';
+        const message = 'オイル製品データがありません。DATA(オイル)シートのB6:M以降を確認してください。';
         if (cards) cards.innerHTML = `<p class="text-sm text-slate-400">${message}</p>`;
         if (tbody) tbody.innerHTML = `<tr><td colspan="10" class="py-6 px-3 text-center text-slate-500">${message}</td></tr>`;
         return;
