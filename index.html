@@ -33,7 +33,7 @@
       }
     }
   </script>
-  <style>
+  <style>x3c
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #0f172a; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
@@ -653,7 +653,7 @@
                 <span class="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/40 font-mono text-xs flex items-center justify-center shrink-0">3</span>
                 <span>主要メーカー・製品ラインナップと容量・価格・ソルト耐性・適合重量帯まとめ</span>
               </h3>
-              <span id="oil-product-count" class="text-xs text-slate-400">※グループ分類順・メーカー別整理｜取得数：読み込み中｜価格などの情報は、2026/12/14 時点</span>
+              <span id="oil-product-count" class="text-xs text-slate-400">※グループ分類順・メーカー別整理｜取得数：読み込み中｜価格などの情報は、2026年12月14日時点</span>
             </div>
             <div class="max-h-[65vh] overflow-auto oil-product-table-scroll">
               <table class="w-full text-left border-collapse text-sm min-w-[1150px]">
@@ -1207,7 +1207,7 @@
 
               <div class="pt-2 space-y-2">
                 <label for="gas-url-input" class="block text-xs font-semibold text-slate-300">GAS ウェブアプリURL (<code class="text-cyan-400">script.google.com/macros/s/.../exec</code>)</label>
-                <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/AKfycbwHtZ525uoNaJ-S1TjN8sSBy-hp4njFzc0kEQ9XxzchNDLIbInslwsvczJtJAryOlps/exec" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400">
+                <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/AKfycbwT03Jm1Rtt-Nt57bC68uuqchLmk_qObnA7gGYtkG7GmH4eyNfGQ_ysnN63l32whK1f/exec" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400">
               </div>
 
               <div id="gas-last-sync-info" class="text-[11px] font-mono text-slate-400 bg-slate-950/70 border border-slate-800/80 rounded-xl px-3 py-2">
@@ -1535,12 +1535,12 @@ function doGet(e) {
     });
   }
 
-  // 3. DATA(オイル): B列(2)〜M列(13), 6行目以降
-  // B:分類 C:メーカー D:製品名 E:容量 F:製品定価 G:1ml参考価格
-  // H:適合重量下限 I:適合重量上限 J:ソルト耐性 K:成分・仕様 L:特性・用途 M:公式URL
+  // 3. DATA(オイル): B列(2)〜N列(14), 6行目以降
+  // B:分類 C:メーカー D:製品名 E:形態 F:容量 G:製品定価 H:1ml参考価格
+  // I:適合重量下限 J:適合重量上限 K:ソルト耐性 L:成分・仕様 M:特性・用途 N:公式URL
   if (oilSheet && oilSheet.getLastRow() >= 6) {
     const numRows = oilSheet.getLastRow() - 5;
-    const values = oilSheet.getRange(6, 2, numRows, 12).getDisplayValues();
+    const values = oilSheet.getRange(6, 2, numRows, 13).getDisplayValues();
     values.forEach((row, idx) => {
       if (row.every(value => String(value || '').trim() === '')) return;
       oils.push({
@@ -1548,15 +1548,16 @@ function doGet(e) {
         group: String(row[0] || '').trim(),
         brand: String(row[1] || '').trim(),
         product: String(row[2] || '').trim(),
-        capacity: String(row[3] || '').trim(),
-        listPrice: String(row[4] || '').trim(),
-        price: String(row[5] || '').trim(),
-        weightMin: String(row[6] || '').trim(),
-        weightMax: String(row[7] || '').trim(),
-        salt: String(row[8] || '').trim(),
-        specs: String(row[9] || '').trim(),
-        features: String(row[10] || '').trim(),
-        url: String(row[11] || '').trim()
+        form: String(row[3] || '').trim(),
+        capacity: String(row[4] || '').trim(),
+        listPrice: String(row[5] || '').trim(),
+        price: String(row[6] || '').trim(),
+        weightMin: String(row[7] || '').trim(),
+        weightMax: String(row[8] || '').trim(),
+        salt: String(row[9] || '').trim(),
+        specs: String(row[10] || '').trim(),
+        features: String(row[11] || '').trim(),
+        url: String(row[12] || '').trim()
       });
     });
   }
@@ -1771,7 +1772,7 @@ function parseBB(inner, outer, width) {
 
     const DEFAULT_BAIT_FORM_URL = 'https://forms.gle/3mxGXzVExjvmWM3PA';
     const DEFAULT_SPINNING_FORM_URL = 'https://forms.gle/n1PSKUXYP8RxdFa77';
-    const DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwHtZ525uoNaJ-S1TjN8sSBy-hp4njFzc0kEQ9XxzchNDLIbInslwsvczJtJAryOlps/exec';
+    const DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwT03Jm1Rtt-Nt57bC68uuqchLmk_qObnA7gGYtkG7GmH4eyNfGQ_ysnN63l32whK1f/exec';
 
     let reelsDB = [];
     let selectedBaitId = '';
@@ -3564,13 +3565,13 @@ function initEventListeners() {
       const tbody = document.getElementById('oil-product-tbody');
       const count = document.getElementById('oil-product-count');
       const mobileCount = document.getElementById('oil-product-count-mobile');
-      const countText = `※グループ分類順・メーカー別整理｜取得数：${oilProducts.length}製品｜価格などの情報は、2026/12/14 時点`;
-      const mobileCountText = `※グループ分類順・メーカー別整理\n取得数：${oilProducts.length}製品\n価格などの情報は、2026/12/14 時点`;
+      const countText = `※グループ分類順・メーカー別整理｜取得数：${oilProducts.length}製品｜価格などの情報は、2026年12月14日時点`;
+      const mobileCountText = `※グループ分類順・メーカー別整理\n取得数：${oilProducts.length}製品\n価格などの情報は、2026年12月14日時点`;
       const items = oilSortedProducts();
       if (count) count.textContent = countText;
       if (mobileCount) mobileCount.textContent = mobileCountText;
       if (!oilProducts.length) {
-        const message = 'オイル製品データがありません。DATA(オイル)シートのB6:M以降を確認してください。';
+        const message = 'オイル製品データがありません。DATA(オイル)シートのB6:N以降を確認してください。';
         if (cards) cards.innerHTML = `<p class="text-sm text-slate-400">${message}</p>`;
         if (tbody) tbody.innerHTML = `<tr><td colspan="10" class="py-6 px-3 text-center text-slate-500">${message}</td></tr>`;
         return;
@@ -3580,7 +3581,7 @@ function initEventListeners() {
           const group = oilGroupInfo(item.group);
           return `<article class="bg-slate-950/85 border ${group.border} rounded-xl p-4 space-y-2.5">
             <div class="flex flex-wrap items-start justify-between gap-2 pb-2 border-b border-slate-800/80">
-              <div class="min-w-0"><span class="text-[11px] font-mono ${group.text} block">${oilEscape(item.brand)}</span><span class="font-bold text-white text-sm">${oilEscape(item.product)}</span></div>
+              <div class="min-w-0 space-y-0.5"><div class="text-[11px] font-mono ${group.text}">${oilEscape(item.brand)}</div><div class="font-bold text-white text-sm">${oilEscape(item.product)}</div>${item.form ? `<div class="text-xs text-slate-300 font-medium">${oilEscape(item.form)}</div>` : ''}</div>
               <span class="px-2 py-0.5 rounded ${group.badge} font-mono text-xs shrink-0">${oilEscape(group.label)}</span>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-900/80 border border-slate-800/80 rounded-lg p-2.5 text-xs">
@@ -3603,7 +3604,7 @@ function initEventListeners() {
           const group = oilGroupInfo(item.group);
           return `<tr class="hover:bg-slate-850/60 align-top">
             <td class="py-3 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded border ${group.badge} font-mono text-xs">${oilEscape(group.label)}</span></td>
-            <td class="py-3 px-3"><div class="text-xs text-slate-400">${oilEscape(item.brand)}</div><div class="font-bold text-white">${oilEscape(item.product)}</div></td>
+            <td class="py-3 px-3"><div class="text-xs text-slate-400">${oilEscape(item.brand)}</div><div class="font-bold text-white">${oilEscape(item.product)}</div>${item.form ? `<div class="text-xs text-slate-300 font-medium">${oilEscape(item.form)}</div>` : ''}</td>
             <td class="py-3 px-3 font-mono text-xs text-slate-200 whitespace-nowrap">${oilEscape(item.capacity || '—')}</td>
             <td class="py-3 px-3 font-mono text-xs text-slate-200 whitespace-nowrap">${oilEscape(item.listPrice || '—')}</td>
             <td class="py-3 px-3 font-mono text-xs text-amber-300 whitespace-nowrap">${oilEscape(item.price || '—')}</td>
