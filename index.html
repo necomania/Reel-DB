@@ -103,7 +103,7 @@
 
   <!-- ヘッダー -->
   <header id="site-header" class="relative z-20 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+    <div class="max-w-[1440px] mx-auto px-2 sm:px-6 lg:px-8">
       <div class="flex flex-col py-3 sm:py-3.5 gap-2.5">
         <!-- 1行目: ロゴ & タイトル -->
         <div class="flex items-start sm:items-center justify-between gap-2 sm:gap-3 min-w-0">
@@ -205,7 +205,7 @@
 
   <!-- タブをヘッダーから独立。スマホでは元の位置までスクロールした後、自然に上端へ固定 -->
   <div class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 sm:static sm:bg-transparent sm:backdrop-blur-none sm:border-0">
-    <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+    <div class="max-w-[1440px] mx-auto px-2 sm:px-6 lg:px-8">
       <!-- ナビゲーションタブ（ラッパー・左右スクロールボタン・フェードオーバーレイ） -->
       <div id="main-tabs-wrapper" class="relative -mb-px flex items-center">
         <!-- 左フェードオーバーレイ -->
@@ -261,7 +261,7 @@
   </div>
 
   <!-- メインコンテンツ領域（スマホ時も横幅を広く確保） -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-2 sm:px-6 lg:px-8 py-4 sm:py-6">
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-2 sm:px-6 lg:px-8 py-4 sm:py-6">
 
      <!-- =================================================================== -->
     <!-- TAB 1: ベイトリール検索・スペックビューア                           -->
@@ -629,6 +629,7 @@
             </div>
             <div class="grid grid-cols-2 gap-2">
               <button type="button" class="oil-mobile-sort-btn rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors" data-sort-col="-1">標準（分類順）</button>
+              <button type="button" class="oil-mobile-sort-btn rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors" data-sort-col="1">メーカー</button>
               <button type="button" class="oil-mobile-sort-btn rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors" data-sort-col="2">製品容量</button>
               <button type="button" class="oil-mobile-sort-btn rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors" data-sort-col="3">製品定価</button>
               <button type="button" class="oil-mobile-sort-btn rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors" data-sort-col="4">1ml参考価格</button>
@@ -659,32 +660,40 @@
               <table class="w-full min-w-0 table-fixed text-left border-collapse text-sm">
                 <colgroup>
                   <col style="width:7%">
-                  <col style="width:17%">
-                  <col style="width:7%">
-                  <col style="width:7%">
+                  <col style="width:19%">
+                  <col style="width:12%">
                   <col style="width:8%">
                   <col style="width:9%">
-                  <col style="width:7%">
-                  <col style="width:15%">
-                  <col style="width:15%">
-                  <col style="width:8%">
+                  <col style="width:9%">
+                  <col style="width:14%">
+                  <col style="width:13%">
+                  <col style="width:9%">
                 </colgroup>
                 <thead class="sticky top-0 z-20">
                   <tr class="border-b border-slate-800 bg-slate-950 text-xs font-mono text-slate-400 shadow-md">
                     <th class="py-3.5 px-3 whitespace-nowrap">分類</th>
-                    <th class="py-3.5 px-3 whitespace-nowrap">メーカー / 製品名</th>
-                    <th class="py-3.5 px-3 whitespace-nowrap"><button type="button" class="oil-sort-btn inline-flex items-center gap-1.5 hover:text-cyan-300" data-sort-col="2">製品容量 <span class="oil-sort-indicator text-cyan-300">↕</span></button></th>
-                    <th class="py-3.5 px-1.5 whitespace-nowrap"><button type="button" class="oil-sort-btn inline-flex items-center gap-1 hover:text-cyan-300" data-sort-col="3">製品定価 <span class="oil-sort-indicator text-cyan-300">↕</span></button></th>
+                    <th class="py-3.5 px-3">
+                      <div class="flex flex-col items-start gap-1">
+                        <span>メーカー / 製品名</span>
+                        <button type="button" class="oil-sort-btn inline-flex items-center gap-1 hover:text-cyan-300" data-sort-col="1">メーカー順 <span class="oil-sort-indicator text-cyan-300">↕</span></button>
+                      </div>
+                    </th>
+                    <th class="py-2 px-1.5">
+                      <div class="flex flex-col items-start gap-1">
+                        <button type="button" class="oil-sort-btn inline-flex items-center gap-1 hover:text-cyan-300" data-sort-col="2">製品容量 <span class="oil-sort-indicator text-cyan-300">↕</span></button>
+                        <button type="button" class="oil-sort-btn inline-flex items-center gap-1 hover:text-cyan-300" data-sort-col="3">製品定価 <span class="oil-sort-indicator text-cyan-300">↕</span></button>
+                      </div>
+                    </th>
                     <th class="py-3.5 px-3 whitespace-nowrap"><button type="button" class="oil-sort-btn inline-flex items-center gap-1.5 hover:text-cyan-300" data-sort-col="4">1ml参考価格 <span class="oil-sort-indicator text-cyan-300">↕</span></button></th>
                     <th class="py-3.5 px-3 whitespace-nowrap"><button type="button" class="oil-sort-btn inline-flex items-center gap-1.5 hover:text-cyan-300" data-sort-col="5">適合重量帯 <span class="oil-sort-indicator text-cyan-300">↕</span></button></th>
-                    <th class="py-3.5 px-3 whitespace-nowrap"><button type="button" class="oil-sort-btn inline-flex items-center gap-1.5 hover:text-cyan-300" data-sort-col="6">ソルト耐性 <span class="oil-sort-indicator text-cyan-300">↕</span></button></th>
+                    <th class="py-3.5 px-1.5 whitespace-normal"><button type="button" class="oil-sort-btn inline-flex flex-wrap items-center gap-1 hover:text-cyan-300 text-left" data-sort-col="6"><span>ソルト耐性</span><span class="oil-sort-indicator text-cyan-300">↕</span></button></th>
                     <th class="py-3.5 px-3">公開成分・ベースオイル・仕様</th>
                     <th class="py-3.5 px-3">特性・用途まとめ</th>
                     <th class="py-3.5 px-3 whitespace-nowrap">公式サイト</th>
                   </tr>
                 </thead>
                 <tbody id="oil-product-tbody" class="divide-y divide-slate-800/70 bg-slate-950/40 text-xs sm:text-sm">
-                  <tr><td colspan="10" class="py-6 px-3 text-center text-slate-500">オイル製品データを読み込んでいます…</td></tr>
+                  <tr><td colspan="9" class="py-6 px-3 text-center text-slate-500">オイル製品データを読み込んでいます…</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1419,7 +1428,7 @@
 
   <!-- フッター -->
   <footer class="border-t border-slate-800/80 bg-slate-950 py-5 mt-8">
-    <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 flex flex-col items-center gap-3 text-center">
+    <div class="max-w-[1440px] mx-auto px-2 sm:px-6 lg:px-8 flex flex-col items-center gap-3 text-center">
       <!-- サイト名・説明：スマホでは縦、PCでは横一列 -->
       <div class="flex flex-col items-center gap-1 lg:flex-row lg:flex-nowrap lg:items-baseline lg:justify-center lg:gap-2">
         <span class="text-sm font-semibold text-slate-300 whitespace-nowrap">CDM Reel Journal</span>
@@ -3507,7 +3516,11 @@ function initEventListeners() {
           : value === '△'
             ? 'bg-amber-500/15 border-amber-500/35 text-amber-300'
             : 'bg-slate-500/15 border-slate-500/35 text-slate-300';
-      return `<span class="inline-flex items-center px-${compact ? '1.5' : '2'} py-0.5 rounded border font-mono font-bold text-xs ${cls}">${oilEscape(value || '—')}</span>`;
+      const saltChars = Array.from(value || '—');
+      const saltLabel = saltChars.length > 1
+        ? `${oilEscape(saltChars[0])}<br>${oilEscape(saltChars.slice(1).join(''))}`
+        : oilEscape(saltChars[0]);
+      return `<span class="inline-flex max-w-full whitespace-normal break-words items-center px-${compact ? '1.5' : '2'} py-0.5 rounded border font-mono font-bold text-xs ${cls}"><span class="text-center leading-tight">${saltLabel}</span></span>`;
     }
 
     function oilOfficialLink(url, label = '公式') {
@@ -3547,6 +3560,7 @@ function initEventListeners() {
         return match ? Number(match[0]) : null;
       };
       const getValue = item => {
+        if (oilSortColumn === 1) return String(item.brand || '').trim();
         if (oilSortColumn === 2) return numeric(item.capacity);
         if (oilSortColumn === 3) return numeric(item.listPrice);
         if (oilSortColumn === 4) return numeric(item.price);
@@ -3602,7 +3616,7 @@ function initEventListeners() {
       if (!oilProducts.length) {
         const message = 'オイル製品データがありません。DATA(オイル)シートのB6:Q以降を確認してください。';
         if (cards) cards.innerHTML = `<p class="text-sm text-slate-400">${message}</p>`;
-        if (tbody) tbody.innerHTML = `<tr><td colspan="10" class="py-6 px-3 text-center text-slate-500">${message}</td></tr>`;
+        if (tbody) tbody.innerHTML = `<tr><td colspan="9" class="py-6 px-3 text-center text-slate-500">${message}</td></tr>`;
         return;
       }
       if (cards) {
@@ -3634,15 +3648,19 @@ function initEventListeners() {
           return `<tr class="hover:bg-slate-850/60 align-top">
             <td class="py-3 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded border ${group.badge} font-mono text-xs">${oilEscape(group.label)}</span></td>
             <td class="py-3 px-3 break-words"><div class="text-xs text-slate-400">${oilEscape(item.brand)}</div><div class="font-bold text-white break-words">${oilEscape(item.product)}</div>${item.form ? `<div class="text-xs text-slate-300 font-medium">${oilEscape(item.form)}</div>` : ''}</td>
-            <td class="py-3 px-3 font-mono text-xs text-slate-200 whitespace-nowrap">${oilEscape(item.capacity || '—')}</td>
-            <td class="py-3 px-1.5 font-mono text-xs text-slate-200 whitespace-normal break-words">${oilEscape(item.listPrice || '—')}</td>
-            <td class="py-3 px-3 font-mono text-xs text-amber-300 whitespace-nowrap">${oilEscape(item.price || '—')}</td>
+            <td class="py-3 px-1.5 font-mono text-xs text-slate-200 align-middle text-center">
+              <div class="flex h-full flex-col items-center justify-center gap-1 text-center">
+                <span class="whitespace-nowrap">${oilEscape(item.capacity || '—')}</span>
+                <span class="whitespace-normal text-slate-300">${oilEscape(item.listPrice || '—').replace('価格', '価格<br>')}</span>
+              </div>
+            </td>
+            <td class="py-3 px-2 font-mono text-xs text-amber-300 whitespace-normal leading-tight text-center">${oilEscape(item.price || '—').replace('円', '円<br>')}</td>
             <td class="py-3 px-3 font-mono text-cyan-300 text-xs whitespace-nowrap">${oilEscape(oilWeightLabel(item))}</td>
-            <td class="py-3 px-3 whitespace-nowrap">${oilSaltBadge(item.salt)}</td>
+            <td class="py-3 px-2 whitespace-normal break-words text-center">${oilSaltBadge(item.salt)}</td>
             <td class="py-3 px-2 text-slate-300 text-xs leading-relaxed break-words">${oilEscape(item.specs || '—')}</td>
             <td class="py-3 px-2 text-slate-300 text-xs leading-relaxed break-words">${oilEscape(item.features || '—')}</td>
             <td class="py-3 px-3 text-xs whitespace-normal break-words">${oilOfficialLink(item.url)}</td>
-          </tr>${oilEvidenceDetails(item) ? `<tr class="bg-slate-900/35"><td colspan="10" class="px-3 pb-3 pt-1">${oilEvidenceDetails(item)}</td></tr>` : ''}`;
+          </tr>${oilEvidenceDetails(item) ? `<tr class="bg-slate-900/35"><td colspan="9" class="px-3 pb-3 pt-1">${oilEvidenceDetails(item)}</td></tr>` : ''}`;
         }).join('');
       }
       document.querySelectorAll('.oil-sort-btn').forEach(button => {
@@ -3655,7 +3673,7 @@ function initEventListeners() {
 
     // スマホ用ソートUIを現在の共通ソート状態に同期
     function updateOilMobileSortUI() {
-      const labels = { '-1': '標準（分類順）', '2': '製品容量', '3': '製品定価', '4': '1ml参考価格', '5': '適合重量帯', '6': 'ソルト耐性' };
+      const labels = { '-1': '標準（分類順）', '1': 'メーカー', '2': '製品容量', '3': '製品定価', '4': '1ml参考価格', '5': '適合重量帯', '6': 'ソルト耐性' };
       const status = document.getElementById('oil-mobile-sort-status');
       if (status) {
         status.textContent = `${labels[String(oilSortColumn)] || '標準（分類順）'}${oilSortColumn < 0 ? '' : (oilSortDirection === 'asc' ? ' ／ 昇順' : ' ／ 降順')}`;
