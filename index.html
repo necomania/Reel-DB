@@ -2835,16 +2835,16 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
         </div>`;
 
       const spinSpecCardsHtml = `
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
-          ${specCard('SPOOL SIZE', reel.spoolSize ? formatMultilineHtml(reel.spoolSize) : '—', 'text-slate-400', 'text-white')}
-          ${specCard('GEAR RATIO', reel.gearRatio ? `${escapeHtml(reel.gearRatio)}` : '—', 'text-slate-400', 'text-white')}
-          ${specCard('MAX WINDING', maxWinding !== '—' ? `${escapeHtml(maxWinding)} cm` : '—', 'text-cyan-400', 'text-cyan-300', '<div class="text-[11px] text-slate-400 mt-1 leading-tight">スプール径とギア比からの理論値</div>')}
-          ${specCard('SPOOL DIA', reel.spoolDia ? `${escapeHtml(reel.spoolDia)} mm` : '—', 'text-slate-400', 'text-white')}
-          ${specCard('FIXED HANDLE', reel.fixedHandle ? formatMultilineHtml(reel.fixedHandle) : '—', 'text-violet-400', 'text-violet-300')}
-          ${specCard('REEL WEIGHT', reel.reelWeight != null && reel.reelWeight !== '' ? `${escapeHtml(reel.reelWeight)} g` : '—', 'text-pink-400', 'text-pink-400')}
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 mt-2.5 sm:mt-3">
-          <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 sm:p-3.5 sm:col-span-2 lg:col-span-3">
+        <div class="grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-2.5 sm:gap-3 items-stretch">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+            ${specCard('SPOOL SIZE', reel.spoolSize ? formatMultilineHtml(reel.spoolSize) : '—', 'text-slate-400', 'text-white')}
+            ${specCard('GEAR RATIO', reel.gearRatio ? `${escapeHtml(reel.gearRatio)}` : '—', 'text-slate-400', 'text-white')}
+            ${specCard('MAX WINDING', maxWinding !== '—' ? `${escapeHtml(maxWinding)} cm` : '—', 'text-cyan-400', 'text-cyan-300', '<div class="text-[11px] text-slate-400 mt-1 leading-tight">スプール径とギア比からの理論値</div>')}
+            ${specCard('SPOOL DIA', reel.spoolDia ? `${escapeHtml(reel.spoolDia)} mm` : '—', 'text-slate-400', 'text-white')}
+            ${specCard('FIXED HANDLE', reel.fixedHandle ? formatMultilineHtml(reel.fixedHandle) : '—', 'text-violet-400', 'text-violet-300')}
+            ${specCard('REEL WEIGHT', reel.reelWeight != null && reel.reelWeight !== '' ? `${escapeHtml(reel.reelWeight)} g` : '—', 'text-pink-400', 'text-pink-400')}
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 sm:p-3.5 min-w-0 flex flex-col justify-center">
             <div class="text-sm font-mono text-yellow-400">LINE CAPACITY</div>
             <div class="text-base sm:text-lg font-mono font-bold text-yellow-400 mt-0.5 leading-snug whitespace-pre-line break-words">${reel.lineCapacity ? formatMultilineHtml(reel.lineCapacity) : '—'}</div>
           </div>
