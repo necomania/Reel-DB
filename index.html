@@ -3666,10 +3666,10 @@ function initEventListeners() {
       return `<span class="inline-flex max-w-full whitespace-normal break-words items-center px-${compact ? '1.5' : '2'} py-0.5 rounded border font-mono font-bold text-xs ${cls}"><span class="text-left leading-tight w-full">${saltLabel}</span></span>`;
     }
 
-    function oilOfficialLink(url, label = '公式') {
+    function oilOfficialLink(url, label = '公式', extraClass = '') {
       const safe = String(url || '').trim();
       if (!/^https?:\/\//i.test(safe)) return '<span class="text-slate-600">—</span>';
-      return `<a href="${oilEscape(safe)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-cyan-400 hover:text-cyan-300 underline underline-offset-2 font-mono text-xs break-all"><span>${label}</span><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>`;
+      return `<a href="${oilEscape(safe)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-cyan-400 hover:text-cyan-300 underline underline-offset-2 font-mono text-xs break-all ${extraClass}"><span>${label}</span><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>`;
     }
 
     // N〜Q列の根拠情報は一覧を圧迫しないよう、製品ごとの詳細欄にまとめる。
@@ -3782,6 +3782,7 @@ function initEventListeners() {
               <p><span class="text-slate-400 font-mono">成分・仕様:</span><br> ${oilEscape(item.specs || '—')}</p>
               <p class="text-slate-300"><span class="text-slate-400 font-mono">特性:</span><br> ${oilEscape(item.features || '—')}</p>
               ${oilEvidenceDetails(item)}
+              ${/^https?:\/\//i.test(String(item.url || '').trim()) ? `<div class="pt-1 flex justify-center">${oilOfficialLink(item.url, '公式サイトを開く', 'rounded-lg border border-cyan-500/30 bg-cyan-500/5 px-4 py-2 font-semibold')}</div>` : ''}
             </div>
           </article>`;
         }).join('');
