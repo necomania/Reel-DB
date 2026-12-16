@@ -629,6 +629,7 @@
             </div>
             <div class="grid grid-cols-2 gap-2">
               <button type="button" class="oil-mobile-sort-btn rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors" data-sort-col="-1">標準（分類順）</button>
+              <button type="button" class="oil-mobile-sort-btn rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors" data-sort-col="1">メーカー</button>
               <button type="button" class="oil-mobile-sort-btn rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors" data-sort-col="2">製品容量</button>
               <button type="button" class="oil-mobile-sort-btn rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors" data-sort-col="3">製品定価</button>
               <button type="button" class="oil-mobile-sort-btn rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors" data-sort-col="4">1ml参考価格</button>
@@ -659,22 +660,30 @@
               <table class="w-full min-w-0 table-fixed text-left border-collapse text-sm">
                 <colgroup>
                   <col style="width:7%">
-                  <col style="width:17%">
-                  <col style="width:7%">
-                  <col style="width:7%">
+                  <col style="width:18%">
+                  <col style="width:12%">
                   <col style="width:8%">
                   <col style="width:9%">
-                  <col style="width:7%">
-                  <col style="width:15%">
-                  <col style="width:15%">
-                  <col style="width:8%">
+                  <col style="width:10%">
+                  <col style="width:14%">
+                  <col style="width:13%">
+                  <col style="width:9%">
                 </colgroup>
                 <thead class="sticky top-0 z-20">
                   <tr class="border-b border-slate-800 bg-slate-950 text-xs font-mono text-slate-400 shadow-md">
                     <th class="py-3.5 px-3 whitespace-nowrap">分類</th>
-                    <th class="py-3.5 px-3 whitespace-nowrap">メーカー / 製品名</th>
-                    <th class="py-3.5 px-3 whitespace-nowrap"><button type="button" class="oil-sort-btn inline-flex items-center gap-1.5 hover:text-cyan-300" data-sort-col="2">製品容量 <span class="oil-sort-indicator text-cyan-300">↕</span></button></th>
-                    <th class="py-3.5 px-1.5 whitespace-nowrap"><button type="button" class="oil-sort-btn inline-flex items-center gap-1 hover:text-cyan-300" data-sort-col="3">製品定価 <span class="oil-sort-indicator text-cyan-300">↕</span></button></th>
+                    <th class="py-3.5 px-3">
+                      <div class="flex flex-col items-start gap-1">
+                        <span>メーカー / 製品名</span>
+                        <button type="button" class="oil-sort-btn inline-flex items-center gap-1 hover:text-cyan-300" data-sort-col="1">メーカー順 <span class="oil-sort-indicator text-cyan-300">↕</span></button>
+                      </div>
+                    </th>
+                    <th class="py-2 px-1.5">
+                      <div class="flex flex-col items-start gap-1">
+                        <button type="button" class="oil-sort-btn inline-flex items-center gap-1 hover:text-cyan-300" data-sort-col="2">製品容量 <span class="oil-sort-indicator text-cyan-300">↕</span></button>
+                        <button type="button" class="oil-sort-btn inline-flex items-center gap-1 hover:text-cyan-300" data-sort-col="3">製品定価 <span class="oil-sort-indicator text-cyan-300">↕</span></button>
+                      </div>
+                    </th>
                     <th class="py-3.5 px-3 whitespace-nowrap"><button type="button" class="oil-sort-btn inline-flex items-center gap-1.5 hover:text-cyan-300" data-sort-col="4">1ml参考価格 <span class="oil-sort-indicator text-cyan-300">↕</span></button></th>
                     <th class="py-3.5 px-3 whitespace-nowrap"><button type="button" class="oil-sort-btn inline-flex items-center gap-1.5 hover:text-cyan-300" data-sort-col="5">適合重量帯 <span class="oil-sort-indicator text-cyan-300">↕</span></button></th>
                     <th class="py-3.5 px-3 whitespace-nowrap"><button type="button" class="oil-sort-btn inline-flex items-center gap-1.5 hover:text-cyan-300" data-sort-col="6">ソルト耐性 <span class="oil-sort-indicator text-cyan-300">↕</span></button></th>
@@ -684,7 +693,7 @@
                   </tr>
                 </thead>
                 <tbody id="oil-product-tbody" class="divide-y divide-slate-800/70 bg-slate-950/40 text-xs sm:text-sm">
-                  <tr><td colspan="10" class="py-6 px-3 text-center text-slate-500">オイル製品データを読み込んでいます…</td></tr>
+                  <tr><td colspan="9" class="py-6 px-3 text-center text-slate-500">オイル製品データを読み込んでいます…</td></tr>
                 </tbody>
               </table>
             </div>
@@ -3507,7 +3516,7 @@ function initEventListeners() {
           : value === '△'
             ? 'bg-amber-500/15 border-amber-500/35 text-amber-300'
             : 'bg-slate-500/15 border-slate-500/35 text-slate-300';
-      return `<span class="inline-flex items-center px-${compact ? '1.5' : '2'} py-0.5 rounded border font-mono font-bold text-xs ${cls}">${oilEscape(value || '—')}</span>`;
+      return `<span class="inline-flex max-w-full items-center px-${compact ? '1.5' : '2'} py-0.5 rounded border font-mono font-bold text-xs ${cls}">${oilEscape(value || '—')}</span>`;
     }
 
     function oilOfficialLink(url, label = '公式') {
@@ -3547,6 +3556,7 @@ function initEventListeners() {
         return match ? Number(match[0]) : null;
       };
       const getValue = item => {
+        if (oilSortColumn === 1) return String(item.brand || '').trim();
         if (oilSortColumn === 2) return numeric(item.capacity);
         if (oilSortColumn === 3) return numeric(item.listPrice);
         if (oilSortColumn === 4) return numeric(item.price);
@@ -3602,16 +3612,16 @@ function initEventListeners() {
       if (!oilProducts.length) {
         const message = 'オイル製品データがありません。DATA(オイル)シートのB6:Q以降を確認してください。';
         if (cards) cards.innerHTML = `<p class="text-sm text-slate-400">${message}</p>`;
-        if (tbody) tbody.innerHTML = `<tr><td colspan="10" class="py-6 px-3 text-center text-slate-500">${message}</td></tr>`;
+        if (tbody) tbody.innerHTML = `<tr><td colspan="9" class="py-6 px-3 text-center text-slate-500">${message}</td></tr>`;
         return;
       }
       if (cards) {
         cards.innerHTML = items.map(item => {
           const group = oilGroupInfo(item.group);
           return `<article class="bg-slate-950/85 border ${group.border} rounded-xl p-4 space-y-2.5">
-            <div class="flex flex-col items-start gap-2 pb-2 border-b border-slate-800/80">
-              <div class="min-w-0 w-full space-y-0.5"><div class="text-[11px] font-mono ${group.text}">${oilEscape(item.brand)}</div><div class="font-bold text-white text-sm">${oilEscape(item.product)}</div>${item.form ? `<div class="text-xs text-slate-300 font-medium">${oilEscape(item.form)}</div>` : ''}</div>
-              <span class="inline-flex w-fit px-2 py-0.5 rounded ${group.badge} font-mono text-xs">${oilEscape(group.label)}</span>
+            <div class="flex flex-wrap items-start justify-between gap-2 pb-2 border-b border-slate-800/80">
+              <div class="min-w-0 space-y-0.5"><div class="text-[11px] font-mono ${group.text}">${oilEscape(item.brand)}</div><div class="font-bold text-white text-sm">${oilEscape(item.product)}</div>${item.form ? `<div class="text-xs text-slate-300 font-medium">${oilEscape(item.form)}</div>` : ''}</div>
+              <span class="px-2 py-0.5 rounded ${group.badge} font-mono text-xs shrink-0">${oilEscape(group.label)}</span>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-900/80 border border-slate-800/80 rounded-lg p-2.5 text-xs">
               <div><span class="text-[10px] font-mono text-slate-400 block">製品容量</span><span class="font-mono font-semibold text-white">${oilEscape(item.capacity || '—')}</span></div>
@@ -3632,17 +3642,21 @@ function initEventListeners() {
         tbody.innerHTML = items.map(item => {
           const group = oilGroupInfo(item.group);
           return `<tr class="hover:bg-slate-850/60 align-top">
-            <td class="py-3 px-3 whitespace-nowrap align-middle"><span class="px-2 py-0.5 rounded border ${group.badge} font-mono text-xs">${oilEscape(group.label)}</span></td>
+            <td class="py-3 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded border ${group.badge} font-mono text-xs">${oilEscape(group.label)}</span></td>
             <td class="py-3 px-3 break-words"><div class="text-xs text-slate-400">${oilEscape(item.brand)}</div><div class="font-bold text-white break-words">${oilEscape(item.product)}</div>${item.form ? `<div class="text-xs text-slate-300 font-medium">${oilEscape(item.form)}</div>` : ''}</td>
-            <td class="py-3 px-3 font-mono text-xs text-slate-200 whitespace-nowrap">${oilEscape(item.capacity || '—')}</td>
-            <td class="py-3 px-1.5 font-mono text-xs text-slate-200 whitespace-normal break-words">${oilEscape(item.listPrice || '—')}</td>
+            <td class="py-3 px-1.5 font-mono text-xs text-slate-200">
+              <div class="flex flex-col gap-1">
+                <span class="whitespace-nowrap">${oilEscape(item.capacity || '—')}</span>
+                <span class="whitespace-nowrap text-slate-300">${oilEscape(item.listPrice || '—')}</span>
+              </div>
+            </td>
             <td class="py-3 px-3 font-mono text-xs text-amber-300 whitespace-nowrap">${oilEscape(item.price || '—')}</td>
             <td class="py-3 px-3 font-mono text-cyan-300 text-xs whitespace-nowrap">${oilEscape(oilWeightLabel(item))}</td>
-            <td class="py-3 px-3 whitespace-nowrap">${oilSaltBadge(item.salt)}</td>
+            <td class="py-3 px-2 whitespace-normal break-words">${oilSaltBadge(item.salt)}</td>
             <td class="py-3 px-2 text-slate-300 text-xs leading-relaxed break-words">${oilEscape(item.specs || '—')}</td>
             <td class="py-3 px-2 text-slate-300 text-xs leading-relaxed break-words">${oilEscape(item.features || '—')}</td>
-            <td class="py-3 px-3 text-xs whitespace-normal break-words align-middle">${oilOfficialLink(item.url)}</td>
-          </tr>${oilEvidenceDetails(item) ? `<tr class="bg-slate-900/35"><td colspan="10" class="px-3 pb-3 pt-1">${oilEvidenceDetails(item)}</td></tr>` : ''}`;
+            <td class="py-3 px-3 text-xs whitespace-normal break-words">${oilOfficialLink(item.url)}</td>
+          </tr>${oilEvidenceDetails(item) ? `<tr class="bg-slate-900/35"><td colspan="9" class="px-3 pb-3 pt-1">${oilEvidenceDetails(item)}</td></tr>` : ''}`;
         }).join('');
       }
       document.querySelectorAll('.oil-sort-btn').forEach(button => {
@@ -3655,7 +3669,7 @@ function initEventListeners() {
 
     // スマホ用ソートUIを現在の共通ソート状態に同期
     function updateOilMobileSortUI() {
-      const labels = { '-1': '標準（分類順）', '2': '製品容量', '3': '製品定価', '4': '1ml参考価格', '5': '適合重量帯', '6': 'ソルト耐性' };
+      const labels = { '-1': '標準（分類順）', '1': 'メーカー', '2': '製品容量', '3': '製品定価', '4': '1ml参考価格', '5': '適合重量帯', '6': 'ソルト耐性' };
       const status = document.getElementById('oil-mobile-sort-status');
       if (status) {
         status.textContent = `${labels[String(oilSortColumn)] || '標準（分類順）'}${oilSortColumn < 0 ? '' : (oilSortDirection === 'asc' ? ' ／ 昇順' : ' ／ 降順')}`;
