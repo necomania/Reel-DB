@@ -684,10 +684,10 @@
                         <button type="button" class="oil-sort-btn inline-flex items-center gap-1 hover:text-cyan-300" data-sort-col="3">製品定価 <span class="oil-sort-indicator text-cyan-300">↕</span></button>
                       </div>
                     </th>
-                    <th class="py-3.5 px-3 whitespace-nowrap"><button type="button" class="oil-sort-btn inline-flex items-center gap-1.5 hover:text-cyan-300" data-sort-col="4">1ml参考価格 <span class="oil-sort-indicator text-cyan-300">↕</span></button></th>
-                    <th class="py-3.5 px-3 whitespace-nowrap"><button type="button" class="oil-sort-btn inline-flex items-center gap-1.5 hover:text-cyan-300" data-sort-col="5">適合重量帯 <span class="oil-sort-indicator text-cyan-300">↕</span></button></th>
-                    <th class="py-3.5 px-1.5 whitespace-normal"><button type="button" class="oil-sort-btn inline-flex flex-wrap items-center gap-1 hover:text-cyan-300 text-left" data-sort-col="6"><span>ソルト耐性</span><span class="oil-sort-indicator text-cyan-300">↕</span></button></th>
-                    <th class="py-3.5 px-3">公開成分・ベースオイル・仕様</th>
+                    <th class="py-3.5 px-3 whitespace-nowrap align-middle" style="vertical-align:middle"><button type="button" class="oil-sort-btn inline-flex h-full items-center justify-center gap-1.5 hover:text-cyan-300" data-sort-col="4">1ml参考価格 <span class="oil-sort-indicator text-cyan-300">↕</span></button></th>
+                    <th class="py-3.5 px-3 whitespace-nowrap align-middle" style="vertical-align:middle"><button type="button" class="oil-sort-btn inline-flex h-full items-center justify-center gap-1.5 hover:text-cyan-300" data-sort-col="5">適合重量帯 <span class="oil-sort-indicator text-cyan-300">↕</span></button></th>
+                    <th class="py-3.5 px-1.5 whitespace-normal align-middle" style="vertical-align:middle"><button type="button" class="oil-sort-btn inline-flex h-full flex-wrap items-center justify-center gap-1 hover:text-cyan-300 text-center" data-sort-col="6"><span>ソルト耐性</span><span class="oil-sort-indicator text-cyan-300">↕</span></button></th>
+                    <th class="py-3.5 px-3 leading-snug">公開成分<br>ベースオイル<br>仕様</th>
                     <th class="py-3.5 px-3">特性・用途まとめ</th>
                     <th class="py-3.5 px-3 whitespace-nowrap">公式サイト</th>
                   </tr>
@@ -3654,9 +3654,9 @@ function initEventListeners() {
                 <span class="whitespace-normal text-slate-300">${oilEscape(item.listPrice || '—').replace('価格', '価格<br>')}</span>
               </div>
             </td>
-            <td class="py-3 px-2 font-mono text-xs text-amber-300 whitespace-normal leading-tight text-center">${oilEscape(item.price || '—').replace('円', '円<br>')}</td>
-            <td class="py-3 px-3 font-mono text-cyan-300 text-xs whitespace-nowrap">${oilEscape(oilWeightLabel(item))}</td>
-            <td class="py-3 px-2 whitespace-normal break-words text-center">${oilSaltBadge(item.salt)}</td>
+            <td class="py-3 px-2 font-mono text-xs text-amber-300 whitespace-normal leading-tight text-center align-middle">${oilEscape(item.price || '—').replace('円', '円<br>')}</td>
+            <td class="py-3 px-3 font-mono text-cyan-300 text-xs whitespace-nowrap align-middle text-center">${oilEscape(oilWeightLabel(item))}</td>
+            <td class="py-3 px-2 whitespace-normal break-words text-center align-middle">${oilSaltBadge(item.salt)}</td>
             <td class="py-3 px-2 text-slate-300 text-xs leading-relaxed break-words">${oilEscape(item.specs || '—')}</td>
             <td class="py-3 px-2 text-slate-300 text-xs leading-relaxed break-words">${oilEscape(item.features || '—')}</td>
             <td class="py-3 px-3 text-xs whitespace-normal break-words">${oilOfficialLink(item.url)}</td>
