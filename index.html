@@ -1,4 +1,4 @@
-＃<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -643,7 +643,7 @@
           </h2>
           <p class="text-sm text-slate-300 leading-relaxed">
             スプールベアリングの潤滑・粘度選び・注油量の基本に加え、市販されている主要なリール用オイルの<strong class="text-cyan-300">規格・成分公開区分（3グループ分類）</strong>と<strong class="text-emerald-300">メーカー別ラインナップ・適合ルアー重量帯</strong>を整理しました。<br>
-本記事は【龍城 燐】様の協力・監修のもと作成いたしました。
+            本記事は【龍城 燐】様の協力・監修のもと作成いたしました。
           </p>
         </div>
 
@@ -2909,9 +2909,14 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
         return;
       }
 
+      const getSpinSearchLabel = r => {
+        const spoolSize = String(r.spoolSize || '').replace(/\\s+/g, ' ').trim();
+        return spoolSize ? `${r.model} ${spoolSize}` : r.model;
+      };
+
       modelSelect.innerHTML =
         '<option value="">選択しない</option>' +
-        filtered.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.model)}</option>`).join('');
+        filtered.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(getSpinSearchLabel(r))}</option>`).join('');
 
       if (!filtered.some(r => r.id === selectedSpinId)) {
         selectedSpinId = '';
@@ -2924,7 +2929,7 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
           active
             ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200 font-semibold'
             : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
-        }">${escapeHtml(r.model)}</button>`;
+        }">${escapeHtml(getSpinSearchLabel(r))}</button>`;
       }).join('');
 
       const currentReel = filtered.find(r => r.id === selectedSpinId) || null;
