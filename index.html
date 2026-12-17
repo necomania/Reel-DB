@@ -1569,6 +1569,11 @@
         <span class="text-slate-300 font-semibold font-sans">Created by necomania</span>
       </div>
 
+      <!-- 累計訪問者数（UV） -->
+      <p class="text-[11px] text-slate-500" aria-live="polite">
+        累計訪問者数：<span id="cdm-total-uv" class="font-mono tabular-nums">取得中...</span> UV
+      </p>
+
       <div class="w-full border-t border-slate-800/80 pt-3">
         <p class="text-[11px] text-slate-500">
           &copy; 2026 necomania / necomaniaFactory All Rights Reserved.
@@ -3919,6 +3924,50 @@ function initEventListeners() {
       // ページ表示時にGASから最新データを自動取得
       await syncFromGasApi(DEFAULT_GAS_API_URL, true);
     });
+  </script>
+
+  <!-- Cloudflare UV Counter -->
+  <script>
+    (() => {
+      const COUNTER_API = "https://cdm-reel-counter.necomaniafactory.workers.dev";
+      const STORAGE_KEY = "cdm_reel_journal_visitor_id";
+      const output = document.getElementById("cdm-total-uv");
+
+      if (!output) return;
+
+      async function updateVisitorCounter() {
+        try {
+          let visitorId = localStorage.getItem(STORAGE_KEY);
+
+          if (!visitorId) {
+            visitorId = crypto.randomUUID();
+            localStorage.setItem(STORAGE_KEY, visitorId);
+          }
+
+          const response = await fetch(
+            `${COUNTER_API}/visit?id=${encodeURIComponent(visitorId)}`,
+            { method: "GET", cache: "no-store" }
+          );
+
+          if (!response.ok) {
+            throw new Error(`Counter API error: ${response.status}`);
+          }
+
+          const data = await response.json();
+
+          if (typeof data.totalUV !== "number") {
+            throw new Error("Invalid counter response");
+          }
+
+          output.textContent = data.totalUV.toLocaleString("ja-JP");
+        } catch (error) {
+          console.error("CDM UV counter:", error);
+          output.textContent = "取得できません";
+        }
+      }
+
+      updateVisitorCounter();
+    })();
   </script>
 </body>
 </html>
