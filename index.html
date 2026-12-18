@@ -194,7 +194,7 @@
       <div class="px-4 sm:px-5 py-4 bg-slate-850 border-b border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Code.gs</span>
-          <h3 class="text-sm sm:text-base font-bold text-white">非公開スプレッドシート連携用 Google Apps Script</h3>
+          <h3 class="text-sm sm:text-base font-bold text-white">非公開データベース連携用 Google Apps Script</h3>
         </div>
         <button id="close-gas-modal" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -242,7 +242,7 @@
           </div>
         </div>
 
-        <!-- 掲載情報に関する案内（シート同期前） -->
+        <!-- 掲載情報に関する案内（DB同期前） -->
         <p class="text-[11px] sm:text-xs text-slate-400 leading-relaxed">
           本ページに記載の情報や測定値は私個人及び友人が実物の測定値または商品販売ページからの情報をまとめたものです。<BR>ご利用に関しては、<button type="button" id="inline-terms-link" class="text-cyan-400 hover:text-cyan-300 underline underline-offset-2 font-medium transition-colors cursor-pointer">著作権及び掲載情報の利用について</button>をご確認ください。
         </p>
@@ -251,9 +251,9 @@
         <div class="flex flex-wrap items-center justify-start gap-2 sm:gap-2.5 text-[11px] sm:text-xs">
 
           <!-- ヘッダークイック同期ボタン -->
-          <button id="header-quick-sync-btn" class="w-auto justify-center whitespace-nowrap px-2.5 sm:px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-semibold inline-flex items-center gap-1.5 transition-all shrink-0" title="スプレッドシート連携タブへ移動または最新データを取得">
+          <button id="header-quick-sync-btn" class="w-auto justify-center whitespace-nowrap px-2.5 sm:px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-semibold inline-flex items-center gap-1.5 transition-all shrink-0" title="D1連携タブへ移動または最新データを取得">
             <svg id="header-sync-icon" class="hidden sm:inline-block w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-            <span id="header-sync-text">シート同期</span>
+            <span id="header-sync-text">DB同期</span>
           </button>
 
           <!-- ベイトリール投稿リンク -->
@@ -297,7 +297,7 @@
           </a>
         </div>
 
-        <!-- 3行目: Private-Sync & 同期ステータス・件数バッジ（シート同期〜ご意見・連絡の下・タブの上） -->
+        <!-- 3行目: Private-Sync & 同期ステータス・件数バッジ（DB同期〜ご意見・連絡の下・タブの上） -->
         <div class="flex flex-wrap items-center justify-start gap-2 text-[11px] sm:text-xs">
           <!-- Private-Sync バッジ -->
           <span class="text-[10px] sm:text-xs font-mono font-normal px-2 py-1 rounded-lg bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 whitespace-nowrap shrink-0">
@@ -364,7 +364,7 @@
         </button>
         <button data-tab="sync" class="tab-btn group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/30 whitespace-nowrap transition-all">
           <svg id="sync-tab-lock-icon" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-          スプレッドシート連携
+          データベース連携
         </button>
         <button data-tab="terms" class="tab-btn group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/30 whitespace-nowrap transition-all">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
@@ -1291,7 +1291,7 @@
 
 
     <!-- =================================================================== -->
-    <!-- TAB 5: スプレッドシート連携 (パスコード tom5615001 ロック保護)     -->
+    <!-- TAB 5: データベース連携 (パスコード tom5615001 ロック保護)     -->
     <!-- =================================================================== -->
     <section id="tab-sync" class="tab-panel hidden space-y-4 sm:space-y-6">
 
@@ -1301,9 +1301,9 @@
           <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/35 text-amber-400 mx-auto flex items-center justify-center shadow-lg shadow-amber-500/10">
             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
           </div>
-          <h2 class="text-lg sm:text-xl font-bold text-white">スプレッドシート連携（ロック中）</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-white">データベース連携（ロック中）</h2>
           <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            GAS同期・ファイル取込・バックアップ出力などの連携操作を行うには、管理者パスコードを入力してロックを解除してください。
+            D1同期・ファイル取込・バックアップ出力などの連携操作を行うには、管理者パスコードを入力してロックを解除してください。
           </p>
         </div>
 
@@ -1326,7 +1326,7 @@
         <div class="bg-slate-900/90 border border-cyan-500/30 rounded-2xl px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2.5 text-xs sm:text-sm">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-            <span class="font-bold text-white">スプレッドシート連携パネル</span>
+            <span class="font-bold text-white">データベース連携パネル</span>
             <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-[11px]">UNLOCKED</span>
           </div>
           <button type="button" id="sync-lock-btn" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-amber-300 flex items-center gap-1.5 transition-colors">
@@ -1335,40 +1335,40 @@
           </button>
         </div>
 
-        <!-- 非公開スプレッドシートとの2つの同期方式 -->
+        <!-- D1 API同期とローカルファイル取込 -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
 
-          <!-- Option A: GAS Webアプリ JSON API 同期 -->
+          <!-- Option A: Cloudflare Workers + D1 API 同期 -->
           <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl flex flex-col justify-between space-y-5">
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-bold">OPTION A : GAS API SYNC</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-bold">OPTION A : CLOUDFLARE D1 API</span>
                 <span class="text-[11px] text-emerald-400 font-medium flex items-center gap-1">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                   シート非公開のまま自動同期
                 </span>
               </div>
-              <h3 class="text-base sm:text-lg font-bold text-white">Google Apps Script (GAS) ウェブアプリ連携</h3>
+              <h3 class="text-base sm:text-lg font-bold text-white">Cloudflare Workers + D1 データベース連携</h3>
               <p class="text-xs text-slate-400 leading-relaxed">
-                スプレッドシートの共有設定を<strong>「制限付き（非公開）」</strong>のまま維持しつつ、<code class="text-slate-200">DATA(ベイト)</code>（B〜AO列・5行目以降）と <code class="text-slate-200">DATA(スピニング)</code>（B〜Y列・5行目以降）の整形済みデータだけをJSONとして取得します。
+                Cloudflare Workersを経由して、Cloudflare D1に登録済みのリール・ベアリング・オイル情報を読み取り専用JSONとして取得します。閲覧者側でスプレッドシートやGASの設定は必要ありません。
               </p>
 
               <div class="pt-2 space-y-2">
-                <label for="gas-url-input" class="block text-xs font-semibold text-slate-300">GAS ウェブアプリURL (<code class="text-cyan-400">script.google.com/macros/s/.../exec</code>)</label>
-                <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/AKfycbxYgOGLtPCweYxLs2X0JDbuSo4O6COOBQRPQNtc2wBFjAqsL3HE4FerFuSS9HAxBOIa/exec" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400">
+                <label for="gas-url-input" class="block text-xs font-semibold text-slate-300">Cloudflare Worker API URL</label>
+                <input id="gas-url-input" type="url" readonly value="https://cdm-reel-api.necomaniafactory.workers.dev/" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400">
               </div>
 
               <div id="gas-last-sync-info" class="text-[11px] font-mono text-slate-400 bg-slate-950/70 border border-slate-800/80 rounded-xl px-3 py-2">
-                同期ステータス: 未同期（URL未設定）
+                同期ステータス: Cloudflare D1 接続待機中
               </div>
             </div>
 
             <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center gap-2.5">
               <button id="sync-gas-btn" class="flex-1 min-w-[160px] px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs sm:text-sm font-bold shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 transition-all">
                 <svg id="gas-btn-spinner" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                最新データを同期
+                D1から最新データを取得
               </button>
-              <button id="open-gas-modal-btn" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-300 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+              <button id="open-gas-modal-btn" class="hidden px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-300 text-xs font-semibold flex items-center gap-1.5 transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
                 Code.gs を表示
               </button>
@@ -1384,7 +1384,7 @@
               </div>
               <h3 class="text-base sm:text-lg font-bold text-white">.xlsx / .csv ファイル直接インポート</h3>
               <p class="text-xs text-slate-400 leading-relaxed">
-                GAS設定不要。非公開スプレッドシートからダウンロードした <strong>Excel形式（.xlsx）</strong> または <strong>CSV形式（.csv）</strong> をドロップすると、<code class="text-slate-200">DATA(ベイト)</code>・<code class="text-slate-200">DATA(スピニング)</code> シートを自動解析して即座にデータベースを更新します。
+                スプレッドシートからダウンロードした <strong>Excel形式（.xlsx）</strong> または <strong>CSV形式（.csv）</strong> をドロップすると、<code class="text-slate-200">DATA(ベイト)</code>・<code class="text-slate-200">DATA(スピニング)</code> シートを自動解析して即座にデータベースを更新します。
               </p>
 
               <!-- ドラッグ＆ドロップエリア -->
@@ -1559,7 +1559,7 @@
       <!-- サイト名・説明：スマホでは縦、PCでは横一列 -->
       <div class="flex flex-col items-center gap-1 lg:flex-row lg:flex-nowrap lg:items-baseline lg:justify-center lg:gap-2">
         <span class="text-sm font-semibold text-slate-300 whitespace-nowrap">CDM Reel Journal</span>
-        <span class="text-xs text-slate-400 lg:whitespace-nowrap">中華リールスペックとベアリングとあれこれ。 &mdash; Private Google Sheets Sync &amp; Bearing Cross-Reference</span>
+        <span class="text-xs text-slate-400 lg:whitespace-nowrap">中華リールスペックとベアリングとあれこれ。 &mdash; Cloudflare D1 Sync &amp; Bearing Cross-Reference</span>
       </div>
 
       <!-- システム情報・制作者表記：スマホでは縦、PCでは横一列 -->
@@ -1587,15 +1587,15 @@
   <!-- ===================================================================== -->
   <script>
     /**
-     * スプレッドシート連携タブ用パスコード
+     * データベース連携タブ用パスコード
      */
     const SYNC_PASSCODE = 'tom5615001';
 
     /**
-     * 1. GAS Code.gs テンプレート (リール2シート＋DATA(オイル) B..M列・6行目以降)
+     * 1. 旧GAS Code.gs テンプレート（互換用・非表示） (リール2シート＋DATA(オイル) B..M列・6行目以降)
      */
     const GAS_TEMPLATE_CODE = `/**
- * 中華リールスペック表(仮) 非公開スプレッドシート連携API (Code.gs)
+ * 中華リールスペック表(仮) 非公開データベース連携API (Code.gs)
  * スプレッドシートは「制限付き(非公開)」のまま、DATA(ベイト)・DATA(スピニング)・DATA(オイル)をJSONで配信します。
  */
 function doGet(e) {
@@ -1916,7 +1916,7 @@ function parseBB(inner, outer, width) {
     let oilProducts = [];
     let oilSortColumn = -1;
     let oilSortDirection = 'asc';
-    const GAS_URL_KEY = 'cdm_reel_gas_webapp_url';
+    const WORKER_API_URL_KEY = 'cdm_reel_worker_api_url';
     const SYNC_META_KEY = 'cdm_reel_sync_meta';
 
     const BAIT_FORM_URL_KEY = 'cdm_reel_bait_form_url';
@@ -1925,7 +1925,7 @@ function parseBB(inner, outer, width) {
 
     const DEFAULT_BAIT_FORM_URL = 'https://forms.gle/3mxGXzVExjvmWM3PA';
     const DEFAULT_SPINNING_FORM_URL = 'https://forms.gle/n1PSKUXYP8RxdFa77';
-    const DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxYgOGLtPCweYxLs2X0JDbuSo4O6COOBQRPQNtc2wBFjAqsL3HE4FerFuSS9HAxBOIa/exec';
+    const DEFAULT_WORKER_API_URL = 'https://cdm-reel-api.necomaniafactory.workers.dev/';
 
     let reelsDB = [];
     let selectedBaitId = '';
@@ -2281,20 +2281,20 @@ function parseBaitSheetRows(rows) {
     }
 
     /**
-     * 10. GAS Web App JSON API 同期
+     * 10. Cloudflare Workers + D1 API 同期
      */
-    let gasSyncInProgress = false;
+    let workerSyncInProgress = false;
 
-    async function syncFromGasApi(urlOverride = null, silent = false) {
-      const rawUrl = String(urlOverride || DEFAULT_GAS_API_URL || '').trim();
+    async function syncFromWorkerApi(urlOverride = null, silent = false) {
+      const rawUrl = String(DEFAULT_WORKER_API_URL || '').trim();
 
-      if (!rawUrl || !rawUrl.startsWith('https://script.google.com/')) {
-        if (!silent) showToast('有効なGAS URLを確認してください', 'error');
+      if (!rawUrl || !rawUrl.startsWith('https://cdm-reel-api.necomaniafactory.workers.dev')) {
+        if (!silent) showToast('Cloudflare Worker API URLを確認してください', 'error');
         return false;
       }
 
-      if (gasSyncInProgress) return false;
-      gasSyncInProgress = true;
+      if (workerSyncInProgress) return false;
+      workerSyncInProgress = true;
 
       const headerIcon = document.getElementById('header-sync-icon');
       const btnSpinner = document.getElementById('gas-btn-spinner');
@@ -2314,10 +2314,10 @@ function parseBaitSheetRows(rows) {
         const data = await res.json();
 
         if (!data || !Array.isArray(data.reels) || data.reels.length === 0) {
-          throw new Error('JSON内に有効なreels配列がありません');
+          throw new Error('Worker APIのJSONに有効なreels配列がありません');
         }
         if (data.oils !== undefined && !Array.isArray(data.oils)) {
-          throw new Error('JSON内のoils配列が不正です');
+          throw new Error('Worker APIのoils配列が不正です');
         }
 
         const receivedReels = data.reels.filter(
@@ -2334,30 +2334,30 @@ function parseBaitSheetRows(rows) {
           localStorage.setItem(OIL_STORAGE_KEY, JSON.stringify(oilProducts));
           renderOilProducts();
         }
-        localStorage.setItem(GAS_URL_KEY, DEFAULT_GAS_API_URL);
+        localStorage.setItem(WORKER_API_URL_KEY, DEFAULT_WORKER_API_URL);
         if (document.getElementById('gas-url-input')) {
-          document.getElementById('gas-url-input').value = DEFAULT_GAS_API_URL;
+          document.getElementById('gas-url-input').value = DEFAULT_WORKER_API_URL;
         }
 
-        saveDatabase('GAS 自動同期');
+        saveDatabase('Cloudflare D1 自動同期');
         refreshAllViews();
 
         const syncInfo = document.getElementById('gas-last-sync-info');
         if (syncInfo) {
-          syncInfo.textContent = `同期ステータス: 成功（${new Date().toLocaleString('ja-JP')} / ${reelsDB.length}機種）`;
+          syncInfo.textContent = `同期ステータス: Worker API接続成功（${new Date().toLocaleString('ja-JP')} / ${reelsDB.length}機種）`;
         }
 
         if (!silent) {
-          showToast(`スプレッドシートと同期完了（リール ${reelsDB.length} 機種 / オイル ${oilProducts.length} 製品）`, 'success');
+          showToast(`D1データベースと同期完了（リール ${reelsDB.length} 機種 / オイル ${oilProducts.length} 製品）`, 'success');
         }
         return true;
 
       } catch (err) {
-        console.error('GAS同期エラー:', err);
+        console.error('Worker API同期エラー:', err);
 
         const syncInfo = document.getElementById('gas-last-sync-info');
         if (syncInfo) {
-          syncInfo.textContent = `同期ステータス: 失敗（保存済みデータを使用）`;
+          syncInfo.textContent = `同期ステータス: Worker API接続失敗（保存済みデータを使用）`;
         }
 
         if (!silent) {
@@ -2366,7 +2366,7 @@ function parseBaitSheetRows(rows) {
         return false;
 
       } finally {
-        gasSyncInProgress = false;
+        workerSyncInProgress = false;
         if (headerIcon) headerIcon.classList.remove('animate-spin');
         if (btnSpinner) btnSpinner.classList.remove('animate-spin');
       }
@@ -3305,11 +3305,11 @@ function initEventListeners() {
         switchTab('sync');
 
         const urlInput = document.getElementById('gas-url-input');
-        const currentUrl = (urlInput && urlInput.value.trim()) || DEFAULT_GAS_API_URL;
-        localStorage.setItem(GAS_URL_KEY, DEFAULT_GAS_API_URL);
-        if (urlInput) urlInput.value = DEFAULT_GAS_API_URL;
+        const currentUrl = DEFAULT_WORKER_API_URL;
+        localStorage.setItem(WORKER_API_URL_KEY, DEFAULT_WORKER_API_URL);
+        if (urlInput) urlInput.value = DEFAULT_WORKER_API_URL;
 
-        await syncFromGasApi(currentUrl);
+        await syncFromWorkerApi(currentUrl);
       });
 
       // パスコードロック解除フォーム
@@ -3326,7 +3326,7 @@ function initEventListeners() {
             passcodeInput.value = '';
             passcodeError.classList.add('hidden');
             applySyncLockUI();
-            showToast('スプレッドシート連携のロックを解除しました', 'success');
+            showToast('データベース連携のロックを解除しました', 'success');
           } else {
             passcodeError.classList.remove('hidden');
             passcodeInput.focus();
@@ -3341,7 +3341,7 @@ function initEventListeners() {
         lockBtn.addEventListener('click', () => {
           isSyncUnlocked = false;
           applySyncLockUI();
-          showToast('スプレッドシート連携をロックしました', 'info');
+          showToast('データベース連携をロックしました', 'info');
         });
       }
 
@@ -3553,16 +3553,16 @@ function initEventListeners() {
         showToast('投稿フォームURLを保存しました', 'success');
       });
 
-      // GAS URL 保存＆同期（デフォルトURLを自動適用）
-      const gasInput = document.getElementById('gas-url-input');
-      localStorage.setItem(GAS_URL_KEY, DEFAULT_GAS_API_URL);
-      gasInput.value = DEFAULT_GAS_API_URL;
+      // Worker API URL設定＆同期（固定URLを自動適用）
+      const workerApiInput = document.getElementById('gas-url-input');
+      localStorage.setItem(WORKER_API_URL_KEY, DEFAULT_WORKER_API_URL);
+      workerApiInput.value = DEFAULT_WORKER_API_URL;
 
       document.getElementById('sync-gas-btn').addEventListener('click', async () => {
-        const url = gasInput.value.trim() || DEFAULT_GAS_API_URL;
-        localStorage.setItem(GAS_URL_KEY, DEFAULT_GAS_API_URL);
-        gasInput.value = DEFAULT_GAS_API_URL;
-        await syncFromGasApi(url);
+        const url = DEFAULT_WORKER_API_URL;
+        localStorage.setItem(WORKER_API_URL_KEY, DEFAULT_WORKER_API_URL);
+        workerApiInput.value = DEFAULT_WORKER_API_URL;
+        await syncFromWorkerApi(url);
       });
 
       // GAS コードモーダル
@@ -3767,7 +3767,7 @@ function initEventListeners() {
       if (count) count.textContent = countText;
       if (mobileCount) mobileCount.textContent = mobileCountText;
       if (!oilProducts.length) {
-        const message = 'オイル製品データがありません。DATA(オイル)シートのB6:Q以降を確認してください。';
+        const message = 'オイル製品データがありません。Cloudflare D1のオイルデータを確認してください。';
         if (cards) cards.innerHTML = `<p class="text-sm text-slate-400">${message}</p>`;
         if (tbody) tbody.innerHTML = `<tr><td colspan="9" class="py-6 px-3 text-center text-slate-500">${message}</td></tr>`;
         return;
@@ -3921,8 +3921,8 @@ function initEventListeners() {
       applySyncLockUI();
       refreshAllViews();
 
-      // ページ表示時にGASから最新データを自動取得
-      await syncFromGasApi(DEFAULT_GAS_API_URL, true);
+      // ページ表示時にCloudflare D1から最新データを自動取得
+      await syncFromWorkerApi(DEFAULT_WORKER_API_URL, true);
     });
   </script>
 
