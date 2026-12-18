@@ -1338,28 +1338,28 @@
         <!-- 非公開スプレッドシートとの2つの同期方式 -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
 
-          <!-- Option A: GAS Webアプリ JSON API 同期 -->
+          <!-- Option A: Cloudflare Workers API 同期 -->
           <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl flex flex-col justify-between space-y-5">
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-bold">OPTION A : GAS API SYNC</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-bold">OPTION A : CLOUDFLARE D1 API</span>
                 <span class="text-[11px] text-emerald-400 font-medium flex items-center gap-1">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                   シート非公開のまま自動同期
                 </span>
               </div>
-              <h3 class="text-base sm:text-lg font-bold text-white">Google Apps Script (GAS) ウェブアプリ連携</h3>
+              <h3 class="text-base sm:text-lg font-bold text-white">Cloudflare Workers + D1 データベース連携</h3>
               <p class="text-xs text-slate-400 leading-relaxed">
-                スプレッドシートの共有設定を<strong>「制限付き（非公開）」</strong>のまま維持しつつ、<code class="text-slate-200">DATA(ベイト)</code>（B〜AO列・5行目以降）と <code class="text-slate-200">DATA(スピニング)</code>（B〜Y列・5行目以降）の整形済みデータだけをJSONとして取得します。
+                Cloudflare D1からベイト・スピニング・ベアリング・オイルのデータを読み込みます。Google Sheets / GAS は移行完了までバックアップとして残します。
               </p>
 
               <div class="pt-2 space-y-2">
-                <label for="gas-url-input" class="block text-xs font-semibold text-slate-300">GAS ウェブアプリURL (<code class="text-cyan-400">script.google.com/macros/s/.../exec</code>)</label>
-                <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/AKfycbxYgOGLtPCweYxLs2X0JDbuSo4O6COOBQRPQNtc2wBFjAqsL3HE4FerFuSS9HAxBOIa/exec" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400">
+                <label for="gas-url-input" class="block text-xs font-semibold text-slate-300">Cloudflare Worker API URL</label>
+                <input id="gas-url-input" type="url" placeholder="https://cdm-reel-api.necomaniafactory.workers.dev" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400">
               </div>
 
               <div id="gas-last-sync-info" class="text-[11px] font-mono text-slate-400 bg-slate-950/70 border border-slate-800/80 rounded-xl px-3 py-2">
-                同期ステータス: 未同期（URL未設定）
+                同期ステータス: 未同期（Worker API未接続）
               </div>
             </div>
 
@@ -1370,7 +1370,7 @@
               </button>
               <button id="open-gas-modal-btn" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-300 text-xs font-semibold flex items-center gap-1.5 transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-                Code.gs を表示
+                旧GASコードを表示（予備）
               </button>
             </div>
           </div>
@@ -1930,7 +1930,7 @@ function parseBB(inner, outer, width) {
 
     const DEFAULT_BAIT_FORM_URL = 'https://forms.gle/3mxGXzVExjvmWM3PA';
     const DEFAULT_SPINNING_FORM_URL = 'https://forms.gle/n1PSKUXYP8RxdFa77';
-    const DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxYgOGLtPCweYxLs2X0JDbuSo4O6COOBQRPQNtc2wBFjAqsL3HE4FerFuSS9HAxBOIa/exec';
+    const DEFAULT_GAS_API_URL = 'https://cdm-reel-api.necomaniafactory.workers.dev';
 
     let reelsDB = [];
     let selectedBaitId = '';
@@ -2286,15 +2286,15 @@ function parseBaitSheetRows(rows) {
     }
 
     /**
-     * 10. GAS Web App JSON API 同期
+     * 10. Cloudflare Workers API 同期
      */
     let gasSyncInProgress = false;
 
     async function syncFromGasApi(urlOverride = null, silent = false) {
       const rawUrl = String(urlOverride || DEFAULT_GAS_API_URL || '').trim();
 
-      if (!rawUrl || !rawUrl.startsWith('https://script.google.com/')) {
-        if (!silent) showToast('有効なGAS URLを確認してください', 'error');
+      if (!rawUrl || !/^https:\/\//i.test(rawUrl)) {
+        if (!silent) showToast('有効なWorker API URLを確認してください', 'error');
         return false;
       }
 
@@ -2344,7 +2344,7 @@ function parseBaitSheetRows(rows) {
           document.getElementById('gas-url-input').value = DEFAULT_GAS_API_URL;
         }
 
-        saveDatabase('GAS 自動同期');
+        saveDatabase('Cloudflare D1 自動同期');
         refreshAllViews();
 
         const syncInfo = document.getElementById('gas-last-sync-info');
@@ -2353,12 +2353,12 @@ function parseBaitSheetRows(rows) {
         }
 
         if (!silent) {
-          showToast(`スプレッドシートと同期完了（リール ${reelsDB.length} 機種 / オイル ${oilProducts.length} 製品）`, 'success');
+          showToast(`D1データベースと同期完了（リール ${reelsDB.length} 機種 / オイル ${oilProducts.length} 製品）`, 'success');
         }
         return true;
 
       } catch (err) {
-        console.error('GAS同期エラー:', err);
+        console.error('Worker API同期エラー:', err);
 
         const syncInfo = document.getElementById('gas-last-sync-info');
         if (syncInfo) {
@@ -3558,7 +3558,7 @@ function initEventListeners() {
         showToast('投稿フォームURLを保存しました', 'success');
       });
 
-      // GAS URL 保存＆同期（デフォルトURLを自動適用）
+      // Worker API URL 保存＆同期（デフォルトURLを自動適用）
       const gasInput = document.getElementById('gas-url-input');
       localStorage.setItem(GAS_URL_KEY, DEFAULT_GAS_API_URL);
       gasInput.value = DEFAULT_GAS_API_URL;
@@ -3926,7 +3926,7 @@ function initEventListeners() {
       applySyncLockUI();
       refreshAllViews();
 
-      // ページ表示時にGASから最新データを自動取得
+      // ページ表示時にCloudflare D1から最新データを自動取得
       await syncFromGasApi(DEFAULT_GAS_API_URL, true);
     });
   </script>
