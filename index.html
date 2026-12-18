@@ -1688,12 +1688,13 @@ function doGet(e) {
     });
   }
 
-  // 3. DATA(オイル): B列(2)〜N列(14), 6行目以降
+  // 3. DATA(オイル): B列(2)〜Q列(17), 6行目以降
   // B:分類 C:メーカー D:製品名 E:形態 F:容量 G:製品定価 H:1ml参考価格
-  // I:適合重量下限 J:適合重量上限 K:ソルト耐性 L:成分・仕様 M:特性・用途 N:評価ポイント O:公式URL P:公式引用文 Q:引用参照元URL
+  // I:適合重量下限 J:適合重量上限 K:ソルト耐性 L:成分・仕様 M:特性・用途
+  // N:科学的根拠に基づく評価ポイント O:公式URL P:ベアリング適合公式の引用文 Q:引用参照元URL
   if (oilSheet && oilSheet.getLastRow() >= 6) {
     const numRows = oilSheet.getLastRow() - 5;
-    const values = oilSheet.getRange(6, 2, numRows, 13).getDisplayValues();
+    const values = oilSheet.getRange(6, 2, numRows, 16).getDisplayValues();
     values.forEach((row, idx) => {
       if (row.every(value => String(value || '').trim() === '')) return;
       oils.push({
@@ -1710,7 +1711,10 @@ function doGet(e) {
         salt: String(row[9] || '').trim(),
         specs: String(row[10] || '').trim(),
         features: String(row[11] || '').trim(),
-        url: String(row[12] || '').trim()
+        evaluationPoints: String(row[12] || '').trim(),
+        url: String(row[13] || '').trim(),
+        bearingOfficialQuote: String(row[14] || '').trim(),
+        bearingReferenceUrl: String(row[15] || '').trim()
       });
     });
   }
@@ -1762,6 +1766,7 @@ function parseBB(inner, outer, width) {
     width: w
   };
 }
+
 `;
 
     /**
