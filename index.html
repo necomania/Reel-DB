@@ -2025,7 +2025,24 @@
 
 function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
   const ac = accent === 'emerald' ? 'emerald' : 'cyan';
-  const dim = bb ? formatBBDim(bb) : '—';
+    const dim = bb ? formatBBDim(bb) : '—';
+
+  const collarHtml = bb?.collarPresent
+    ? `
+      <div class="mt-2 rounded-lg border border-amber-500/30 bg-amber-950/20 px-3 py-2">
+        <div class="text-[11px] font-semibold text-amber-300 mb-1">
+          カラー装着
+        </div>
+        <div class="font-mono text-sm font-semibold text-amber-200">
+          ${escapeHtml([
+            bb.collarInner,
+            bb.collarOuter,
+            bb.collarWidth
+          ].join(' × '))} mm
+        </div>
+      </div>
+    `
+    : '';
 
   const cardBorderClass =
     ac === 'emerald' ? 'border-emerald-500/25' : 'border-cyan-500/25';
@@ -2064,6 +2081,7 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
           <div class="font-mono text-lg sm:text-xl font-bold ${dimValueClass} whitespace-nowrap">
             ${escapeHtml(dim)}
           </div>
+                    ${collarHtml}
         </div>
       </div>
 
