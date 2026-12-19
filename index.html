@@ -6,8 +6,6 @@
   <title>CDM Reel Journal｜中華リールスペックとベアリングとあれこれ。</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- SheetJS CDN (.xlsx / .csv 読み込み用) -->
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
   <!-- Google Fonts: Inter & JetBrains Mono & Noto Sans JP -->
   <link rel="icon" type="image/png" href="top_icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -173,55 +171,6 @@
   <!-- 通知トースト (alert代替) -->
   <div id="toast-container" class="fixed bottom-4 right-2 sm:right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-2 sm:px-0"></div>
 
-  <!-- 確認モーダル (confirm代替) -->
-  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3 sm:p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl">
-      <div class="flex items-center gap-3 text-amber-400 mb-3">
-        <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-        <h3 id="confirm-title" class="text-lg font-bold text-white">確認</h3>
-      </div>
-      <p id="confirm-message" class="text-sm text-slate-300 leading-relaxed mb-6">この操作を実行してもよろしいですか？</p>
-      <div class="flex justify-end gap-3">
-        <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium transition-colors">キャンセル</button>
-        <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold shadow-lg transition-colors">実行する</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- GASコード表示モーダル -->
-  <div id="gas-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-2 sm:p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-4 sm:px-5 py-4 bg-slate-850 border-b border-slate-800 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Code.gs</span>
-          <h3 class="text-sm sm:text-base font-bold text-white">非公開データベース連携用 Google Apps Script</h3>
-        </div>
-        <button id="close-gas-modal" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-300">
-        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1.5 text-xs">
-          <p class="font-semibold text-cyan-400">セットアップ手順（1分で完了・シートは非公開のままでOK）</p>
-          <ol class="list-decimal list-inside space-y-1 text-slate-300">
-            <li>スプレッドシートのメニューから <strong>「拡張機能」＞「Apps Script」</strong> を開きます。</li>
-            <li>エディタ内の既存コードをすべて消し、下の <code class="text-cyan-300">Code.gs</code> を貼り付けて保存します。</li>
-            <li>右上の <strong>「デプロイ」＞「新しいデプロイ」</strong> をクリックし、種類で <strong>「ウェブアプリ」</strong> を選択します。</li>
-            <li>「次のユーザーとして実行：<strong>自分</strong>」「アクセスできるユーザー：<strong>全員</strong>」にしてデプロイします（※スプレッドシート自体は非公開のままでDATAシートのみ読み取り専用JSONとして配信されます）。</li>
-            <li>発行された <strong>ウェブアプリURL（.../exec）</strong> をサイトの共通設定に登録してください（通常の閲覧者による入力は不要です）。</li>
-          </ol>
-        </div>
-
-        <div class="relative">
-          <button id="copy-gas-code-btn" class="absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold shadow-lg flex items-center gap-1.5 transition-colors">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-            コードをコピー
-          </button>
-          <pre id="gas-code-block" class="bg-slate-950 border border-slate-800 rounded-xl p-4 pt-12 font-mono text-[11px] sm:text-xs text-emerald-300 overflow-x-auto leading-relaxed select-all"></pre>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- ヘッダー -->
   <header id="site-header" class="relative z-20 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
@@ -307,7 +256,7 @@
           <!-- 同期ステータス・件数バッジ（PC表示） -->
           <div class="hidden sm:inline-flex items-center gap-2 bg-slate-850 border border-slate-800 px-3 py-1 rounded-lg text-xs whitespace-nowrap shrink-0">
             <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span id="sync-source-label" class="text-slate-400">内蔵プリセット</span>
+            <span id="sync-source-label" class="text-slate-400">D1未同期</span>
             <span class="text-slate-600">|</span>
             <span class="text-slate-400">収録:</span>
             <span id="header-reel-count" class="font-mono font-semibold text-white">0</span>
@@ -1303,7 +1252,7 @@
           </div>
           <h2 class="text-lg sm:text-xl font-bold text-white">データベース連携（ロック中）</h2>
           <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            D1同期・ファイル取込・バックアップ出力などの連携操作を行うには、管理者パスコードを入力してロックを解除してください。
+            D1同期およびデータのバックアップ出力を行うには、管理者パスコードを入力してロックを解除してください。
           </p>
         </div>
 
@@ -1335,110 +1284,42 @@
           </button>
         </div>
 
-        <!-- D1 API同期とローカルファイル取込 -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
-
-          <!-- Option A: Cloudflare Workers + D1 API 同期 -->
+        <!-- Cloudflare D1 API同期・バックアップ -->
+        <div class="grid grid-cols-1 gap-4 sm:gap-6">
           <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl flex flex-col justify-between space-y-5">
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-bold">OPTION A : CLOUDFLARE D1 API</span>
-                <span class="text-[11px] text-emerald-400 font-medium flex items-center gap-1">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                  シート非公開のまま自動同期
-                </span>
+                <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-bold">CLOUDFLARE D1 API</span>
               </div>
               <h3 class="text-base sm:text-lg font-bold text-white">Cloudflare Workers + D1 データベース連携</h3>
               <p class="text-xs text-slate-400 leading-relaxed">
-                Cloudflare Workersを経由して、Cloudflare D1に登録済みのリール・ベアリング・オイル情報を読み取り専用JSONとして取得します。閲覧者側でスプレッドシートやGASの設定は必要ありません。
+                Cloudflare Workersを経由して、Cloudflare D1を正式なデータ管理元として、リール・ベアリング・オイル情報を読み取り専用JSONで取得します。
               </p>
 
               <div class="pt-2 space-y-2">
-                <label for="gas-url-input" class="block text-xs font-semibold text-slate-300">Cloudflare Worker API URL</label>
-                <input id="gas-url-input" type="url" readonly value="https://cdm-reel-api.necomaniafactory.workers.dev/" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400">
+                <label for="worker-api-url-input" class="block text-xs font-semibold text-slate-300">Cloudflare Worker API URL</label>
+                <input id="worker-api-url-input" type="url" readonly value="https://cdm-reel-api.necomaniafactory.workers.dev/" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400">
               </div>
 
-              <div id="gas-last-sync-info" class="text-[11px] font-mono text-slate-400 bg-slate-950/70 border border-slate-800/80 rounded-xl px-3 py-2">
+              <div id="worker-last-sync-info" class="text-[11px] font-mono text-slate-400 bg-slate-950/70 border border-slate-800/80 rounded-xl px-3 py-2">
                 同期ステータス: Cloudflare D1 接続待機中
               </div>
             </div>
 
             <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center gap-2.5">
-              <button id="sync-gas-btn" class="flex-1 min-w-[160px] px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs sm:text-sm font-bold shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 transition-all">
-                <svg id="gas-btn-spinner" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <button id="sync-worker-btn" class="flex-1 min-w-[160px] px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs sm:text-sm font-bold shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 transition-all">
+                <svg id="worker-btn-spinner" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                 D1から最新データを取得
               </button>
-              <button id="open-gas-modal-btn" class="hidden px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-300 text-xs font-semibold flex items-center gap-1.5 transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-                Code.gs を表示
-              </button>
-            </div>
-          </div>
-
-          <!-- Option B: ゼロ設定 .xlsx / .csv ファイル直接インポート -->
-          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl flex flex-col justify-between space-y-5">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-mono font-bold">OPTION B : ZERO-SETUP FILE IMPORT</span>
-                <span class="text-[11px] text-slate-400">完全ローカル処理</span>
-              </div>
-              <h3 class="text-base sm:text-lg font-bold text-white">.xlsx / .csv ファイル直接インポート</h3>
-              <p class="text-xs text-slate-400 leading-relaxed">
-                スプレッドシートからダウンロードした <strong>Excel形式（.xlsx）</strong> または <strong>CSV形式（.csv）</strong> をドロップすると、<code class="text-slate-200">DATA(ベイト)</code>・<code class="text-slate-200">DATA(スピニング)</code> シートを自動解析して即座にデータベースを更新します。
-              </p>
-
-              <!-- ドラッグ＆ドロップエリア -->
-              <div id="file-drop-zone" class="mt-2 border-2 border-dashed border-slate-700 hover:border-amber-400/70 bg-slate-950/60 hover:bg-slate-950 rounded-2xl p-6 text-center cursor-pointer transition-all group">
-                <input id="spreadsheet-file-input" type="file" accept=".xlsx,.xls,.csv" class="hidden">
-                <div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 group-hover:border-amber-500/40 mx-auto flex items-center justify-center text-amber-400 mb-2.5 transition-colors">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
-                </div>
-                <p class="text-xs sm:text-sm font-semibold text-slate-200">ここに <span class="text-amber-300">.xlsx</span> または <span class="text-amber-300">.csv</span> をドラッグ＆ドロップ</p>
-                <p class="text-[11px] text-slate-500 mt-1">またはクリックしてファイルを選択（サーバー送信なし・ブラウザ内で完結）</p>
-              </div>
             </div>
 
-            <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <button id="export-csv-btn" class="px-3 py-2 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700 text-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-colors">
-                  CSV出力
-                </button>
-                <button id="export-json-btn" class="px-3 py-2 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700 text-cyan-300 text-xs font-semibold flex items-center gap-1.5 transition-colors">
-                  JSON出力
-                </button>
-              </div>
-              <button id="reset-db-btn" class="px-3 py-2 rounded-xl bg-rose-950/40 hover:bg-rose-900/50 border border-rose-800/50 text-rose-300 text-xs font-semibold transition-colors">
-                初期プリセットに戻す
-              </button>
+            <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center gap-2">
+              <span class="text-xs text-slate-400 mr-1">取得データのバックアップ：</span>
+              <button id="export-csv-btn" class="px-3 py-2 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700 text-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-colors">CSV出力</button>
+              <button id="export-json-btn" class="px-3 py-2 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700 text-cyan-300 text-xs font-semibold flex items-center gap-1.5 transition-colors">JSON出力</button>
             </div>
           </div>
         </div>
-
-        <!-- スプレッドシート列マッピング仕様リファレンス -->
-        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5">
-          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">スプレッドシート列構造マッピング仕様（自動パース対象）</h4>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 text-xs">
-            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
-              <div class="font-bold text-cyan-400 flex items-center justify-between">
-                <span>シート名: DATA(ベイト)</span>
-                <span class="font-mono text-[11px] text-slate-500">C〜AP列 / 5行目以降</span>
-              </div>
-              <p class="text-slate-400 leading-relaxed">
-                <span class="text-slate-200 font-mono">C:</span> Brand / <span class="text-slate-200 font-mono">D:</span> Model / <span class="text-slate-200 font-mono">E:</span> BodyType / <span class="text-slate-200 font-mono">F-K:</span> 基本スペック / <span class="text-slate-200 font-mono">L:</span> Brake Type / <span class="text-slate-200 font-mono">M:</span> Reel Weight / <span class="text-slate-200 font-mono">N:</span> Cast Weight / <span class="text-slate-200 font-mono">O-Q:</span> Line Capacity 1〜3 / <span class="text-slate-200 font-mono">R-AO:</span> 8部位ベアリング(内×外×幅) / <span class="text-slate-200 font-mono">AP:</span> 備考
-              </p>
-            </div>
-            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
-              <div class="font-bold text-emerald-400 flex items-center justify-between">
-                <span>シート名: DATA(スピニング)</span>
-                <span class="font-mono text-[11px] text-slate-500">B〜Y列 / 5行目以降</span>
-              </div>
-              <p class="text-slate-400 leading-relaxed">
-                <span class="text-slate-200 font-mono">B:</span> Brand / <span class="text-slate-200 font-mono">C:</span> Model / <span class="text-slate-200 font-mono">D:</span> ギア比 / <span class="text-slate-200 font-mono">E:</span> 巻上長 / <span class="text-slate-200 font-mono">F:</span> スプール径 / <span class="text-slate-200 font-mono">G-X:</span> 6部位ベアリング(010 Spool, 035 Roller, 053 Pinion, 073 Drive A, 080 Drive B, Handle) / <span class="text-slate-200 font-mono">Y:</span> 備考
-              </p>
-            </div>
-          </div>
-        </div>
-
       </div>
     </section>
 
@@ -1583,186 +1464,13 @@
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- アプリケーションロジック & 初期プリセットデータベース                     -->
+  <!-- アプリケーションロジック & Cloudflare D1連携                         -->
   <!-- ===================================================================== -->
   <script>
     /**
      * データベース連携タブ用パスコード
      */
     const SYNC_PASSCODE = 'tom5615001';
-
-    /**
-     * 1. 旧GAS Code.gs テンプレート（互換用・非表示） (リール2シート＋DATA(オイル) B..M列・6行目以降)
-     */
-    const GAS_TEMPLATE_CODE = `/**
- * 中華リールスペック表(仮) 非公開データベース連携API (Code.gs)
- * スプレッドシートは「制限付き(非公開)」のまま、DATA(ベイト)・DATA(スピニング)・DATA(オイル)をJSONで配信します。
- */
-function doGet(e) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const baitSheet = ss.getSheetByName('DATA(ベイト)');
-  const spinSheet = ss.getSheetByName('DATA(スピニング)');
-  const oilSheet = ss.getSheetByName('DATA(オイル)');
-
-  const reels = [];
-  const oils = [];
-
-  // 1. DATA(ベイト): C列(3)〜AP列(42), 5行目以降（C列=Brand, D列=Model, E列=BodyType）
-  if (baitSheet && baitSheet.getLastRow() >= 5) {
-    const numRows = baitSheet.getLastRow() - 4;
-    const lastCol = Math.max(baitSheet.getLastColumn(), 42);
-    const values = baitSheet.getRange(5, 3, numRows, lastCol - 2).getValues();
-    values.forEach((row, idx) => {
-      const brand = String(row[0] || '').trim();
-      const model = String(row[1] || '').trim();
-      if (!brand && !model) return;
-
-      reels.push({
-        id: 'bait-' + (idx + 5) + '-' + (brand + '-' + model).toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-        type: 'bait',
-        brand: brand || '不明',
-        model: model || '名称未設定',
-        bodyType: String(row[2] || '').trim(),
-        gearRatio: parseNum(row[3]),
-        windingLength: parseNum(row[4]),
-        spoolDia: parseNum(row[5]),
-        spoolWidth: parseNum(row[6]),
-        spoolWeightMain: String(row[7] || '').trim(),
-        spoolWeightSub: String(row[8] || '').trim(),
-        brakeType: String(row[9] || '').trim(),
-        reelWeight: parseNum(row[10]),
-        castWeight: parseNum(row[11]),
-        lineCapacity1: String(row[12] || '').trim(),
-        lineCapacity2: String(row[13] || '').trim(),
-        lineCapacity3: String(row[14] || '').trim(),
-        note: String(row[15] || '').trim(),
-        bearings: {
-          spool:       parseBB(row[16], row[17], row[18]),
-          sideCover:   parseBB(row[19], row[20], row[21]),
-          pinionOuter: parseBB(row[22], row[23], row[24]),
-          clutchCam:   parseBB(row[25], row[26], row[27]),
-          handle:      parseBB(row[28], row[29], row[30]),
-          gearShaft:   parseBB(row[31], row[32], row[33]),
-          wormGear:    parseBB(row[34], row[35], row[36]),
-          wormCover:   parseBB(row[37], row[38], row[39])
-        },
-      });
-    });
-  }
-
-  // 2. DATA(スピニング): C列(3)〜AD列(30), 5行目以降
-  if (spinSheet && spinSheet.getLastRow() >= 5) {
-    const numRows = spinSheet.getLastRow() - 4;
-    const values = spinSheet.getRange(5, 3, numRows, 28).getValues();
-
-    values.forEach((row, idx) => {
-      const brand = String(row[0] || '').trim();
-      const model = String(row[1] || '').trim();
-      if (!brand && !model) return;
-
-      reels.push({
-        id: 'spin-' + (idx + 5) + '-' + (brand + '-' + model).toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-        type: 'spinning',
-        brand: brand || '不明',
-        model: model || '名称未設定',
-        spoolSize: String(row[2] || '').trim(),
-        spoolDia: parseNum(row[3]),
-        gearRatio: parseNum(row[4]),
-        windingLength: parseNum(row[5]),
-        fixedHandle: String(row[6] || '').trim(),
-        reelWeight: parseNum(row[7]),
-        lineCapacity: String(row[8] || '').trim(),
-        note: String(row[9] || '').trim(),
-        spoolWidth: null,
-        spoolWeightMain: null,
-        spoolWeightSub: null,
-        bearings: {
-          spool:  parseBB(row[10], row[11], row[12]),
-          roller: parseBB(row[13], row[14], row[15]),
-          pinion: parseBB(row[16], row[17], row[18]),
-          driveA: parseBB(row[19], row[20], row[21]),
-          driveB: parseBB(row[22], row[23], row[24]),
-          handle: parseBB(row[25], row[26], row[27])
-        },
-      });
-    });
-  }
-
-  // 3. DATA(オイル): B列(2)〜N列(14), 6行目以降
-  // B:分類 C:メーカー D:製品名 E:形態 F:容量 G:製品定価 H:1ml参考価格
-  // I:適合重量下限 J:適合重量上限 K:ソルト耐性 L:成分・仕様 M:特性・用途 N:評価ポイント O:公式URL P:公式引用文 Q:引用参照元URL
-  if (oilSheet && oilSheet.getLastRow() >= 6) {
-    const numRows = oilSheet.getLastRow() - 5;
-    const values = oilSheet.getRange(6, 2, numRows, 13).getDisplayValues();
-    values.forEach((row, idx) => {
-      if (row.every(value => String(value || '').trim() === '')) return;
-      oils.push({
-        id: 'oil-' + (idx + 6),
-        group: String(row[0] || '').trim(),
-        brand: String(row[1] || '').trim(),
-        product: String(row[2] || '').trim(),
-        form: String(row[3] || '').trim(),
-        capacity: String(row[4] || '').trim(),
-        listPrice: String(row[5] || '').trim(),
-        price: String(row[6] || '').trim(),
-        weightMin: String(row[7] || '').trim(),
-        weightMax: String(row[8] || '').trim(),
-        salt: String(row[9] || '').trim(),
-        specs: String(row[10] || '').trim(),
-        features: String(row[11] || '').trim(),
-        url: String(row[12] || '').trim()
-      });
-    });
-  }
-
-  const payload = {
-    status: 'ok',
-    updatedAt: new Date().toISOString(),
-    count: reels.length,
-    reels: reels,
-    oils: oils
-  };
-
-  return ContentService
-    .createTextOutput(JSON.stringify(payload))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-/**
- * 数値変換
- */
-function parseNum(value) {
-  if (value === null || value === undefined || value === '') {
-    return null;
-  }
-
-  const str = String(value).trim();
-  if (!str || str === '-') return null;
-
-  const num = parseFloat(str.replace(/,/g, '').replace(/[^\d.-]/g, ''));
-
-  return Number.isFinite(num) ? num : null;
-}
-
-/**
- * ベアリング寸法変換
- */
-function parseBB(inner, outer, width) {
-  const i = parseNum(inner);
-  const o = parseNum(outer);
-  const w = parseNum(width);
-
-  if (i === null && o === null && w === null) {
-    return null;
-  }
-
-  return {
-    inner: i,
-    outer: o,
-    width: w
-  };
-}
-`;
 
     /**
      * 2. ミニチュアベアリング規格データベース
@@ -1853,60 +1561,6 @@ function parseBB(inner, outer, width) {
       { key: 'handle', code: '---', label: 'Handle bearing', jp: 'ハンドルノブベアリング' }
     ];
 
-    /**
-     * 5. 初期プリセットリールデータ
-     */
-    const INITIAL_REELS = [
-      {
-        id: 'anatono-silver-rhino', type: 'bait', brand: 'ANATONO', model: 'SILVER RHINO',
-        gearRatio: 7.0, windingLength: 65.9, spoolDia: 30.0, spoolWidth: 22.6, spoolWeightMain: 5.4, spoolWeightSub: null,
-        notes: '30×22.6mmスプール / ギア比7.0 / 巻上長65.9cm / メインスプール5.4g',
-        bearings: { spool: null, sideCover: null, pinionOuter: null, clutchCam: null, handle: null, gearShaft: null, wormGear: null, wormCover: null }
-      },
-           {
-        id: 'tsurinoya-kf-50l', type: 'bait', brand: 'TSURINOYA', model: 'KF-50L',
-        gearRatio: 7.0, windingLength: 65.9, spoolDia: 30.0, spoolWidth: 22.4, spoolWeightMain: null, spoolWeightSub: null,
-        notes: '30×22.4mmスプール / Spool BB 8×3×4 / Side BB 8×3×4',
-        bearings: { spool: { outer: 8, inner: 3, width: 4 }, sideCover: { outer: 8, inner: 3, width: 4 }, pinionOuter: null, clutchCam: null, handle: null, gearShaft: null, wormGear: null, wormCover: null }
-      },
-      {
-        id: 'unknown-atd200', type: 'bait', brand: '不明', model: 'ATD200',
-        gearRatio: 7.1, windingLength: 82.5, spoolDia: 37.0, spoolWidth: 26.4, spoolWeightMain: null, spoolWeightSub: null,
-        notes: '37×26.4mmスプール / Spool 10×5×4 / Side 10×3×4 / Handle 14×8×4 / Gear 9×5×3 / Worm 7×4×2',
-        bearings: { spool: { outer: 10, inner: 5, width: 4 }, sideCover: { outer: 10, inner: 3, width: 4 }, pinionOuter: null, clutchCam: null, handle: { outer: 14, inner: 8, width: 4 }, gearShaft: { outer: 9, inner: 5, width: 3 }, wormGear: { outer: 7, inner: 4, width: 2 }, wormCover: null }
-      },
-      // スピニングリール
-      {
-        id: 'unknown-mk1500s', type: 'spinning', brand: '不明 (OEM)', model: 'MK1500S',
-        gearRatio: 5.2, windingLength: 65.3, spoolDia: 40.0, spoolWidth: 14.5, spoolWeightMain: null, spoolWeightSub: null,
-        notes: '1500番シャロースプールスピニング・エリアトラウト/アジング向け',
-        bearings: {
-          spool: { outer: 11, inner: 7, width: 3 }, roller: { outer: 7, inner: 4, width: 2.5 },
-          pinion: { outer: 13, inner: 7, width: 4 }, driveA: { outer: 14, inner: 7, width: 5 },
-          driveB: { outer: 11, inner: 7, width: 3 }, handle: { outer: 7, inner: 4, width: 2.5 }
-        }
-      },
-      {
-        id: 'histar-aurora-2000s', type: 'spinning', brand: 'Histar', model: 'Aurora Air 2000S',
-        gearRatio: 5.2, windingLength: 68.6, spoolDia: 42.0, spoolWidth: 15.0, spoolWeightMain: 21.5, spoolWeightSub: null,
-        notes: 'カーボンローター採用軽量スピニング・ラインローラー2BB化対応',
-        bearings: {
-          spool: { outer: 10, inner: 6, width: 3 }, roller: { outer: 7, inner: 4, width: 2.5 },
-          pinion: { outer: 14, inner: 7, width: 5 }, driveA: { outer: 14, inner: 7, width: 5 },
-          driveB: { outer: 13, inner: 7, width: 4 }, handle: { outer: 7, inner: 4, width: 2.5 }
-        }
-      },
-      {
-        id: 'seasir-stream-1000s', type: 'spinning', brand: 'SEASIR', model: 'STREAM 1000S',
-        gearRatio: 5.2, windingLength: 62.2, spoolDia: 38.0, spoolWidth: 13.5, spoolWeightMain: 18.4, spoolWeightSub: null,
-        notes: '渓流・アジング向け1000Sシャロースプールモデル',
-        bearings: {
-          spool: { outer: 11, inner: 7, width: 3 }, roller: { outer: 7, inner: 4, width: 2.5 },
-          pinion: { outer: 12, inner: 7, width: 3.5 }, driveA: { outer: 14, inner: 7, width: 5 },
-          driveB: { outer: 11, inner: 7, width: 3 }, handle: { outer: 7, inner: 4, width: 2.5 }
-        }
-      }
-    ];
 
     /**
      * 6. 状態管理 & Storage Keys
@@ -1958,22 +1612,6 @@ function parseBB(inner, outer, width) {
       }, 3600);
     }
 
-    function openConfirm(title, message, onConfirm) {
-      const modal = document.getElementById('confirm-modal');
-      document.getElementById('confirm-title').textContent = title;
-      document.getElementById('confirm-message').textContent = message;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-
-      const okBtn = document.getElementById('confirm-ok-btn');
-      const cancelBtn = document.getElementById('confirm-cancel-btn');
-      const cleanup = () => {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      };
-      okBtn.onclick = () => { cleanup(); onConfirm(); };
-      cancelBtn.onclick = cleanup;
-    }
 
     function copyTextToClipboard(text, label = 'コピーしました') {
       const ta = document.createElement('textarea');
@@ -2080,7 +1718,8 @@ function parseBB(inner, outer, width) {
       } catch (e) {
         console.error(e);
       }
-      reelsDB = JSON.parse(JSON.stringify(INITIAL_REELS));
+      // D1取得前にキャッシュがない場合は空配列で待機します。内蔵プリセットは使用しません。
+      reelsDB = [];
     }
 
     function saveDatabase(sourceDesc = null) {
@@ -2105,179 +1744,22 @@ function parseBB(inner, outer, width) {
       const metaRaw = localStorage.getItem(SYNC_META_KEY);
       const sourceLabel = document.getElementById('sync-source-label');
       const statusDot = document.getElementById('sync-status-dot');
-      const gasInfo = document.getElementById('gas-last-sync-info');
+      const workerSyncInfo = document.getElementById('worker-last-sync-info');
 
       if (metaRaw) {
         try {
           const meta = JSON.parse(metaRaw);
           sourceLabel.textContent = meta.source;
           statusDot.className = 'w-2 h-2 rounded-full bg-cyan-400';
-          if (gasInfo) {
-            gasInfo.textContent = `最終反映: ${meta.updatedAt} (${meta.source})`;
+          if (workerSyncInfo) {
+            workerSyncInfo.textContent = `最終反映: ${meta.updatedAt} (${meta.source})`;
           }
         } catch (e) {}
       } else {
-        sourceLabel.textContent = '内蔵プリセット';
-        statusDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        sourceLabel.textContent = 'D1未同期';
+        statusDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        if (workerSyncInfo) workerSyncInfo.textContent = '同期ステータス: D1データ未取得';
       }
-    }
-
-    /**
-     * 9. スプレッドシート / Excel / CSV パーサー
-     */
-    function parseNum(v) {
-      if (v === '' || v === null || v === undefined || v === '-' || v === 'Nothing') return null;
-      const n = parseFloat(String(v).replace(/[^0-9.-]/g, ''));
-      return isNaN(n) ? null : n;
-    }
-
-    function parseBB(innerVal, outerVal, widthVal) {
-      const inner = parseNum(innerVal);
-      const outer = parseNum(outerVal);
-      const width = parseNum(widthVal);
-      if (!outer && !inner && !width) return null;
-      return { inner, outer, width };
-    }
-
-function parseBaitSheetRows(rows) {
-  const result = [];
-  for (let r = 4; r < rows.length; r++) {
-    const row = rows[r] || [];
-    // C列(2)=Brand, D列(3)=Model, E列(4)=BodyType, ..., L列(11)=BrakeType
-    const brand = String(row[2] ?? '').trim();
-    const model = String(row[3] ?? '').trim();
-    if (!brand && !model) continue;
-    if (brand.toLowerCase() === 'brand' && model.toLowerCase() === 'model') continue;
-
-    result.push({
-      id: `bait-imp-${r}-${(brand + '-' + model).toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-      type: 'bait',
-      brand: brand || '不明',
-      model: model || '名称未設定',
-      bodyType: String(row[4] ?? '').trim(),
-      gearRatio: parseNum(row[5]),
-      windingLength: parseNum(row[6]),
-      spoolDia: parseNum(row[7]),
-      spoolWidth: parseNum(row[8]),
-      spoolWeightMain: String(row[9] ?? '').trim(),
-      spoolWeightSub: String(row[10] ?? '').trim(),
-      brakeType: String(row[11] ?? '').trim(),
-      reelWeight: parseNum(row[12]),
-      castWeight: parseNum(row[13]),
-      lineCapacity1: String(row[14] ?? '').trim(),
-      lineCapacity2: String(row[15] ?? '').trim(),
-      lineCapacity3: String(row[16] ?? '').trim(),
-      note: String(row[17] ?? '').trim(),
-      bearings: {
-        spool:       parseBB(row[18], row[19], row[20]),
-        sideCover:   parseBB(row[21], row[22], row[23]),
-        pinionOuter: parseBB(row[24], row[25], row[26]),
-        clutchCam:   parseBB(row[27], row[28], row[29]),
-        handle:      parseBB(row[30], row[31], row[32]),
-        gearShaft:   parseBB(row[33], row[34], row[35]),
-        wormGear:    parseBB(row[36], row[37], row[38]),
-        wormCover:   parseBB(row[39], row[40], row[41])
-      },
-      notes: String(row[42] ?? '').trim()
-    });
-  }
-  return result;
-}
-
-    function parseSpinningSheetRows(rows) {
-      const result = [];
-      for (let r = 4; r < rows.length; r++) {
-        const row = rows[r] || [];
-        const brand = String(row[1] ?? '').trim();
-        const model = String(row[2] ?? '').trim();
-        if (!brand && !model) continue;
-        if (brand.toLowerCase() === 'brand' && model.toLowerCase() === 'model') continue;
-
-        result.push({
-          id: `spin-imp-${r}-${(brand + '-' + model).toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-          type: 'spinning',
-          brand: brand || '不明',
-          model: model || '名称未設定',
-          spoolSize: String(row[3] ?? '').trim(),
-          spoolDia: parseNum(row[4]),
-          gearRatio: parseNum(row[5]),
-          windingLength: parseNum(row[6]),
-          fixedHandle: String(row[7] ?? '').trim(),
-          reelWeight: parseNum(row[8]),
-          lineCapacity: String(row[9] ?? '').trim(),
-          note: String(row[10] ?? '').trim(),
-          spoolWidth: null,
-          spoolWeightMain: null,
-          spoolWeightSub: null,
-          bearings: {
-            spool:  parseBB(row[11], row[12], row[13]),
-            roller: parseBB(row[14], row[15], row[16]),
-            pinion: parseBB(row[17], row[18], row[19]),
-            driveA: parseBB(row[20], row[21], row[22]),
-            driveB: parseBB(row[23], row[24], row[25]),
-            handle: parseBB(row[26], row[27], row[28])
-          },
-          notes: String(row[29] ?? '').trim()
-        });
-      }
-      return result;
-    }
-
-    function handleSpreadsheetFile(file) {
-      if (!file) return;
-      if (typeof XLSX === 'undefined') {
-        showToast('Excel/CSVパーサーの読み込みに失敗しました。ネット接続を確認してください。', 'error');
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const data = new Uint8Array(e.target.result);
-          const workbook = XLSX.read(data, { type: 'array' });
-          let parsedReels = [];
-
-          const baitSheetName = workbook.SheetNames.find(n => n.includes('ベイト') || n.toUpperCase().includes('BAIT'));
-          const spinSheetName = workbook.SheetNames.find(n => n.includes('スピニング') || n.toUpperCase().includes('SPIN'));
-
-          if (baitSheetName) {
-            const rows = XLSX.utils.sheet_to_json(workbook.Sheets[baitSheetName], { header: 1, defval: '' });
-            parsedReels = parsedReels.concat(parseBaitSheetRows(rows));
-          }
-          if (spinSheetName) {
-            const rows = XLSX.utils.sheet_to_json(workbook.Sheets[spinSheetName], { header: 1, defval: '' });
-            parsedReels = parsedReels.concat(parseSpinningSheetRows(rows));
-          }
-
-          if (!baitSheetName && !spinSheetName && workbook.SheetNames.length > 0) {
-            const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-            const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
-            const maxCols = rows.reduce((m, r) => Math.max(m, r.length), 0);
-            if (maxCols >= 28) {
-              parsedReels = parseBaitSheetRows(rows);
-            } else {
-              parsedReels = parseSpinningSheetRows(rows);
-            }
-          }
-
-          if (parsedReels.length === 0) {
-            showToast('有効なリールデータが見つかりませんでした。シート構成（5行目以降・B列からBrand）を確認してください。', 'error');
-            return;
-          }
-
-          const importedTypes = new Set(parsedReels.map(r => r.type));
-          const keptReels = reelsDB.filter(r => !importedTypes.has(r.type));
-          reelsDB = [...parsedReels, ...keptReels];
-
-          saveDatabase(`ファイル取込: ${file.name}`);
-          refreshAllViews();
-          showToast(`${parsedReels.length} 件のリールデータを読み込みました！`, 'success');
-        } catch (err) {
-          console.error(err);
-          showToast('ファイルの解析中にエラーが発生しました: ' + err.message, 'error');
-        }
-      };
-      reader.readAsArrayBuffer(file);
     }
 
     /**
@@ -2297,7 +1779,7 @@ function parseBaitSheetRows(rows) {
       workerSyncInProgress = true;
 
       const headerIcon = document.getElementById('header-sync-icon');
-      const btnSpinner = document.getElementById('gas-btn-spinner');
+      const btnSpinner = document.getElementById('worker-btn-spinner');
 
       if (headerIcon) headerIcon.classList.add('animate-spin');
       if (btnSpinner) btnSpinner.classList.add('animate-spin');
@@ -2335,14 +1817,14 @@ function parseBaitSheetRows(rows) {
           renderOilProducts();
         }
         localStorage.setItem(WORKER_API_URL_KEY, DEFAULT_WORKER_API_URL);
-        if (document.getElementById('gas-url-input')) {
-          document.getElementById('gas-url-input').value = DEFAULT_WORKER_API_URL;
+        if (document.getElementById('worker-api-url-input')) {
+          document.getElementById('worker-api-url-input').value = DEFAULT_WORKER_API_URL;
         }
 
         saveDatabase('Cloudflare D1 自動同期');
         refreshAllViews();
 
-        const syncInfo = document.getElementById('gas-last-sync-info');
+        const syncInfo = document.getElementById('worker-last-sync-info');
         if (syncInfo) {
           syncInfo.textContent = `同期ステータス: Worker API接続成功（${new Date().toLocaleString('ja-JP')} / ${reelsDB.length}機種）`;
         }
@@ -2355,7 +1837,7 @@ function parseBaitSheetRows(rows) {
       } catch (err) {
         console.error('Worker API同期エラー:', err);
 
-        const syncInfo = document.getElementById('gas-last-sync-info');
+        const syncInfo = document.getElementById('worker-last-sync-info');
         if (syncInfo) {
           syncInfo.textContent = `同期ステータス: Worker API接続失敗（保存済みデータを使用）`;
         }
@@ -3304,7 +2786,7 @@ function initEventListeners() {
         applySyncLockUI();
         switchTab('sync');
 
-        const urlInput = document.getElementById('gas-url-input');
+        const urlInput = document.getElementById('worker-api-url-input');
         const currentUrl = DEFAULT_WORKER_API_URL;
         localStorage.setItem(WORKER_API_URL_KEY, DEFAULT_WORKER_API_URL);
         if (urlInput) urlInput.value = DEFAULT_WORKER_API_URL;
@@ -3554,78 +3036,20 @@ function initEventListeners() {
       });
 
       // Worker API URL設定＆同期（固定URLを自動適用）
-      const workerApiInput = document.getElementById('gas-url-input');
+      const workerApiInput = document.getElementById('worker-api-url-input');
       localStorage.setItem(WORKER_API_URL_KEY, DEFAULT_WORKER_API_URL);
       workerApiInput.value = DEFAULT_WORKER_API_URL;
 
-      document.getElementById('sync-gas-btn').addEventListener('click', async () => {
+      document.getElementById('sync-worker-btn').addEventListener('click', async () => {
         const url = DEFAULT_WORKER_API_URL;
         localStorage.setItem(WORKER_API_URL_KEY, DEFAULT_WORKER_API_URL);
         workerApiInput.value = DEFAULT_WORKER_API_URL;
         await syncFromWorkerApi(url);
       });
 
-      // GAS コードモーダル
-      document.getElementById('gas-code-block').textContent = GAS_TEMPLATE_CODE;
-      document.getElementById('open-gas-modal-btn').addEventListener('click', () => {
-        const m = document.getElementById('gas-modal');
-        m.classList.remove('hidden');
-        m.classList.add('flex');
-      });
-      document.getElementById('close-gas-modal').addEventListener('click', () => {
-        const m = document.getElementById('gas-modal');
-        m.classList.add('hidden');
-        m.classList.remove('flex');
-      });
-      document.getElementById('copy-gas-code-btn').addEventListener('click', () => {
-        copyTextToClipboard(GAS_TEMPLATE_CODE, 'Code.gs をクリップボードにコピーしました');
-      });
-
-      // ファイルドラッグ＆ドロップ / 選択
-      const dropZone = document.getElementById('file-drop-zone');
-      const fileInput = document.getElementById('spreadsheet-file-input');
-      dropZone.addEventListener('click', () => fileInput.click());
-      fileInput.addEventListener('change', (e) => {
-        if (e.target.files && e.target.files[0]) {
-          handleSpreadsheetFile(e.target.files[0]);
-          fileInput.value = '';
-        }
-      });
-      dropZone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        dropZone.classList.add('border-amber-400', 'bg-amber-950/20');
-      });
-      dropZone.addEventListener('dragleave', () => {
-        dropZone.classList.remove('border-amber-400', 'bg-amber-950/20');
-      });
-      dropZone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        dropZone.classList.remove('border-amber-400', 'bg-amber-950/20');
-        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-          handleSpreadsheetFile(e.dataTransfer.files[0]);
-        }
-      });
-
-      // CSV / JSON 出力 & リセット
+      // D1から取得した表示データのバックアップ出力
       document.getElementById('export-csv-btn').addEventListener('click', exportDatabaseCSV);
       document.getElementById('export-json-btn').addEventListener('click', exportDatabaseJSON);
-      document.getElementById('reset-db-btn').addEventListener('click', () => {
-        openConfirm(
-          '初期プリセットに戻す',
-          '現在保存されているインポート/同期データを破棄し、内蔵プリセット状態に戻しますか？',
-          () => {
-            localStorage.removeItem(STORAGE_KEY);
-            localStorage.removeItem(SYNC_META_KEY);
-            reelsDB = JSON.parse(JSON.stringify(INITIAL_REELS));
-            selectedBaitId = '';
-            selectedSpinId = '';
-            compareIds = [];
-            compareOpen = false;
-            refreshAllViews();
-            showToast('初期プリセットに戻しました', 'info');
-          }
-        );
-      });
     }
 
 
@@ -3924,6 +3348,163 @@ function initEventListeners() {
       // ページ表示時にCloudflare D1から最新データを自動取得
       await syncFromWorkerApi(DEFAULT_WORKER_API_URL, true);
     });
+  </script>
+
+
+  <!-- CDM Reel submission modal -->
+  <div id="cdm-reel-submit-modal" class="fixed inset-0 z-[100] hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" data-submit-close></div>
+    <section role="dialog" aria-modal="true" aria-labelledby="cdm-submit-title" class="relative mx-auto my-2 sm:my-6 w-[calc(100%-1rem)] sm:w-[min(960px,calc(100%-3rem))] max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-3rem)] overflow-hidden rounded-2xl border border-slate-700 bg-slate-950 shadow-2xl flex flex-col">
+      <header class="flex items-center justify-between gap-3 px-4 sm:px-6 py-4 border-b border-slate-800 bg-slate-900/90">
+        <div><div id="cdm-submit-kicker" class="text-[11px] font-bold tracking-widest text-emerald-300">REEL DATA SUBMISSION</div><h2 id="cdm-submit-title" class="text-lg sm:text-xl font-bold text-white">リール情報を投稿</h2></div>
+        <button type="button" data-submit-close aria-label="閉じる" class="w-9 h-9 rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800">✕</button>
+      </header>
+      <div class="px-4 sm:px-6 pt-4">
+        <div class="grid grid-cols-3 gap-2 text-[11px] sm:text-xs">
+          <div data-step-indicator="1" class="rounded-lg px-2 py-2 text-center bg-emerald-500/15 border border-emerald-400/50 text-emerald-200">1 基本情報</div>
+          <div data-step-indicator="2" class="rounded-lg px-2 py-2 text-center bg-slate-900 border border-slate-800 text-slate-500">2 ベアリング</div>
+          <div data-step-indicator="3" class="rounded-lg px-2 py-2 text-center bg-slate-900 border border-slate-800 text-slate-500">3 確認・送信</div>
+        </div>
+      </div>
+      <div class="overflow-y-auto overscroll-contain px-4 sm:px-6 py-4 flex-1">
+        <div id="cdm-submit-stage-1" class="space-y-4">
+          <div class="text-xs text-slate-400">メーカー名・機種名は必須です。分かる範囲の情報だけ入力してください。</div>
+          <div id="cdm-submit-basic-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+        <div id="cdm-submit-stage-2" class="hidden space-y-3">
+          <div class="text-xs text-slate-400 leading-relaxed">分かる箇所だけ入力してください。寸法はすべて <b class="text-slate-200">内径 → 外径 → 幅（mm）</b> の順です。カラー付き表記（例：10(7)）も入力できます。</div>
+          <div id="cdm-submit-bearing-fields" class="space-y-3"></div>
+        </div>
+        <div id="cdm-submit-stage-3" class="hidden space-y-4">
+          <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-3"><div class="text-xs font-bold text-cyan-300 mb-2">投稿内容の確認</div><div id="cdm-submit-review" class="space-y-2 text-xs text-slate-300"></div></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="block text-xs text-slate-400">投稿者名（任意）<input id="cdm-submit-name" maxlength="80" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" autocomplete="name"></label>
+            <label class="block text-xs text-slate-400">連絡先（任意）<input id="cdm-submit-contact" maxlength="160" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" placeholder="メールアドレス等"></label>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+            <div class="text-xs font-semibold text-slate-200 mb-2">不正送信防止チェック</div>
+            <div id="cdm-submit-turnstile"></div>
+            <p id="cdm-submit-turnstile-status" class="mt-2 text-[11px] text-slate-500">認証を読み込んでいます…</p>
+          </div>
+          <label class="hidden" aria-hidden="true">Website<input id="cdm-submit-website" tabindex="-1" autocomplete="off"></label>
+          <p class="text-[11px] text-slate-500 leading-relaxed">送信内容は管理者による確認待ちとして保存され、確認・承認前に公開データへ反映されることはありません。</p>
+          <div id="cdm-submit-result" class="hidden rounded-lg px-3 py-2 text-xs"></div>
+        </div>
+      </div>
+      <footer class="flex items-center justify-between gap-2 px-4 sm:px-6 py-3 border-t border-slate-800 bg-slate-900/90">
+        <button type="button" id="cdm-submit-back" class="hidden px-4 py-2 rounded-lg border border-slate-700 text-slate-300 text-xs font-semibold hover:bg-slate-800">戻る</button>
+        <button type="button" data-submit-close id="cdm-submit-cancel" class="px-4 py-2 rounded-lg text-slate-400 text-xs">閉じる</button>
+        <button type="button" id="cdm-submit-next" class="ml-auto px-5 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold">ベアリング入力へ</button>
+        <button type="button" id="cdm-submit-send" class="hidden ml-auto px-5 py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 text-xs font-bold">投稿を送信する</button>
+      </footer>
+    </section>
+  </div>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script>
+  (() => {
+    'use strict';
+    const SITE_KEY = '0x4AAAAAAG3DZfx_2pVZfFL0';
+    const API_URL = 'https://cdm-reel-api.necomaniafactory.workers.dev/api/submit';
+    const locations = {
+      bait: [
+        ['spool','スプール軸受（ハンドル側）'],['sideCover','スプール軸受（パーミング側）'],
+        ['pinionOuter','ピニオンギア外側支持'],['clutchCam','クラッチカム周辺'],
+        ['handle','ハンドル軸部分'],['gearShaft','ギアシャフト周辺'],
+        ['wormGear','ウォームギア（ギア側）'],['wormCover','ウォームギア（カバー側）']
+      ],
+      spinning: [
+        ['spool','スプール軸受'],['lineRoller','ラインローラー'],['pinion','ピニオンギア'],
+        ['driveA','ドライブギア軸受 A側'],['driveB','ドライブギア軸受 B側'],['handle','ハンドル軸受']
+      ]
+    };
+    const baitFields = [
+      ['bodyType','ボディタイプ','select',['','Low-profile','Round','Other']],['gearRatio','ギア比','text'],
+      ['spoolDiameter','スプール径（mm）','text'],['spoolWidth','スプール幅（mm）','text'],
+      ['spoolWeightMain','スプール重量・メイン（g）','text'],['spoolWeightSub','スプール重量・サブ（g）','text'],
+      ['brakeType','ブレーキ方式','select',['','MAG','Centrifugal','DC','Inductor Rotor MAG','MAG + Centrifugal','Other']],
+      ['reelWeight','リール自重（g）','text'],['castWeightRange','キャスト対応重量帯','text'],
+      ['lineCapacityMain','糸巻量・メイン','text'],['lineCapacitySub','糸巻量・サブ','text'],['lineCapacityThird','糸巻量・3種類目','text']
+    ];
+    const spinningFields = [
+      ['spoolSize','スプールサイズ（例：C2000）','text','required'],['spoolDiameter','スプール径・最大（mm）','text'],
+      ['gearRatio','ギア比','text'],['handleFixingMethod','ハンドル固定方式','select',['','ねじ込み式','供回り式','Other']],
+      ['reelWeight','リール自重（g）','text'],['lineCapacity','糸巻量','text']
+    ];
+    const $ = id => document.getElementById(id);
+    let type='bait', stage=1, turnstileWidget=null, turnstileToken='', submitting=false;
+    const modal=$('cdm-reel-submit-modal');
+    const escapeHtml = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function inputField([key,label,kind='text',opts]) {
+      const required=opts==='required' || key==='brand' || key==='model';
+      const id='cdm-field-'+key;
+      let control='';
+      if(kind==='select') control=`<select id="${id}" name="${key}" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white">${(opts||[]).map((v,i)=>`<option value="${escapeHtml(v)}">${i===0?'選択してください':escapeHtml(v)}</option>`).join('')}</select>`;
+      else control=`<input id="${id}" name="${key}" type="text" ${required?'required':''} maxlength="160" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white" placeholder="${key==='gearRatio'?'例：7.0':key==='lineCapacity'?'例：#0.6-100m':''}">`;
+      return `<label class="block text-xs text-slate-400">${escapeHtml(label)}${required?' <span class="text-rose-400">必須</span>':''}${control}</label>`;
+    }
+    function renderBasic() {
+      const common=[['brand','メーカー／ブランド','text','required'],['model','モデル名','text','required']];
+      const fields=type==='bait' ? common.concat(baitFields) : common.concat(spinningFields);
+      $('cdm-submit-basic-fields').innerHTML=fields.map(inputField).join('');
+      $('cdm-submit-title').textContent=type==='bait'?'ベイトリールのデータ投稿':'スピニングリールのデータ投稿';
+      $('cdm-submit-kicker').textContent=type==='bait'?'BAITCASTING REEL':'SPINNING REEL';
+    }
+    function renderBearings() {
+      $('cdm-submit-bearing-fields').innerHTML=locations[type].map(([key,label],i)=>`<section class="rounded-xl border border-slate-800 bg-slate-900/60 p-3 space-y-2"><div class="flex items-center justify-between gap-2"><div class="text-xs font-semibold text-slate-200">${i+1}. ${escapeHtml(label)}</div><span class="text-[10px] text-slate-500">任意</span></div><div class="grid grid-cols-3 gap-2">${[['inner','内径'],['outer','外径'],['width','幅']].map(([part,jp])=>`<label class="text-[10px] text-slate-400">${jp} (mm)<input id="cdm-bearing-${key}-${part}" type="text" inputmode="decimal" maxlength="24" placeholder="mm" class="mt-1 w-full min-w-0 rounded-lg border border-slate-700 bg-slate-950 px-2 py-2 text-sm text-white"></label>`).join('')}</div></section>`).join('');
+    }
+    function value(key){const el=$('cdm-field-'+key);return el?el.value.trim():'';}
+    function validateBasic(){
+      if(!value('brand')||!value('model')){alert('メーカー／ブランドとモデル名を入力してください。');return false;}
+      if(type==='spinning'&&!value('spoolSize')){alert('スプールサイズを入力してください。');return false;}
+      return true;
+    }
+    function validateBearings(){
+      const numeric=/^\d+(?:\.\d+)?$/;
+      const outerPattern=/^\d+(?:\.\d+)?(?:\(\d+(?:\.\d+)?\))?$/;
+      for(const [position,label] of locations[type]){
+        const inner=$(`cdm-bearing-${position}-inner`).value.trim();
+        const outer=$(`cdm-bearing-${position}-outer`).value.trim();
+        const width=$(`cdm-bearing-${position}-width`).value.trim();
+        if(!inner&&!outer&&!width) continue;
+        if(!inner||!outer||!width){alert(`${label}：内径・外径・幅をすべて入力してください。`);return false;}
+        if(!numeric.test(inner)||!outerPattern.test(outer)||!numeric.test(width)){
+          alert(`${label}：寸法は数値で入力してください。外径は 10(7) の形式も使用できます。`);return false;
+        }
+        const values=[...inner.matchAll(/\d+(?:\.\d+)?/g),...outer.matchAll(/\d+(?:\.\d+)?/g),...width.matchAll(/\d+(?:\.\d+)?/g)].map(m=>Number(m[0]));
+        if(values.some(n=>!Number.isFinite(n)||n<=0)){alert(`${label}：寸法は0より大きい数値を入力してください。`);return false;}
+      }
+      return true;
+    }
+    function collectPayload(){
+      const keys=type==='bait'?['brand','model',...baitFields.map(x=>x[0])]:['brand','model',...spinningFields.map(x=>x[0])];
+      const payload={}; keys.forEach(k=>{const v=value(k);if(v)payload[k]=v;});
+      payload.bearings=locations[type].map(([position,positionLabel])=>{
+        const inner=$(`cdm-bearing-${position}-inner`).value.trim(), outer=$(`cdm-bearing-${position}-outer`).value.trim(), width=$(`cdm-bearing-${position}-width`).value.trim();
+        return inner||outer||width?{position,positionLabel,inner,outer,width}:null;
+      }).filter(Boolean);
+      return payload;
+    }
+    function review(){
+      const p=collectPayload(); const rows=Object.entries(p).filter(([k])=>k!=='bearings').map(([k,v])=>`<div class="flex justify-between gap-4 border-b border-slate-800/70 pb-1"><span class="text-slate-500">${escapeHtml(k)}</span><span class="text-right break-all">${escapeHtml(v)}</span></div>`).join('');
+      const bs=p.bearings.length?p.bearings.map(b=>`<div class="flex justify-between gap-3"><span>${escapeHtml(b.positionLabel)}</span><span class="font-mono">${escapeHtml([b.inner,b.outer,b.width].join(' × '))} mm</span></div>`).join(''):'<div class="text-slate-500">ベアリング情報の入力なし</div>';
+      $('cdm-submit-review').innerHTML=rows+`<div class="pt-2 text-cyan-300 font-semibold">ベアリング（${p.bearings.length}箇所）</div>${bs}`;
+    }
+    function setStage(n){stage=n;[1,2,3].forEach(i=>{$('cdm-submit-stage-'+i).classList.toggle('hidden',i!==n);const el=document.querySelector(`[data-step-indicator="${i}"]`);el.className='rounded-lg px-2 py-2 text-center text-[11px] sm:text-xs '+(i===n?'bg-emerald-500/15 border border-emerald-400/50 text-emerald-200':'bg-slate-900 border border-slate-800 text-slate-500');});$('cdm-submit-back').classList.toggle('hidden',n===1);$('cdm-submit-cancel').classList.toggle('hidden',n===3);$('cdm-submit-next').classList.toggle('hidden',n===3);$('cdm-submit-send').classList.toggle('hidden',n!==3);$('cdm-submit-next').textContent=n===1?'ベアリング入力へ':'入力内容を確認する';if(n===3)review();}
+    function resetTurnstile(){turnstileToken='';$('cdm-submit-turnstile-status').textContent='認証を完了してください。';if(window.turnstile){if(turnstileWidget!==null)window.turnstile.reset(turnstileWidget);else renderTurnstile();}}
+    function renderTurnstile(){if(!window.turnstile||turnstileWidget!==null)return;turnstileWidget=window.turnstile.render('#cdm-submit-turnstile',{sitekey:SITE_KEY,callback:t=>{turnstileToken=t;$('cdm-submit-turnstile-status').textContent='認証済み';$('cdm-submit-turnstile-status').className='mt-2 text-[11px] text-emerald-400';},'expired-callback':()=>{turnstileToken='';$('cdm-submit-turnstile-status').textContent='認証の有効期限が切れました。再認証してください。';},'error-callback':()=>{$('cdm-submit-turnstile-status').textContent='認証を読み込めません。ページを再読み込みしてください。';}});}
+    function openModal(nextType){type=nextType;stage=1;turnstileToken='';submitting=false;renderBasic();renderBearings();setStage(1);$('cdm-submit-result').classList.add('hidden');$('cdm-submit-name').value='';$('cdm-submit-contact').value='';$('cdm-submit-website').value='';modal.classList.remove('hidden');modal.setAttribute('aria-hidden','false');document.body.classList.add('overflow-hidden');setTimeout(()=>{renderTurnstile();if(window.turnstile&&turnstileWidget!==null)window.turnstile.reset(turnstileWidget);},300);}
+    function closeModal(){if(submitting)return;modal.classList.add('hidden');modal.setAttribute('aria-hidden','true');document.body.classList.remove('overflow-hidden');}
+    async function send(){if(submitting)return;if(!turnstileToken){alert('Cloudflare認証を完了してください。');return;}const payload=collectPayload();const body={submissionType:type,payload,website:$('cdm-submit-website').value,idempotencyKey:crypto.randomUUID().replace(/-/g,''),turnstileToken,submitterName:$('cdm-submit-name').value.trim(),contact:$('cdm-submit-contact').value.trim()};submitting=true;$('cdm-submit-send').disabled=true;$('cdm-submit-send').textContent='送信中…';$('cdm-submit-result').classList.add('hidden');try{const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await res.json().catch(()=>({}));if(!res.ok||data.status!=='ok')throw new Error(data.error||data.message||`HTTP ${res.status}`);$('cdm-submit-result').textContent='投稿を受け付けました。管理者の確認後にデータベースへ反映されます。';$('cdm-submit-result').className='rounded-lg px-3 py-2 text-xs bg-emerald-500/10 border border-emerald-500/30 text-emerald-200';$('cdm-submit-result').classList.remove('hidden');$('cdm-submit-send').classList.add('hidden');$('cdm-submit-back').classList.add('hidden');$('cdm-submit-cancel').classList.remove('hidden');$('cdm-submit-cancel').textContent='閉じる';}catch(e){$('cdm-submit-result').textContent='送信できませんでした：'+e.message;$('cdm-submit-result').className='rounded-lg px-3 py-2 text-xs bg-rose-500/10 border border-rose-500/30 text-rose-200';$('cdm-submit-result').classList.remove('hidden');resetTurnstile();}finally{submitting=false;$('cdm-submit-send').disabled=false;$('cdm-submit-send').textContent='投稿を送信する';}}
+    document.addEventListener('DOMContentLoaded',()=>{
+      [['header-form-link','bait'],['bait-google-form-btn','bait'],['header-spinning-form-link','spinning'],['spinning-google-form-btn','spinning']].forEach(([id,t])=>{const el=$(id);if(el)el.addEventListener('click',e=>{e.preventDefault();openModal(t);});});
+      document.querySelectorAll('[data-submit-close]').forEach(el=>el.addEventListener('click',closeModal));
+      $('cdm-submit-next').addEventListener('click',()=>{if(stage===1){if(!validateBasic())return;setStage(2);}else if(stage===2){if(!validateBearings())return;setStage(3);}});
+      $('cdm-submit-back').addEventListener('click',()=>setStage(Math.max(1,stage-1)));
+      $('cdm-submit-send').addEventListener('click',send);
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.classList.contains('hidden'))closeModal();});
+      const observer=new MutationObserver(()=>{if(!modal.classList.contains('hidden'))renderTurnstile();});observer.observe(document.documentElement,{childList:true,subtree:true});
+    });
+  })();
   </script>
 
   <!-- Cloudflare UV Counter -->
