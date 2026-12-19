@@ -3560,20 +3560,77 @@ function renderBearings() {
 
   return true;
 }
-    function collectPayload(){
-      const keys=type==='bait'?['brand','model',...baitFields.map(x=>x[0])]:['brand','model',...spinningFields.map(x=>x[0])];
-      const payload={}; keys.forEach(k=>{const v=value(k);if(v)payload[k]=v;});
-      payload.bearings=locations[type].map(([position,positionLabel])=>{
-        const inner=$(`cdm-bearing-${position}-inner`).value.trim(), outer=$(`cdm-bearing-${position}-outer`).value.trim(), width=$(`cdm-bearing-${position}-width`).value.trim();
-        return inner||outer||width?{position,positionLabel,inner,outer,width}:null;
-      }).filter(Boolean);
-      return payload;
-    }
-    function review(){
-      const p=collectPayload(); const rows=Object.entries(p).filter(([k])=>k!=='bearings').map(([k,v])=>`<div class="flex justify-between gap-4 border-b border-slate-800/70 pb-1"><span class="text-slate-500">${escapeHtml(k)}</span><span class="text-right break-all">${escapeHtml(v)}</span></div>`).join('');
-      const bs=p.bearings.length?p.bearings.map(b=>`<div class="flex justify-between gap-3"><span>${escapeHtml(b.positionLabel)}</span><span class="font-mono">${escapeHtml([b.inner,b.outer,b.width].join(' × '))} mm</span></div>`).join(''):'<div class="text-slate-500">ベアリング情報の入力なし</div>';
-      $('cdm-submit-review').innerHTML=rows+`<div class="pt-2 text-cyan-300 font-semibold">ベアリング（${p.bearings.length}箇所）</div>${bs}`;
-    }
+function collectPayload(){
+  const keys=type==='bait'
+    ?['brand','model',...baitFields.map(x=>x[0])]
+    :['brand','model',...spinningFields.map(x=>x[0])];
+
+  const payload={};
+  keys.forEach(k=>{
+    const v=value(k);
+    if(v)payload[k]=v;
+  });
+
+  payload.bearings=locations[type].map(([position,positionLabel])=>{
+    const inner=$(`cdm-bearing-${position}-inner`).value.trim();
+    const outer=$(`cdm-bearing-${position}-outer`).value.trim();
+    const width=$(`cdm-bearing-${position}-width`).value.trim();
+
+    const collarPresent=$(`cdm-bearing-${position}-collar-present`).checked;
+    const collarInner=$(`cdm-bearing-${position}-collarInner`).value.trim();
+    const collarOuter=$(`cdm-bearing-${position}-collarOuter`).value.trim();
+    const collarWidth=$(`cdm-bearing-${position}-collarWidth`).value.trim();
+
+    if(!inner&&!outer&&!width)return null;
+
+    return {
+      position,
+      positionLabel,
+      inner,
+      outer,
+      width,
+      collarPresent,
+      collarInner:collarPresent?collarInner:"",
+      collarOuter:collarPresent?collarOuter:"",
+      collarWidth:collarPresent?collarWidth:""
+    };
+  }).filter(Boolean);
+
+  return payload;
+}
+function review(){
+  const p=collectPayload();
+
+  const rows=Object.entries(p)
+    .filter(([k])=>k!=='bearings')
+    .map(([k,v])=>`
+      <div class="flex justify-between gap-4 border-b border-slate-800/70 pb-1">
+        <span class="text-slate-500">${escapeHtml(k)}</span>
+        <span class="text-right break-all">${escapeHtml(v)}</span>
+      </div>
+    `).join('');
+
+  const bs=p.bearings.length
+    ?p.bearings.map(b=>`
+      <div class="border-b border-slate-800/70 pb-2 space-y-1">
+        <div class="flex justify-between gap-3">
+          <span>${escapeHtml(b.positionLabel)}</span>
+          <span class="font-mono">${escapeHtml([b.inner,b.outer,b.width].join(' × '))} mm</span>
+        </div>
+        ${b.collarPresent?`
+          <div class="flex justify-between gap-3 text-cyan-300">
+            <span>カラー</span>
+            <span class="font-mono">${escapeHtml([b.collarInner,b.collarOuter,b.collarWidth].join(' × '))} mm</span>
+          </div>
+        `:''}
+      </div>
+    `).join('')
+    :'<div class="text-slate-500">ベアリング情報の入力なし</div>';
+
+  $('cdm-submit-review').innerHTML=
+    rows+
+    `<div class="pt-2 text-cyan-300 font-semibold">ベアリング（${p.bearings.length}箇所）</div>${bs}`;
+}
     function setStage(n){stage=n;[1,2,3].forEach(i=>{$('cdm-submit-stage-'+i).classList.toggle('hidden',i!==n);const el=document.querySelector(`[data-step-indicator="${i}"]`);el.className='rounded-lg px-2 py-2 text-center text-[11px] sm:text-xs '+(i===n?'bg-emerald-500/15 border border-emerald-400/50 text-emerald-200':'bg-slate-900 border border-slate-800 text-slate-500');});$('cdm-submit-back').classList.toggle('hidden',n===1);$('cdm-submit-cancel').classList.toggle('hidden',n===3);$('cdm-submit-next').classList.toggle('hidden',n===3);$('cdm-submit-send').classList.toggle('hidden',n!==3);$('cdm-submit-next').textContent=n===1?'ベアリング入力へ':'入力内容を確認する';if(n===3)review();}
     function resetTurnstile(){turnstileToken='';$('cdm-submit-turnstile-status').textContent='認証を完了してください。';if(window.turnstile){if(turnstileWidget!==null)window.turnstile.reset(turnstileWidget);else renderTurnstile();}}
     function renderTurnstile(){if(!window.turnstile||turnstileWidget!==null)return;turnstileWidget=window.turnstile.render('#cdm-submit-turnstile',{sitekey:SITE_KEY,callback:t=>{turnstileToken=t;$('cdm-submit-turnstile-status').textContent='認証済み';$('cdm-submit-turnstile-status').className='mt-2 text-[11px] text-emerald-400';},'expired-callback':()=>{turnstileToken='';$('cdm-submit-turnstile-status').textContent='認証の有効期限が切れました。再認証してください。';},'error-callback':()=>{$('cdm-submit-turnstile-status').textContent='認証を読み込めません。ページを再読み込みしてください。';}});}
