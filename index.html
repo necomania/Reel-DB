@@ -3491,22 +3491,75 @@ function renderBearings() {
       return true;
     }
     function validateBearings(){
-      const numeric=/^\d+(?:\.\d+)?$/;
-      const outerPattern=/^\d+(?:\.\d+)?(?:\(\d+(?:\.\d+)?\))?$/;
-      for(const [position,label] of locations[type]){
-        const inner=$(`cdm-bearing-${position}-inner`).value.trim();
-        const outer=$(`cdm-bearing-${position}-outer`).value.trim();
-        const width=$(`cdm-bearing-${position}-width`).value.trim();
-        if(!inner&&!outer&&!width) continue;
-        if(!inner||!outer||!width){alert(`${label}：内径・外径・幅をすべて入力してください。`);return false;}
-        if(!numeric.test(inner)||!outerPattern.test(outer)||!numeric.test(width)){
-          alert(`${label}：寸法は数値で入力してください。外径は 10(7) の形式も使用できます。`);return false;
-        }
-        const values=[...inner.matchAll(/\d+(?:\.\d+)?/g),...outer.matchAll(/\d+(?:\.\d+)?/g),...width.matchAll(/\d+(?:\.\d+)?/g)].map(m=>Number(m[0]));
-        if(values.some(n=>!Number.isFinite(n)||n<=0)){alert(`${label}：寸法は0より大きい数値を入力してください。`);return false;}
+  const numeric=/^\d+(?:\.\d+)?$/;
+  const outerPattern=/^\d+(?:\.\d+)?(?:\(\d+(?:\.\d+)?\))?$/;
+
+  for(const [position,label] of locations[type]){
+    const inner=$(`cdm-bearing-${position}-inner`).value.trim();
+    const outer=$(`cdm-bearing-${position}-outer`).value.trim();
+    const width=$(`cdm-bearing-${position}-width`).value.trim();
+
+    const collarPresent=$(`cdm-bearing-${position}-collar-present`).checked;
+    const collarInner=$(`cdm-bearing-${position}-collarInner`).value.trim();
+    const collarOuter=$(`cdm-bearing-${position}-collarOuter`).value.trim();
+    const collarWidth=$(`cdm-bearing-${position}-collarWidth`).value.trim();
+
+    if(!inner&&!outer&&!width){
+      if(collarPresent){
+        alert(`${label}：カラーを登録するにはベアリング寸法も入力してください。`);
+        return false;
       }
-      return true;
+      continue;
     }
+
+    if(!inner||!outer||!width){
+      alert(`${label}：ベアリングの内径・外径・幅をすべて入力してください。`);
+      return false;
+    }
+
+    if(!numeric.test(inner)||!outerPattern.test(outer)||!numeric.test(width)){
+      alert(`${label}：ベアリング寸法は数値で入力してください。外径は 10(7) の形式も使用できます。`);
+      return false;
+    }
+
+    const bearingValues=[inner,outer,width]
+      .flatMap(v=>[...v.matchAll(/\d+(?:\.\d+)?/g)].map(m=>Number(m[0])));
+
+    if(bearingValues.some(n=>!Number.isFinite(n)||n<=0)){
+      alert(`${label}：ベアリング寸法は0より大きい数値を入力してください。`);
+      return false;
+    }
+
+    if(collarPresent){
+      if(!collarInner||!collarOuter||!collarWidth){
+        alert(`${label}：カラーの内径・外径・幅をすべて入力してください。`);
+        return false;
+      }
+
+      if(!numeric.test(collarInner)||!numeric.test(collarOuter)||!numeric.test(collarWidth)){
+        alert(`${label}：カラー寸法は数値で入力してください。`);
+        return false;
+      }
+
+      if([collarInner,collarOuter,collarWidth].some(v=>Number(v)<=0)){
+        alert(`${label}：カラー寸法は0より大きい数値を入力してください。`);
+        return false;
+      }
+
+      if(!numeric.test(outer)){
+        alert(`${label}：カラーを登録する場合、ベアリング外径は単独の数値で入力してください。`);
+        return false;
+      }
+
+      if(Math.abs(Number(collarInner)-Number(outer))>0.001){
+        alert(`${label}：カラー内径はベアリング外径と一致させてください。`);
+        return false;
+      }
+    }
+  }
+
+  return true;
+}
     function collectPayload(){
       const keys=type==='bait'?['brand','model',...baitFields.map(x=>x[0])]:['brand','model',...spinningFields.map(x=>x[0])];
       const payload={}; keys.forEach(k=>{const v=value(k);if(v)payload[k]=v;});
