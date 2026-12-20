@@ -3271,7 +3271,7 @@ function initEventListeners() {
     };
     const baitFields = [
       ['bodyType','ボディタイプ','select',['','Low-profile','Round','Other']],['gearRatio','ギア比','text'],
-      ['spoolDiameter','スプール径（mm）','text'],['spoolWidth','スプール幅（mm）','text'],
+      ['spoolDiameter','スプール径（mm）','text'],['windingLength','最大巻き取り長さ（cm/回）','text'],['spoolWidth','スプール幅（mm）','text'],
       ['spoolWeightMain','スプール重量・メイン（g）','text'],['spoolWeightSub','スプール重量・サブ（g）','text'],
       ['brakeType','ブレーキ方式','select',['','MAG','Centrifugal','DC','Inductor Rotor MAG','MAG + Centrifugal','Other']],
       ['reelWeight','リール自重（g）','text'],['castWeightRange','キャスト対応重量帯','text'],
@@ -3279,11 +3279,12 @@ function initEventListeners() {
     ];
     const spinningFields = [
       ['spoolSize','スプールサイズ（例：C2000）','text','required'],['spoolDiameter','スプール径・最大（mm）','text'],
-      ['gearRatio','ギア比','text'],['handleFixingMethod','ハンドル固定方式','select',['','ねじ込み式','供回り式','Other']],
+      ['gearRatio','ギア比','text'],['windingLength','最大巻き取り長さ（cm/回）','text'],['handleFixingMethod','ハンドル固定方式','select',['','ねじ込み式','供回り式','Other']],
       ['reelWeight','リール自重（g）','text'],['lineCapacity','糸巻量','text']
     ];
     const $ = id => document.getElementById(id);
     let type='bait', stage=1, turnstileWidget=null, turnstileToken='', submitting=false;
+    let windingLengthAutoValue='', windingLengthManuallyEdited=false;
     const modal=$('cdm-reel-submit-modal');
     const escapeHtml = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     function inputField([key,label,kind='text',opts]) {
@@ -3291,15 +3292,44 @@ function initEventListeners() {
       const id='cdm-field-'+key;
       let control='';
       if(kind==='select') control=`<select id="${id}" name="${key}" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white">${(opts||[]).map((v,i)=>`<option value="${escapeHtml(v)}">${i===0?'選択してください':escapeHtml(v)}</option>`).join('')}</select>`;
-      else control=`<input id="${id}" name="${key}" type="text" ${required?'required':''} maxlength="160" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white" placeholder="${key==='gearRatio'?'例：7.0':key==='lineCapacity'?'例：#0.6-100m':''}">`;
+      else control=`<input id="${id}" name="${key}" type="text" ${required?'required':''} maxlength="160" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white" placeholder="${key==='gearRatio'?'例：7.0':key==='windingLength'?'自動計算・手入力可':key==='lineCapacity'?'例：#0.6-100m':''}">`;
       return `<label class="block text-xs text-slate-400">${escapeHtml(label)}${required?' <span class="text-rose-400">必須</span>':''}${control}</label>`;
     }
     function renderBasic() {
       const common=[['brand','メーカー／ブランド','text','required'],['model','モデル名','text','required']];
       const fields=type==='bait' ? common.concat(baitFields) : common.concat(spinningFields);
       $('cdm-submit-basic-fields').innerHTML=fields.map(inputField).join('');
+      bindWindingLengthAutoCalculation();
       $('cdm-submit-title').textContent=type==='bait'?'ベイトリールのデータ投稿':'スピニングリールのデータ投稿';
       $('cdm-submit-kicker').textContent=type==='bait'?'BAITCASTING REEL':'SPINNING REEL';
+    }
+    function bindWindingLengthAutoCalculation() {
+      windingLengthAutoValue='';
+      windingLengthManuallyEdited=false;
+      const diameter=$('cdm-field-spoolDiameter');
+      const ratio=$('cdm-field-gearRatio');
+      const winding=$('cdm-field-windingLength');
+      if(!diameter||!ratio||!winding)return;
+
+      const update=()=>{
+        if(windingLengthManuallyEdited)return;
+        const d=Number.parseFloat(diameter.value.trim().replace(',','.'));
+        const g=Number.parseFloat(ratio.value.trim().replace(',','.'));
+        if(!Number.isFinite(d)||d<=0||!Number.isFinite(g)||g<=0){
+          if(windingLengthAutoValue&&winding.value===windingLengthAutoValue)winding.value='';
+          windingLengthAutoValue='';
+          return;
+        }
+        const calculated=(d*Math.PI*g/10).toFixed(1);
+        winding.value=calculated;
+        windingLengthAutoValue=calculated;
+      };
+
+      diameter.addEventListener('input',update);
+      ratio.addEventListener('input',update);
+      winding.addEventListener('input',()=>{
+        if(winding.value.trim()!==windingLengthAutoValue)windingLengthManuallyEdited=true;
+      });
     }
 function renderBearings() {
   $('cdm-submit-bearing-fields').innerHTML=locations[type].map(([key,label],i)=>`
@@ -3491,7 +3521,7 @@ function review(){
     function setStage(n){stage=n;[1,2,3].forEach(i=>{$('cdm-submit-stage-'+i).classList.toggle('hidden',i!==n);const el=document.querySelector(`[data-step-indicator="${i}"]`);el.className='rounded-lg px-2 py-2 text-center text-[11px] sm:text-xs '+(i===n?'bg-emerald-500/15 border border-emerald-400/50 text-emerald-200':'bg-slate-900 border border-slate-800 text-slate-500');});$('cdm-submit-back').classList.toggle('hidden',n===1);$('cdm-submit-cancel').classList.toggle('hidden',n===3);$('cdm-submit-next').classList.toggle('hidden',n===3);$('cdm-submit-send').classList.toggle('hidden',n!==3);$('cdm-submit-next').textContent=n===1?'ベアリング入力へ':'入力内容を確認する';if(n===3)review();}
     function resetTurnstile(){turnstileToken='';$('cdm-submit-turnstile-status').textContent='認証を完了してください。';if(window.turnstile){if(turnstileWidget!==null)window.turnstile.reset(turnstileWidget);else renderTurnstile();}}
     function renderTurnstile(){if(!window.turnstile||turnstileWidget!==null)return;turnstileWidget=window.turnstile.render('#cdm-submit-turnstile',{sitekey:SITE_KEY,callback:t=>{turnstileToken=t;$('cdm-submit-turnstile-status').textContent='認証済み';$('cdm-submit-turnstile-status').className='mt-2 text-[11px] text-emerald-400';},'expired-callback':()=>{turnstileToken='';$('cdm-submit-turnstile-status').textContent='認証の有効期限が切れました。再認証してください。';},'error-callback':()=>{$('cdm-submit-turnstile-status').textContent='認証を読み込めません。ページを再読み込みしてください。';}});}
-    function openModal(nextType){type=nextType;stage=1;turnstileToken='';submitting=false;renderBasic();renderBearings();setStage(1);$('cdm-submit-result').classList.add('hidden');$('cdm-submit-name').value='';$('cdm-submit-contact').value='';$('cdm-submit-website').value='';modal.classList.remove('hidden');modal.setAttribute('aria-hidden','false');document.body.classList.add('overflow-hidden');setTimeout(()=>{renderTurnstile();if(window.turnstile&&turnstileWidget!==null)window.turnstile.reset(turnstileWidget);},300);}
+    function openModal(nextType){type=nextType;stage=1;turnstileToken='';submitting=false;windingLengthAutoValue='';windingLengthManuallyEdited=false;renderBasic();renderBearings();setStage(1);$('cdm-submit-result').classList.add('hidden');$('cdm-submit-name').value='';$('cdm-submit-contact').value='';$('cdm-submit-website').value='';modal.classList.remove('hidden');modal.setAttribute('aria-hidden','false');document.body.classList.add('overflow-hidden');setTimeout(()=>{renderTurnstile();if(window.turnstile&&turnstileWidget!==null)window.turnstile.reset(turnstileWidget);},300);}
     function closeModal(){if(submitting)return;modal.classList.add('hidden');modal.setAttribute('aria-hidden','true');document.body.classList.remove('overflow-hidden');}
     async function send(){if(submitting)return;if(!turnstileToken){alert('Cloudflare認証を完了してください。');return;}const payload=collectPayload();const body={submissionType:type,payload,website:$('cdm-submit-website').value,idempotencyKey:crypto.randomUUID().replace(/-/g,''),turnstileToken,submitterName:$('cdm-submit-name').value.trim(),contact:$('cdm-submit-contact').value.trim()};submitting=true;$('cdm-submit-send').disabled=true;$('cdm-submit-send').textContent='送信中…';$('cdm-submit-result').classList.add('hidden');try{const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await res.json().catch(()=>({}));if(!res.ok||data.status!=='ok')throw new Error(data.error||data.message||`HTTP ${res.status}`);$('cdm-submit-result').textContent='投稿を受け付けました。管理者の確認後にデータベースへ反映されます。';$('cdm-submit-result').className='rounded-lg px-3 py-2 text-xs bg-emerald-500/10 border border-emerald-500/30 text-emerald-200';$('cdm-submit-result').classList.remove('hidden');$('cdm-submit-send').classList.add('hidden');$('cdm-submit-back').classList.add('hidden');$('cdm-submit-cancel').classList.remove('hidden');$('cdm-submit-cancel').textContent='閉じる';}catch(e){$('cdm-submit-result').textContent='送信できませんでした：'+e.message;$('cdm-submit-result').className='rounded-lg px-3 py-2 text-xs bg-rose-500/10 border border-rose-500/30 text-rose-200';$('cdm-submit-result').classList.remove('hidden');resetTurnstile();}finally{submitting=false;$('cdm-submit-send').disabled=false;$('cdm-submit-send').textContent='投稿を送信する';}}
     document.addEventListener('DOMContentLoaded',()=>{
