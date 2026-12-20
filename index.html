@@ -320,10 +320,6 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
           データ投稿
         </button>
-        <button data-tab="sync" class="tab-btn group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/30 whitespace-nowrap transition-all">
-          <svg id="sync-tab-lock-icon" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-          データベース連携
-        </button>
         <button data-tab="terms" class="tab-btn group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/30 whitespace-nowrap transition-all">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
           著作権および掲載情報の利用について
@@ -1249,92 +1245,8 @@
 
 
     <!-- =================================================================== -->
-    <!-- TAB 5: データベース連携 (パスコード tom5615001 ロック保護)     -->
     <!-- =================================================================== -->
-    <section id="tab-sync" class="tab-panel hidden space-y-4 sm:space-y-6">
-
-      <!-- パスコードロック画面 -->
-      <div id="sync-lock-screen" class="bg-slate-900/95 border border-slate-800 rounded-2xl p-5 sm:p-10 shadow-2xl max-w-lg mx-auto my-4 sm:my-6 space-y-6">
-        <div class="text-center space-y-2.5">
-          <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/35 text-amber-400 mx-auto flex items-center justify-center shadow-lg shadow-amber-500/10">
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-          </div>
-          <h2 class="text-lg sm:text-xl font-bold text-white">データベース連携（ロック中）</h2>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            D1同期およびデータのバックアップ出力を行うには、管理者パスコードを入力してロックを解除してください。
-          </p>
-        </div>
-
-        <form id="sync-unlock-form" class="space-y-4">
-          <div>
-            <label for="sync-passcode-input" class="block text-xs font-semibold text-slate-300 mb-1.5">パスコード</label>
-            <input id="sync-passcode-input" type="password" autocomplete="current-password" placeholder="パスコードを入力" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-3 font-mono text-sm text-white placeholder-slate-600 focus:outline-none transition-colors">
-            <p id="sync-passcode-error" class="hidden text-xs text-rose-400 mt-1.5">パスコードが正しくありません。</p>
-          </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 text-sm font-bold shadow-lg shadow-cyan-500/20 transition-all">
-            ロックを解除する
-          </button>
-        </form>
-      </div>
-
-      <!-- ロック解除後に表示される連携管理パネル -->
-      <div id="sync-unlocked-content" class="hidden space-y-4 sm:space-y-6">
-
-        <!-- ロック状態ヘッダーバー -->
-        <div class="bg-slate-900/90 border border-cyan-500/30 rounded-2xl px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5 text-xs sm:text-sm">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-            <span class="font-bold text-white">データベース連携パネル</span>
-            <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-[11px]">UNLOCKED</span>
-          </div>
-          <button type="button" id="sync-lock-btn" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-amber-300 flex items-center gap-1.5 transition-colors">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-            再びロックする
-          </button>
-        </div>
-
-        <!-- Cloudflare D1 API同期・バックアップ -->
-        <div class="grid grid-cols-1 gap-4 sm:gap-6">
-          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl flex flex-col justify-between space-y-5">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-bold">CLOUDFLARE D1 API</span>
-              </div>
-              <h3 class="text-base sm:text-lg font-bold text-white">Cloudflare Workers + D1 データベース連携</h3>
-              <p class="text-xs text-slate-400 leading-relaxed">
-                Cloudflare Workersを経由して、Cloudflare D1を正式なデータ管理元として、リール・ベアリング・オイル情報を読み取り専用JSONで取得します。
-              </p>
-
-              <div class="pt-2 space-y-2">
-                <label for="worker-api-url-input" class="block text-xs font-semibold text-slate-300">Cloudflare Worker API URL</label>
-                <input id="worker-api-url-input" type="url" readonly value="https://cdm-reel-api.necomaniafactory.workers.dev/" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400">
-              </div>
-
-              <div id="worker-last-sync-info" class="text-[11px] font-mono text-slate-400 bg-slate-950/70 border border-slate-800/80 rounded-xl px-3 py-2">
-                同期ステータス: Cloudflare D1 接続待機中
-              </div>
-            </div>
-
-            <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center gap-2.5">
-              <button id="sync-worker-btn" class="flex-1 min-w-[160px] px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs sm:text-sm font-bold shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 transition-all">
-                <svg id="worker-btn-spinner" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                D1から最新データを取得
-              </button>
-            </div>
-
-            <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center gap-2">
-              <span class="text-xs text-slate-400 mr-1">取得データのバックアップ：</span>
-              <button id="export-csv-btn" class="px-3 py-2 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700 text-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-colors">CSV出力</button>
-              <button id="export-json-btn" class="px-3 py-2 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700 text-cyan-300 text-xs font-semibold flex items-center gap-1.5 transition-colors">JSON出力</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- =================================================================== -->
-    <!-- TAB 6: 著作権および掲載情報の利用について                           -->
+        <!-- TAB 6: 著作権および掲載情報の利用について                           -->
     <!-- =================================================================== -->
     <section id="tab-terms" class="tab-panel hidden space-y-5 sm:space-y-6">
       <div id="terms-top" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl space-y-6 sm:space-y-8">
@@ -1477,11 +1389,6 @@
   <!-- ===================================================================== -->
   <script>
     /**
-     * データベース連携タブ用パスコード
-     */
-    const SYNC_PASSCODE = 'tom5615001';
-
-    /**
      * 2. ミニチュアベアリング規格データベース
      */
     const BEARING_STANDARDS = [
@@ -1596,7 +1503,6 @@
     let onlyWithBearings = false;
     let compareIds = [];
     let compareOpen = false;
-    let isSyncUnlocked = false;
 
     /**
      * 7. ユーティリティ関数
@@ -1685,22 +1591,6 @@
     function hasAnyBearingData(reel) {
       if (!reel || !reel.bearings) return false;
       return Object.values(reel.bearings).some(b => b && (b.outer || b.inner || b.width));
-    }
-
-    function applySyncLockUI() {
-      const lockScreen = document.getElementById('sync-lock-screen');
-      const unlockedPanel = document.getElementById('sync-unlocked-content');
-      const tabIcon = document.getElementById('sync-tab-lock-icon');
-
-      if (isSyncUnlocked) {
-        lockScreen.classList.add('hidden');
-        unlockedPanel.classList.remove('hidden');
-        tabIcon.className = 'w-4 h-4 text-emerald-400';
-      } else {
-        lockScreen.classList.remove('hidden');
-        unlockedPanel.classList.add('hidden');
-        tabIcon.className = 'w-4 h-4 text-amber-400';
-      }
     }
 
     /**
@@ -2696,9 +2586,6 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
         panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
       });
 
-      if (tabName === 'sync') {
-        applySyncLockUI();
-      }
 
       const activeBtn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
       if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
@@ -2804,39 +2691,6 @@ function initEventListeners() {
           } else {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }
-        });
-      }
-
-      // パスコードロック解除フォーム
-      const unlockForm = document.getElementById('sync-unlock-form');
-      const passcodeInput = document.getElementById('sync-passcode-input');
-      const passcodeError = document.getElementById('sync-passcode-error');
-
-      if (unlockForm) {
-        unlockForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const entered = passcodeInput.value;
-          if (entered === SYNC_PASSCODE) {
-            isSyncUnlocked = true;
-            passcodeInput.value = '';
-            passcodeError.classList.add('hidden');
-            applySyncLockUI();
-            showToast('データベース連携のロックを解除しました', 'success');
-          } else {
-            passcodeError.classList.remove('hidden');
-            passcodeInput.focus();
-            showToast('パスコードが正しくありません', 'error');
-          }
-        });
-      }
-
-      // 再ロックボタン
-      const lockBtn = document.getElementById('sync-lock-btn');
-      if (lockBtn) {
-        lockBtn.addEventListener('click', () => {
-          isSyncUnlocked = false;
-          applySyncLockUI();
-          showToast('データベース連携をロックしました', 'info');
         });
       }
 
@@ -3048,21 +2902,7 @@ function initEventListeners() {
         showToast('投稿フォームURLを保存しました', 'success');
       });
 
-      // Worker API URL設定＆同期（固定URLを自動適用）
-      const workerApiInput = document.getElementById('worker-api-url-input');
-      localStorage.setItem(WORKER_API_URL_KEY, DEFAULT_WORKER_API_URL);
-      workerApiInput.value = DEFAULT_WORKER_API_URL;
 
-      document.getElementById('sync-worker-btn').addEventListener('click', async () => {
-        const url = DEFAULT_WORKER_API_URL;
-        localStorage.setItem(WORKER_API_URL_KEY, DEFAULT_WORKER_API_URL);
-        workerApiInput.value = DEFAULT_WORKER_API_URL;
-        await syncFromWorkerApi(url);
-      });
-
-      // D1から取得した表示データのバックアップ出力
-      document.getElementById('export-csv-btn').addEventListener('click', exportDatabaseCSV);
-      document.getElementById('export-json-btn').addEventListener('click', exportDatabaseJSON);
     }
 
 
@@ -3355,7 +3195,6 @@ function initEventListeners() {
       initTabScrollControls();
       initBearingLookup();
       initOilProductSorting();
-      applySyncLockUI();
       refreshAllViews();
 
       // ページ表示時にCloudflare D1から最新データを自動取得
