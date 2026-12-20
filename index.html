@@ -3269,6 +3269,9 @@ function initEventListeners() {
         ['driveA','ドライブギア軸受 A側'],['driveB','ドライブギア軸受 B側'],['handle','ハンドル軸受']
       ]
     };
+    // カラー装着を許可するのはベイトのスプールBB（ハンドル側）のみ
+    const isCollarAllowed = position => type === 'bait' && position === 'spool';
+
     const baitFields = [
       ['bodyType','ボディタイプ','select',['','Low-profile','Round','Other']],['gearRatio','ギア比','text'],
       ['spoolDiameter','スプール径（mm）','text'],['windingLength','最大巻き取り長さ（cm/回）','text'],['spoolWidth','スプール幅（mm）','text'],
@@ -3333,8 +3336,7 @@ function initEventListeners() {
     }
 function renderBearings() {
   $('cdm-submit-bearing-fields').innerHTML=locations[type].map(([key,label],i)=>{
-    // カラーを装着できるのはベイトリールのスプールBB（ハンドル側）のみ
-    const collarAllowed = type === 'bait' && key === 'spool';
+    const collarAllowed = isCollarAllowed(key);
     return `
     <section class="rounded-xl border border-slate-800 bg-slate-900/60 p-3 space-y-2">
       <div class="flex items-center justify-between gap-2">
@@ -3392,7 +3394,7 @@ function renderBearings() {
     const outer=$(`cdm-bearing-${position}-outer`).value.trim();
     const width=$(`cdm-bearing-${position}-width`).value.trim();
 
-    const collarAllowed=type==='bait'&&position==='spool';
+    const collarAllowed=isCollarAllowed(position);
     const collarPresent=collarAllowed&&$(`cdm-bearing-${position}-collar-present`).checked;
     const collarInner=collarAllowed?$(`cdm-bearing-${position}-collarInner`).value.trim():'';
     const collarOuter=collarAllowed?$(`cdm-bearing-${position}-collarOuter`).value.trim():'';
@@ -3470,7 +3472,7 @@ function collectPayload(){
     const outer=$(`cdm-bearing-${position}-outer`).value.trim();
     const width=$(`cdm-bearing-${position}-width`).value.trim();
 
-    const collarAllowed=type==='bait'&&position==='spool';
+    const collarAllowed=isCollarAllowed(position);
     const collarPresent=collarAllowed&&$(`cdm-bearing-${position}-collar-present`).checked;
     const collarInner=collarAllowed?$(`cdm-bearing-${position}-collarInner`).value.trim():'';
     const collarOuter=collarAllowed?$(`cdm-bearing-${position}-collarOuter`).value.trim():'';
@@ -3484,10 +3486,12 @@ function collectPayload(){
       inner,
       outer,
       width,
-      collarPresent,
-      collarInner:collarPresent?collarInner:"",
-      collarOuter:collarPresent?collarOuter:"",
-      collarWidth:collarPresent?collarWidth:""
+      ...(collarAllowed ? {
+        collarPresent,
+        collarInner:collarPresent?collarInner:"",
+        collarOuter:collarPresent?collarOuter:"",
+        collarWidth:collarPresent?collarWidth:""
+      } : {})
     };
   }).filter(Boolean);
 
