@@ -2420,9 +2420,10 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
         <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-3.5 sm:p-6 shadow-xl space-y-4 sm:space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800">
             <div>
-              <div class="flex items-center gap-2">
+              <div class="flex items-center flex-wrap gap-2">
                 <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-bold">${escapeHtml(reel.brand)}</span>
                 <span class="text-xs font-mono text-slate-500">SPINNING REEL</span>
+                ${(reel.mechanisms || []).map(m => `<span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-bold">${escapeHtml(m.nameEn || m.code || m.nameJa)}</span>`).join('')}
               </div>
               <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">${escapeHtml(reel.model)}</h3>
             </div>
@@ -3220,6 +3221,10 @@ function initEventListeners() {
       </div>
       <div class="overflow-y-auto overscroll-contain px-4 sm:px-6 py-4 flex-1">
         <div id="cdm-submit-stage-1" class="space-y-4">
+          <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3 space-y-3">
+            <label class="block text-xs text-slate-300">投稿区分<select id="cdm-submit-mode" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"><option value="new">新規リールの投稿</option><option value="correction">登録済みリールの修正・補足</option></select></label>
+            <div id="cdm-submit-target-wrap" class="hidden space-y-1"><label class="block text-xs text-slate-300">修正対象リールを検索<input id="cdm-submit-target-search" type="search" placeholder="メーカー名・機種名・ID" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"><select id="cdm-submit-target" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"><option value="">対象リールを選択してください</option></select></label><p class="text-[11px] text-slate-500">選択したリールの現在値が入力欄に読み込まれます。空欄は変更扱いになりません。</p></div>
+          </div>
           <div class="text-xs text-slate-400">メーカー名・機種名は必須です。分かる範囲の情報だけ入力してください。</div>
           <div id="cdm-submit-basic-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </div>
@@ -3288,6 +3293,7 @@ function initEventListeners() {
     const $ = id => document.getElementById(id);
     let type='bait', stage=1, turnstileWidget=null, turnstileToken='', submitting=false;
     let windingLengthAutoValue='', windingLengthManuallyEdited=false;
+    let correctionBaseline=null;
     const modal=$('cdm-reel-submit-modal');
     const escapeHtml = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     function inputField([key,label,kind='text',opts]) {
@@ -3498,7 +3504,8 @@ function collectPayload(){
   return payload;
 }
 function review(){
-  const p=collectPayload();
+  let p;
+  try{p=buildSubmissionPayload();}catch(e){p=collectPayload();}
 
   const rows=Object.entries(p)
     .filter(([k])=>k!=='bearings')
@@ -3533,10 +3540,75 @@ function review(){
     function setStage(n){stage=n;[1,2,3].forEach(i=>{$('cdm-submit-stage-'+i).classList.toggle('hidden',i!==n);const el=document.querySelector(`[data-step-indicator="${i}"]`);el.className='rounded-lg px-2 py-2 text-center text-[11px] sm:text-xs '+(i===n?'bg-emerald-500/15 border border-emerald-400/50 text-emerald-200':'bg-slate-900 border border-slate-800 text-slate-500');});$('cdm-submit-back').classList.toggle('hidden',n===1);$('cdm-submit-cancel').classList.toggle('hidden',n===3);$('cdm-submit-next').classList.toggle('hidden',n===3);$('cdm-submit-send').classList.toggle('hidden',n!==3);$('cdm-submit-next').textContent=n===1?'ベアリング入力へ':'入力内容を確認する';if(n===3)review();}
     function resetTurnstile(){turnstileToken='';$('cdm-submit-turnstile-status').textContent='認証を完了してください。';if(window.turnstile){if(turnstileWidget!==null)window.turnstile.reset(turnstileWidget);else renderTurnstile();}}
     function renderTurnstile(){if(!window.turnstile||turnstileWidget!==null)return;turnstileWidget=window.turnstile.render('#cdm-submit-turnstile',{sitekey:SITE_KEY,callback:t=>{turnstileToken=t;$('cdm-submit-turnstile-status').textContent='認証済み';$('cdm-submit-turnstile-status').className='mt-2 text-[11px] text-emerald-400';},'expired-callback':()=>{turnstileToken='';$('cdm-submit-turnstile-status').textContent='認証の有効期限が切れました。再認証してください。';},'error-callback':()=>{$('cdm-submit-turnstile-status').textContent='認証を読み込めません。ページを再読み込みしてください。';}});}
-    function openModal(nextType){type=nextType;stage=1;turnstileToken='';submitting=false;windingLengthAutoValue='';windingLengthManuallyEdited=false;renderBasic();renderBearings();setStage(1);$('cdm-submit-result').classList.add('hidden');$('cdm-submit-name').value='';$('cdm-submit-contact').value='';$('cdm-submit-website').value='';modal.classList.remove('hidden');modal.setAttribute('aria-hidden','false');document.body.classList.add('overflow-hidden');setTimeout(()=>{renderTurnstile();if(window.turnstile&&turnstileWidget!==null)window.turnstile.reset(turnstileWidget);},300);}
+    async function loadCorrectionTargets(){
+      const select=$('cdm-submit-target');
+      select.innerHTML='<option value="">対象リールを読み込んでいます…</option>';
+      try{
+        const res=await fetch(API_URL.replace('/api/submit','/api/reel-candidates')+'?type='+encodeURIComponent(type));
+        const data=await res.json();
+        if(!res.ok||data.status!=='ok')throw new Error(data.error||'候補を取得できません');
+        select.innerHTML='<option value="">対象リールを選択してください</option>'+data.items.map(x=>`<option value="${escapeHtml(x.reel_id)}">${escapeHtml(x.brand)} / ${escapeHtml(x.model)} (${escapeHtml(x.reel_id)})</option>`).join('');
+        select._items=data.items;
+      }catch(e){select.innerHTML='<option value="">候補取得に失敗しました：'+escapeHtml(e.message)+'</option>';}
+    }
+    function applyCorrectionTarget(item){
+      if(!item)return;
+      correctionBaseline=JSON.parse(JSON.stringify(item.payload));
+      const p=item.payload||{};
+      Object.entries(p).forEach(([key,value])=>{
+        if(key==='bearings')return;
+        const el=$('cdm-field-'+key);if(el&&value!==null&&value!==undefined)el.value=String(value);
+      });
+      (p.bearings||[]).forEach(b=>{
+        for(const key of ['inner','outer','width']){const el=$(`cdm-bearing-${b.position}-${key}`);if(el)el.value=b[key]??'';}
+        const toggle=$(`cdm-bearing-${b.position}-collar-present`);
+        if(toggle){toggle.checked=!!b.collarPresent;toggle.dispatchEvent(new Event('change'));}
+        for(const [src,dst] of [['collarInner','collarInner'],['collarOuter','collarOuter'],['collarWidth','collarWidth']]){const el=$(`cdm-bearing-${b.position}-${dst}`);if(el)el.value=b[src]??'';}
+      });
+    }
+    function buildSubmissionPayload(){
+      const current=collectPayload();
+      if($('cdm-submit-mode').value!=='correction')return current;
+      if(!correctionBaseline)throw new Error('修正対象リールを選択してください');
+      const patch={};
+      for(const [key,value] of Object.entries(current)){
+        if(key==='bearings')continue;
+        if(value!==''&&String(value)!==String(correctionBaseline[key]??''))patch[key]=value;
+      }
+      const oldBearings=new Map((correctionBaseline.bearings||[]).map(b=>[b.position,b]));
+      const changed=[];
+      for(const b of current.bearings||[]){
+        const old=oldBearings.get(b.position)||{};
+        const same=['inner','outer','width','collarInner','collarOuter','collarWidth'].every(k=>String(b[k]??'')===String(old[k]??''))&&!!b.collarPresent===!!old.collarPresent;
+        if(!same&&b.inner&&b.outer&&b.width)changed.push(b);
+      }
+      if(changed.length)patch.bearings=changed;
+      if(!Object.keys(patch).length)throw new Error('変更された項目がありません。入力内容を確認してください。');
+      return patch;
+    }
+    function openModal(nextType){type=nextType;stage=1;turnstileToken='';submitting=false;windingLengthAutoValue='';windingLengthManuallyEdited=false;correctionBaseline=null;renderBasic();renderBearings();$('cdm-submit-mode').value='new';$('cdm-submit-target-wrap').classList.add('hidden');$('cdm-submit-target').innerHTML='<option value="">対象リールを選択してください</option>';$('cdm-submit-target-search').value='';setStage(1);$('cdm-submit-result').classList.add('hidden');$('cdm-submit-name').value='';$('cdm-submit-contact').value='';$('cdm-submit-website').value='';modal.classList.remove('hidden');modal.setAttribute('aria-hidden','false');document.body.classList.add('overflow-hidden');setTimeout(()=>{renderTurnstile();if(window.turnstile&&turnstileWidget!==null)window.turnstile.reset(turnstileWidget);},300);}
     function closeModal(){if(submitting)return;modal.classList.add('hidden');modal.setAttribute('aria-hidden','true');document.body.classList.remove('overflow-hidden');}
-    async function send(){if(submitting)return;if(!turnstileToken){alert('Cloudflare認証を完了してください。');return;}const payload=collectPayload();const body={submissionType:type,payload,website:$('cdm-submit-website').value,idempotencyKey:crypto.randomUUID().replace(/-/g,''),turnstileToken,submitterName:$('cdm-submit-name').value.trim(),contact:$('cdm-submit-contact').value.trim()};submitting=true;$('cdm-submit-send').disabled=true;$('cdm-submit-send').textContent='送信中…';$('cdm-submit-result').classList.add('hidden');try{const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await res.json().catch(()=>({}));if(!res.ok||data.status!=='ok')throw new Error(data.error||data.message||`HTTP ${res.status}`);$('cdm-submit-result').textContent='投稿を受け付けました。管理者の確認後にデータベースへ反映されます。';$('cdm-submit-result').className='rounded-lg px-3 py-2 text-xs bg-emerald-500/10 border border-emerald-500/30 text-emerald-200';$('cdm-submit-result').classList.remove('hidden');$('cdm-submit-send').classList.add('hidden');$('cdm-submit-back').classList.add('hidden');$('cdm-submit-cancel').classList.remove('hidden');$('cdm-submit-cancel').textContent='閉じる';}catch(e){$('cdm-submit-result').textContent='送信できませんでした：'+e.message;$('cdm-submit-result').className='rounded-lg px-3 py-2 text-xs bg-rose-500/10 border border-rose-500/30 text-rose-200';$('cdm-submit-result').classList.remove('hidden');resetTurnstile();}finally{submitting=false;$('cdm-submit-send').disabled=false;$('cdm-submit-send').textContent='投稿を送信する';}}
+    async function send(){if(submitting)return;if(!turnstileToken){alert('Cloudflare認証を完了してください。');return;}let payload;try{payload=buildSubmissionPayload();}catch(e){alert(e.message);return;}const mode=$('cdm-submit-mode').value;const body={submissionType:type,submissionMode:mode,targetReelId:mode==='correction'?$('cdm-submit-target').value:null,payload,website:$('cdm-submit-website').value,idempotencyKey:crypto.randomUUID().replace(/-/g,''),turnstileToken,submitterName:$('cdm-submit-name').value.trim(),contact:$('cdm-submit-contact').value.trim()};submitting=true;$('cdm-submit-send').disabled=true;$('cdm-submit-send').textContent='送信中…';$('cdm-submit-result').classList.add('hidden');try{const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await res.json().catch(()=>({}));if(!res.ok||data.status!=='ok')throw new Error(data.error||data.message||`HTTP ${res.status}`);$('cdm-submit-result').textContent='投稿を受け付けました。管理者の確認後にデータベースへ反映されます。';$('cdm-submit-result').className='rounded-lg px-3 py-2 text-xs bg-emerald-500/10 border border-emerald-500/30 text-emerald-200';$('cdm-submit-result').classList.remove('hidden');$('cdm-submit-send').classList.add('hidden');$('cdm-submit-back').classList.add('hidden');$('cdm-submit-cancel').classList.remove('hidden');$('cdm-submit-cancel').textContent='閉じる';}catch(e){$('cdm-submit-result').textContent='送信できませんでした：'+e.message;$('cdm-submit-result').className='rounded-lg px-3 py-2 text-xs bg-rose-500/10 border border-rose-500/30 text-rose-200';$('cdm-submit-result').classList.remove('hidden');resetTurnstile();}finally{submitting=false;$('cdm-submit-send').disabled=false;$('cdm-submit-send').textContent='投稿を送信する';}}
     document.addEventListener('DOMContentLoaded',()=>{
+      $('cdm-submit-mode').addEventListener('change',async()=>{
+        const correction=$('cdm-submit-mode').value==='correction';
+        $('cdm-submit-target-wrap').classList.toggle('hidden',!correction);
+        correctionBaseline=null;
+        renderBasic();renderBearings();
+        if(correction)await loadCorrectionTargets();
+      });
+      $('cdm-submit-target').addEventListener('change',()=>{
+        const item=($('cdm-submit-target')._items||[]).find(x=>x.reel_id===$('cdm-submit-target').value);
+        if(item){renderBasic();renderBearings();applyCorrectionTarget(item);}else correctionBaseline=null;
+      });
+      $('cdm-submit-target-search').addEventListener('input',()=>{
+        const q=$('cdm-submit-target-search').value.trim().toLowerCase();
+        const items=($('cdm-submit-target')._items||[]).filter(x=>!q||[x.brand,x.model,x.reel_id].some(v=>String(v||'').toLowerCase().includes(q)));
+        const selected=$('cdm-submit-target').value;
+        $('cdm-submit-target').innerHTML='<option value="">対象リールを選択してください</option>'+items.map(x=>`<option value="${escapeHtml(x.reel_id)}">${escapeHtml(x.brand)} / ${escapeHtml(x.model)} (${escapeHtml(x.reel_id)})</option>`).join('');
+        if(items.some(x=>x.reel_id===selected))$('cdm-submit-target').value=selected;
+        else correctionBaseline=null;
+      });
       [['header-form-link','bait'],['bait-google-form-btn','bait'],['header-spinning-form-link','spinning'],['spinning-google-form-btn','spinning']].forEach(([id,t])=>{const el=$(id);if(el)el.addEventListener('click',e=>{e.preventDefault();openModal(t);});});
       document.querySelectorAll('[data-submit-close]').forEach(el=>el.addEventListener('click',closeModal));
       $('cdm-submit-next').addEventListener('click',()=>{if(stage===1){if(!validateBasic())return;setStage(2);}else if(stage===2){if(!validateBearings())return;setStage(3);}});
