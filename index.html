@@ -802,381 +802,466 @@
           </p>
         </div>
 
-        <!-- 1. 磁石の「配置パターン」による特性の違い（12個基準） -->
-        <div class="space-y-3.5">
-          <h3 class="text-base font-bold text-amber-400 flex items-center gap-2.5">
-            <span class="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/40 font-mono text-xs flex items-center justify-center shrink-0">1</span>
-            <span>磁石の「配置パターン」による特性の違い <span class="text-xs font-normal text-slate-400">（12個基準）</span></span>
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            ※ 実際の制動力・脈動は<strong class="text-slate-200">磁極の並び（同極連続か N-S 交互配置か）</strong>や磁気回路（バックヨークの有無）、導体形状にも強く依存します。同極で密着させると内部の磁束変化（dB/dt）が小さくなり、交互極（N-S）では境界の勾配が急峻になります。
-          </p>
+     <!-- 1. 磁石の「配置パターン」による特性の違い（12個同一・NS交互・ベイトリール想定） -->
+<div class="space-y-5">
+  <div class="space-y-2.5">
+    <h3 class="text-base font-bold text-amber-400 flex items-center gap-2.5">
+      <span class="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/40 font-mono text-xs flex items-center justify-center shrink-0">1</span>
+      <span>磁石の「配置パターン」による特性の違い <span class="text-xs font-normal text-slate-400">（12個同一・NS交互・リール想定）</span></span>
+    </h3>
+    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+      ※ 一次近似の理論傾向（FEM解析前）に基づく整理です。同一品12個・NS交互配列のため、<strong class="text-slate-200">平均制動力は数%〜1割帯（②=1.00基準で0.85〜1.05程度）</strong>に収まりやすく、実際の差は<strong class="text-slate-200">トルク脈動（リップル）・偏心荷重・低回転域の癖</strong>や弾道の収まり方に出やすくなります。
+    </p>
+  </div>
 
-          <!-- スマホ用レイアウト (md未満): 説明文と配置図を交互に配置 -->
-          <div class="space-y-4 md:hidden">
-            <!-- ① 集中配置 -->
-            <div class="space-y-2.5">
-              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                  <div class="font-bold text-white text-sm">① 集中配置 <span class="text-xs font-normal text-slate-400">（6個×2対向・12個）</span></div>
-                  <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">メリハリ型・ピーク重視</span>
-                </div>
-                <div class="space-y-2 text-sm leading-relaxed">
-                  <div>
-                    <span class="text-[11px] font-mono text-slate-400 block">磁界の作り方</span>
-                    <span class="text-slate-200">上下2ブロックに磁束を集中させ、左右に広い非作用区間を作る</span>
-                  </div>
-                  <div>
-                    <span class="text-[11px] font-mono text-slate-400 block">ブレーキの性格</span>
-                    <span class="text-slate-300">ブロック通過時に磁界の出入りが集中する設計（交互極なら強いピーク制動、同極連続では内部の変化が減少）。空白区間で抜けが出やすい</span>
-                  </div>
-                  <div class="pt-1.5 border-t border-slate-800/60">
-                    <span class="text-[11px] font-mono text-amber-400/90 block">向いている用途・特性</span>
-                    <span class="text-slate-200">初速の暴れ抑え、遠投時のピーク制御、可動機構と組んだ強弱表現</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
-                <div class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                  <span>① 集中配置（6個×2対向・12個）</span>
-                </div>
-                <svg viewBox="0 0 180 180" class="w-36 h-36">
-                  <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
-                  <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
-                  <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="50.4" cy="50.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="65.1" cy="39.9" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="82.1" cy="34.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="97.9" cy="34.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="114.9" cy="39.9" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="129.6" cy="50.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="129.6" cy="129.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="114.9" cy="140.1" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="97.9" cy="145.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="82.1" cy="145.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="65.1" cy="140.1" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="50.4" cy="129.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                </svg>
-                <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  上下6個ずつ対向（計12個）で左右に空白
-                </p>
-              </div>
-            </div>
-
-            <!-- ② 全周均等配置 -->
-            <div class="space-y-2.5">
-              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                  <div class="font-bold text-white text-sm">② 全周均等配置 <span class="text-xs font-normal text-slate-400">（30°間隔・12個）</span></div>
-                  <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold">リニア型・フラット重視</span>
-                </div>
-                <div class="space-y-2 text-sm leading-relaxed">
-                  <div>
-                    <span class="text-[11px] font-mono text-slate-400 block">磁界の作り方</span>
-                    <span class="text-slate-200">全周に細かい磁界の出入り（エッジ）を均一に配置</span>
-                  </div>
-                  <div>
-                    <span class="text-[11px] font-mono text-slate-400 block">ブレーキの性格</span>
-                    <span class="text-slate-300">脈動が比較的少なく、全周にわたって均一な抵抗感で滑らかに減速しやすい（極性配列や導体形状で特性は変動）</span>
-                  </div>
-                  <div class="pt-1.5 border-t border-slate-800/60">
-                    <span class="text-[11px] font-mono text-cyan-400/90 block">向いている用途・特性</span>
-                    <span class="text-slate-200">近〜中距離の安定キャスト、風の中での弾道安定、微調整向き</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
-                <div class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                  <span>② 全周均等配置（30°間隔・12個）</span>
-                </div>
-                <svg viewBox="0 0 180 180" class="w-36 h-36">
-                  <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
-                  <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
-                  <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="90.0" cy="34.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="118.0" cy="41.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="138.5" cy="62.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="146.0" cy="90.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="138.5" cy="118.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="118.0" cy="138.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="90.0" cy="146.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="62.0" cy="138.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="41.5" cy="118.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="34.0" cy="90.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="41.5" cy="62.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="62.0" cy="41.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                </svg>
-                <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  12方向等間隔で脈動の少ない均一磁界
-                </p>
-              </div>
-            </div>
-
-            <!-- ③ グループ均等配置 -->
-            <div class="space-y-2.5">
-              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                  <div class="font-bold text-white text-sm">③ グループ均等配置 <span class="text-xs font-normal text-slate-400">（4個×3組・12個）</span></div>
-                  <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">高レスポンス・群化型</span>
-                </div>
-                <div class="space-y-2 text-sm leading-relaxed">
-                  <div>
-                    <span class="text-[11px] font-mono text-slate-400 block">磁界の作り方</span>
-                    <span class="text-slate-200">120°ごとに4個をまとめて配置し、群間の非作用区間を確保</span>
-                  </div>
-                  <div>
-                    <span class="text-[11px] font-mono text-slate-400 block">ブレーキの性格</span>
-                    <span class="text-slate-300">総量（12個）を保ちつつ群ごとの出入りでメリハリと抜けを両立しやすい</span>
-                  </div>
-                  <div class="pt-1.5 border-t border-slate-800/60">
-                    <span class="text-[11px] font-mono text-emerald-400/90 block">向いている用途・特性</span>
-                    <span class="text-slate-200">軽量〜中量ルアーの広域対応、可変機構との組み合わせ</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
-                <div class="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                  <span>③ グループ均等配置（4個×3組・12個）</span>
-                </div>
-                <svg viewBox="0 0 180 180" class="w-36 h-36">
-                  <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
-                  <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
-                  <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="68.6" cy="38.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="82.7" cy="34.5" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="97.3" cy="34.5" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="111.4" cy="38.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="145.5" cy="97.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="141.7" cy="111.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="134.4" cy="124.1" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="124.1" cy="134.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="55.9" cy="134.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="45.6" cy="124.1" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="38.3" cy="111.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="34.5" cy="97.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                </svg>
-                <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  4個×3組（計12個）で群間の抜けを確保
-                </p>
-              </div>
-            </div>
-
-            <!-- ④ 片側集中配置（12個並び） -->
-            <div class="space-y-2.5">
-              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                  <div class="font-bold text-white text-sm">④ 片側集中配置 <span class="text-xs font-normal text-slate-400">（12個並び・連続アーチ）</span></div>
-                  <span class="px-2 py-0.5 rounded bg-violet-500/15 border border-violet-500/30 text-violet-300 text-xs font-bold">偏心・高密度型</span>
-                </div>
-                <div class="space-y-2 text-sm leading-relaxed">
-                  <div>
-                    <span class="text-[11px] font-mono text-slate-400 block">磁界の作り方</span>
-                    <span class="text-slate-200">12個すべてを片側寄りに連続配置し、強磁界の塊と反対側の空白を作る</span>
-                  </div>
-                  <div>
-                    <span class="text-[11px] font-mono text-slate-400 block">ブレーキの性格</span>
-                    <span class="text-slate-300">1回転ごとの偏心・脈動が出やすい（同極連続では塊内部の変化が小さくなる点に留意）</span>
-                  </div>
-                  <div class="pt-1.5 border-t border-slate-800/60">
-                    <span class="text-[11px] font-mono text-violet-400/90 block">向いている用途・特性</span>
-                    <span class="text-slate-200">片側集中レイアウトの比較検証、強弱差の実験</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
-                <div class="text-xs font-bold text-violet-300 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-violet-400"></span>
-                  <span>④ 片側集中配置（12個並び）</span>
-                </div>
-                <svg viewBox="0 0 180 180" class="w-36 h-36">
-                  <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
-                  <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
-                  <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="34.9" cy="100.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="35.9" cy="75.5" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="45.9" cy="53.1" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="63.3" cy="37.8" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="84.5" cy="34.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="106.5" cy="36.5" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="126.0" cy="46.2" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="139.9" cy="62.0" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="145.9" cy="81.6" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="144.2" cy="102.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="135.4" cy="121.0" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="120.7" cy="136.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                </svg>
-                <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  片側に12個を連続配置（反対側は空白）
-                </p>
-              </div>
-            </div>
+  <!-- スマホ用レイアウト (md未満): 説明文と配置図を交互に配置 -->
+  <div class="space-y-4 md:hidden">
+    <!-- ① 集中配置 -->
+    <div class="space-y-2.5">
+      <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+          <div class="font-bold text-white text-sm">① 集中配置 <span class="text-xs font-normal text-slate-400">（6個×2対向・2回対称）</span></div>
+          <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">脈動型・ピーク寄与</span>
+        </div>
+        <div class="space-y-2 text-sm leading-relaxed">
+          <div>
+            <span class="text-[11px] font-mono text-slate-400 block">磁界の作り方・平均目安</span>
+            <span class="text-slate-200">2回対称の包絡線変調。境界の噛み込み感が出やすい（平均 約0.85〜1.05帯）</span>
           </div>
-
-          <!-- PC用レイアウト (md以上): テーブル＋4列SVG -->
-          <div class="hidden md:block space-y-4">
-            <div class="overflow-x-auto border border-slate-800 rounded-xl">
-              <table class="w-full text-left border-collapse text-sm">
-                <thead>
-                  <tr class="border-b border-slate-800 bg-slate-950/80 text-xs font-mono text-slate-400">
-                    <th class="py-3.5 px-4 whitespace-nowrap">配置パターン</th>
-                    <th class="py-3.5 px-4">磁界の作り方</th>
-                    <th class="py-3.5 px-4">ブレーキの性格</th>
-                    <th class="py-3.5 px-4">向いている用途・特性</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-800/70 bg-slate-950/40">
-                  <tr class="hover:bg-slate-850/60">
-                    <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">① 集中配置<br><span class="text-xs font-normal text-slate-400">（6個×2対向・12個）</span></td>
-                    <td class="py-3.5 px-4 text-slate-300">上下2ブロックに磁束を集中させ、左右に広い空白エリアを作る</td>
-                    <td class="py-3.5 px-4 text-slate-200"><strong class="text-amber-300">メリハリ型・ピーク重視</strong><br><span class="text-xs text-slate-400">ブロック通過時に磁界の出入りが集中（交互極なら強いピーク、同極連続は内部変化が減少）。空白区間で抜けが出やすい</span></td>
-                    <td class="py-3.5 px-4 text-slate-300">初速の暴れ抑え、遠投時のピーク制御、可動機構と組んだ強弱表現</td>
-                  </tr>
-                  <tr class="hover:bg-slate-850/60">
-                    <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">② 全周均等配置<br><span class="text-xs font-normal text-slate-400">（30°間隔・12個）</span></td>
-                    <td class="py-3.5 px-4 text-slate-300">全周に細かい磁界の出入り（エッジ）を均一に配置</td>
-                    <td class="py-3.5 px-4 text-slate-200"><strong class="text-cyan-300">リニア型・フラット重視</strong><br><span class="text-xs text-slate-400">脈動が比較的少なく一定の抵抗感で滑らかに減速しやすい（極性配列や導体形状で変動）</span></td>
-                    <td class="py-3.5 px-4 text-slate-300">近〜中距離の安定キャスト、風の中での弾道安定、微調整向き</td>
-                  </tr>
-                  <tr class="hover:bg-slate-850/60">
-                    <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">③ グループ均等配置<br><span class="text-xs font-normal text-slate-400">（4個×3組・12個）</span></td>
-                    <td class="py-3.5 px-4 text-slate-300">120°ごとに4個をまとめて配置し、群間の非作用区間を確保</td>
-                    <td class="py-3.5 px-4 text-slate-200"><strong class="text-emerald-300">高レスポンス・群化型</strong><br><span class="text-xs text-slate-400">総量（12個）を保ちつつ群ごとの出入りでメリハリと抜けを両立しやすい</span></td>
-                    <td class="py-3.5 px-4 text-slate-300">軽量〜中量ルアーの広域対応、可変機構との組み合わせ</td>
-                  </tr>
-                  <tr class="hover:bg-slate-850/60">
-                    <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">④ 片側集中配置<br><span class="text-xs font-normal text-slate-400">（12個並び・連続アーチ）</span></td>
-                    <td class="py-3.5 px-4 text-slate-300">12個すべてを片側寄りに連続配置し、強磁界の塊と反対側の空白を作る</td>
-                    <td class="py-3.5 px-4 text-slate-200"><strong class="text-violet-300">偏心・高密度型</strong><br><span class="text-xs text-slate-400">1回転ごとの偏心・脈動が出やすい（同極連続では塊内部の変化が小さくなる点に留意）</span></td>
-                    <td class="py-3.5 px-4 text-slate-300">片側集中レイアウトの比較検証、強弱差の実験</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <!-- 配置パターン SVG図例（全12個） -->
-            <div class="grid grid-cols-2 xl:grid-cols-4 gap-4 pt-1">
-              <!-- ① 集中配置 -->
-              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
-                <div class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                  <span>① 集中配置（6個×2・12個）</span>
-                </div>
-                <svg viewBox="0 0 180 180" class="w-40 h-40">
-                  <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
-                  <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
-                  <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="50.4" cy="50.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="65.1" cy="39.9" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="82.1" cy="34.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="97.9" cy="34.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="114.9" cy="39.9" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="129.6" cy="50.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="129.6" cy="129.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="114.9" cy="140.1" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="97.9" cy="145.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="82.1" cy="145.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="65.1" cy="140.1" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="50.4" cy="129.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                </svg>
-                <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  上下6個ずつ対向（計12個）で左右に空白
-                </p>
-              </div>
-
-              <!-- ② 全周均等配置 -->
-              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
-                <div class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                  <span>② 全周均等配置（30°・12個）</span>
-                </div>
-                <svg viewBox="0 0 180 180" class="w-40 h-40">
-                  <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
-                  <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
-                  <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="90.0" cy="34.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="118.0" cy="41.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="138.5" cy="62.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="146.0" cy="90.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="138.5" cy="118.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="118.0" cy="138.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="90.0" cy="146.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="62.0" cy="138.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="41.5" cy="118.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="34.0" cy="90.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="41.5" cy="62.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="62.0" cy="41.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                </svg>
-                <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  12方向等間隔で脈動の少ない均一磁界
-                </p>
-              </div>
-
-              <!-- ③ グループ均等配置 -->
-              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
-                <div class="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                  <span>③ グループ均等配置（4個×3・12個）</span>
-                </div>
-                <svg viewBox="0 0 180 180" class="w-40 h-40">
-                  <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
-                  <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
-                  <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="68.6" cy="38.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="82.7" cy="34.5" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="97.3" cy="34.5" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="111.4" cy="38.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="145.5" cy="97.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="141.7" cy="111.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="134.4" cy="124.1" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="124.1" cy="134.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="55.9" cy="134.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="45.6" cy="124.1" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="38.3" cy="111.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="34.5" cy="97.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                </svg>
-                <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  4個×3組（計12個）で群間の抜けを確保
-                </p>
-              </div>
-
-              <!-- ④ 片側集中配置 -->
-              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
-                <div class="text-xs font-bold text-violet-300 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-violet-400"></span>
-                  <span>④ 片側集中配置（12個並び）</span>
-                </div>
-                <svg viewBox="0 0 180 180" class="w-40 h-40">
-                  <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
-                  <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
-                  <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="34.9" cy="100.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="35.9" cy="75.5" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="45.9" cy="53.1" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="63.3" cy="37.8" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="84.5" cy="34.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="106.5" cy="36.5" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="126.0" cy="46.2" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="139.9" cy="62.0" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="145.9" cy="81.6" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="144.2" cy="102.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="135.4" cy="121.0" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="120.7" cy="136.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                </svg>
-                <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  片側に12個を連続配置（反対側は空白）
-                </p>
-              </div>
-            </div>
+          <div>
+            <span class="text-[11px] font-mono text-slate-400 block">力学・ブレーキの性格</span>
+            <span class="text-slate-300">左右対称でラジアル合力は相殺。ダイヤル位置で「抑え→抜け」や脈動が出やすい</span>
+          </div>
+          <div class="pt-1.5 border-t border-slate-800/60">
+            <span class="text-[11px] font-mono text-amber-400/90 block">弾道・向いている用途</span>
+            <span class="text-slate-200">初速の噛み込み感、終盤の脈動確認、可動機構と組んだ強弱検証</span>
           </div>
         </div>
+      </div>
 
+      <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
+        <div class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span>① 集中配置（6個×2対向・12個）</span>
+        </div>
+        <svg viewBox="0 0 180 180" class="w-36 h-36">
+          <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
+          <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
+          <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+          <circle cx="50.4" cy="50.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="65.1" cy="39.9" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="82.1" cy="34.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="97.9" cy="34.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="114.9" cy="39.9" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="129.6" cy="50.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="129.6" cy="129.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="114.9" cy="140.1" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="97.9" cy="145.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="82.1" cy="145.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="65.1" cy="140.1" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="50.4" cy="129.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+        </svg>
+        <p class="text-[11px] text-slate-400 text-center leading-relaxed">
+          上下6個ずつ対向（計12個）で左右に空白
+        </p>
+      </div>
+    </div>
+
+    <!-- ② 全周均等配置 -->
+    <div class="space-y-2.5">
+      <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+          <div class="font-bold text-white text-sm">② 全周均等配置 <span class="text-xs font-normal text-slate-400">（30°間隔・12回対称）</span></div>
+          <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold">リニア型・基準</span>
+        </div>
+        <div class="space-y-2 text-sm leading-relaxed">
+          <div>
+            <span class="text-[11px] font-mono text-slate-400 block">磁界の作り方・平均目安</span>
+            <span class="text-slate-200">空間周波数が最も均一でリップル最小（平均 1.00基準）</span>
+          </div>
+          <div>
+            <span class="text-[11px] font-mono text-slate-400 block">力学・ブレーキの性格</span>
+            <span class="text-slate-300">脈動・偏心ともに最小基準。時間平均・瞬時値ともにフラットで再現性が高い</span>
+          </div>
+          <div class="pt-1.5 border-t border-slate-800/60">
+            <span class="text-[11px] font-mono text-cyan-400/90 block">弾道・向いている用途</span>
+            <span class="text-slate-200">向かい風の膨らみ抑制、終盤も素直に減衰、微調整・基準セッティング</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
+        <div class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+          <span>② 全周均等配置（30°間隔・12個）</span>
+        </div>
+        <svg viewBox="0 0 180 180" class="w-36 h-36">
+          <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
+          <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
+          <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+          <circle cx="90.0" cy="34.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="118.0" cy="41.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="138.5" cy="62.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="146.0" cy="90.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="138.5" cy="118.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="118.0" cy="138.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="90.0" cy="146.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="62.0" cy="138.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="41.5" cy="118.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="34.0" cy="90.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="41.5" cy="62.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="62.0" cy="41.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+        </svg>
+        <p class="text-[11px] text-slate-400 text-center leading-relaxed">
+          12方向等間隔で脈動の少ない均一磁界
+        </p>
+      </div>
+    </div>
+
+    <!-- ③ グループ均等配置 -->
+    <div class="space-y-2.5">
+      <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+          <div class="font-bold text-white text-sm">③ グループ均等配置 <span class="text-xs font-normal text-slate-400">（4個×3組・3回対称）</span></div>
+          <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">群化型・中間脈動</span>
+        </div>
+        <div class="space-y-2 text-sm leading-relaxed">
+          <div>
+            <span class="text-[11px] font-mono text-slate-400 block">磁界の作り方・平均目安</span>
+            <span class="text-slate-200">3回対称の変調＋群間の抜け区間（平均 約0.85〜1.05帯）</span>
+          </div>
+          <div>
+            <span class="text-[11px] font-mono text-slate-400 block">力学・ブレーキの性格</span>
+            <span class="text-slate-300">対称性は保たれるが中程度の脈動あり。回転数依存の減衰に段差・癖が出やすい</span>
+          </div>
+          <div class="pt-1.5 border-t border-slate-800/60">
+            <span class="text-[11px] font-mono text-emerald-400/90 block">弾道・向いている用途</span>
+            <span class="text-slate-200">中盤〜終盤のリズム変化、セッティング幅や微差の切り分け検証</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
+        <div class="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>③ グループ均等配置（4個×3組・12個）</span>
+        </div>
+        <svg viewBox="0 0 180 180" class="w-36 h-36">
+          <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
+          <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
+          <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+          <circle cx="68.6" cy="38.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="82.7" cy="34.5" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="97.3" cy="34.5" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="111.4" cy="38.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="145.5" cy="97.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="141.7" cy="111.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="134.4" cy="124.1" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="124.1" cy="134.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="55.9" cy="134.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="45.6" cy="124.1" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="38.3" cy="111.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="34.5" cy="97.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+        </svg>
+        <p class="text-[11px] text-slate-400 text-center leading-relaxed">
+          4個×3組（計12個）で群間の抜けを確保
+        </p>
+      </div>
+    </div>
+
+    <!-- ④ 片側集中配置 -->
+    <div class="space-y-2.5">
+      <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+          <div class="font-bold text-white text-sm">④ 片側集中配置 <span class="text-xs font-normal text-slate-400">（12個並び・1回対称）</span></div>
+          <span class="px-2 py-0.5 rounded bg-violet-500/15 border border-violet-500/30 text-violet-300 text-xs font-bold">偏心・非対称型</span>
+        </div>
+        <div class="space-y-2 text-sm leading-relaxed">
+          <div>
+            <span class="text-[11px] font-mono text-slate-400 block">磁界の作り方・平均目安</span>
+            <span class="text-slate-200">1回対称が支配的。反対側が空白となり磁気合力が片側に偏る</span>
+          </div>
+          <div>
+            <span class="text-[11px] font-mono text-slate-400 block">力学・ブレーキの性格</span>
+            <span class="text-slate-300">平均値より偏心荷重・スプール振れ・軸受ノイズが突出（位相依存が最大）</span>
+          </div>
+          <div class="pt-1.5 border-t border-slate-800/60">
+            <span class="text-[11px] font-mono text-violet-400/90 block">弾道・向いている用途</span>
+            <span class="text-slate-200">常用非推奨・検証用。回転ムラ、左右ブレ、着水前の糸浮きリスク確認</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
+        <div class="text-xs font-bold text-violet-300 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-violet-400"></span>
+          <span>④ 片側集中配置（12個並び）</span>
+        </div>
+        <svg viewBox="0 0 180 180" class="w-36 h-36">
+          <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
+          <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
+          <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+          <circle cx="34.9" cy="100.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="35.9" cy="75.5" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="45.9" cy="53.1" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="63.3" cy="37.8" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="84.5" cy="34.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="106.5" cy="36.5" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="126.0" cy="46.2" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="139.9" cy="62.0" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="145.9" cy="81.6" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="144.2" cy="102.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="135.4" cy="121.0" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="120.7" cy="136.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+        </svg>
+        <p class="text-[11px] text-slate-400 text-center leading-relaxed">
+          片側に12個を連続配置（反対側は空白）
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PC用レイアウト (md以上): テーブル＋4列SVG -->
+  <div class="hidden md:block space-y-4">
+    <div class="overflow-x-auto border border-slate-800 rounded-xl">
+      <table class="w-full text-left border-collapse text-sm">
+        <thead>
+          <tr class="border-b border-slate-800 bg-slate-950/80 text-xs font-mono text-slate-400">
+            <th class="py-3.5 px-4 whitespace-nowrap">配置パターン</th>
+            <th class="py-3.5 px-4">磁界の作り方（対称性）</th>
+            <th class="py-3.5 px-4">ブレーキの性格・力学影響</th>
+            <th class="py-3.5 px-4">弾道・向いている用途</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/70 bg-slate-950/40">
+          <tr class="hover:bg-slate-850/60">
+            <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">① 集中配置<br><span class="text-xs font-normal text-slate-400">（6個×2対向・12個）</span></td>
+            <td class="py-3.5 px-4 text-slate-300">2回対称の包絡線変調。上下2ブロックに集中し境界の噛み込み感が出やすい</td>
+            <td class="py-3.5 px-4 text-slate-200"><strong class="text-amber-300">脈動型・ピーク寄与</strong><br><span class="text-xs text-slate-400">平均は約0.85〜1.05帯。左右対称で合力は相殺されるがトルク脈動は②より大</span></td>
+            <td class="py-3.5 px-4 text-slate-300">初速の噛み込み感、ダイヤル位置で「抑え→抜け」の微差、終盤の脈動確認</td>
+          </tr>
+          <tr class="hover:bg-slate-850/60">
+            <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">② 全周均等配置<br><span class="text-xs font-normal text-slate-400">（30°間隔・12個）</span></td>
+            <td class="py-3.5 px-4 text-slate-300">12回対称で空間周波数が最も均一。包絡線リップルが最小</td>
+            <td class="py-3.5 px-4 text-slate-200"><strong class="text-cyan-300">リニア型・基準</strong><br><span class="text-xs text-slate-400">平均1.00基準。時間平均・瞬時値ともにフラットで、脈動・偏心とも最小</span></td>
+            <td class="py-3.5 px-4 text-slate-300">再現性・線形性重視、向かい風の膨らみ抑制、終盤も素直に減衰</td>
+          </tr>
+          <tr class="hover:bg-slate-850/60">
+            <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">③ グループ均等配置<br><span class="text-xs font-normal text-slate-400">（4個×3組・12個）</span></td>
+            <td class="py-3.5 px-4 text-slate-300">3回対称の変調＋群間の抜け区間を確保（①と②の中間）</td>
+            <td class="py-3.5 px-4 text-slate-200"><strong class="text-emerald-300">群化型・中間脈動</strong><br><span class="text-xs text-slate-400">平均は約0.85〜1.05帯。対称だが回転数依存の減衰カーブに段差・癖が出やすい</span></td>
+            <td class="py-3.5 px-4 text-slate-300">セッティング幅の検証、中盤〜終盤のリズム変化、微差の切り分け</td>
+          </tr>
+          <tr class="hover:bg-slate-850/60">
+            <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">④ 片側集中配置<br><span class="text-xs font-normal text-slate-400">（12個並び・連続アーチ）</span></td>
+            <td class="py-3.5 px-4 text-slate-300">1回対称が支配的。反対側が空白となり磁気合力が片側に偏る</td>
+            <td class="py-3.5 px-4 text-slate-200"><strong class="text-violet-300">偏心・非対称型</strong><br><span class="text-xs text-slate-400">平均より偏心荷重・スプール振れ・軸受ノイズが突出（位相依存が最大）</span></td>
+            <td class="py-3.5 px-4 text-slate-300">常用非推奨・検証用。回転ムラ、左右ブレ、着水前の糸浮きリスク確認</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 配置パターン SVG図例（全12個） -->
+    <div class="grid grid-cols-2 xl:grid-cols-4 gap-4 pt-1">
+      <!-- ① 集中配置 -->
+      <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
+        <div class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span>① 集中配置（6個×2・12個）</span>
+        </div>
+        <svg viewBox="0 0 180 180" class="w-40 h-40">
+          <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
+          <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
+          <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+          <circle cx="50.4" cy="50.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="65.1" cy="39.9" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="82.1" cy="34.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="97.9" cy="34.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="114.9" cy="39.9" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="129.6" cy="50.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="129.6" cy="129.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="114.9" cy="140.1" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="97.9" cy="145.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="82.1" cy="145.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="65.1" cy="140.1" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="50.4" cy="129.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+        </svg>
+        <p class="text-[11px] text-slate-400 text-center leading-relaxed">
+          上下6個ずつ対向（計12個）で左右に空白
+        </p>
+      </div>
+
+      <!-- ② 全周均等配置 -->
+      <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
+        <div class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+          <span>② 全周均等配置（30°・12個）</span>
+        </div>
+        <svg viewBox="0 0 180 180" class="w-40 h-40">
+          <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
+          <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
+          <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+          <circle cx="90.0" cy="34.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="118.0" cy="41.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="138.5" cy="62.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="146.0" cy="90.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="138.5" cy="118.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="118.0" cy="138.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="90.0" cy="146.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="62.0" cy="138.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="41.5" cy="118.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="34.0" cy="90.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="41.5" cy="62.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+          <circle cx="62.0" cy="41.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+        </svg>
+        <p class="text-[11px] text-slate-400 text-center leading-relaxed">
+          12方向等間隔で脈動の少ない均一磁界
+        </p>
+      </div>
+
+      <!-- ③ グループ均等配置 -->
+      <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
+        <div class="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>③ グループ均等配置（4個×3・12個）</span>
+        </div>
+        <svg viewBox="0 0 180 180" class="w-40 h-40">
+          <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
+          <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
+          <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+          <circle cx="68.6" cy="38.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="82.7" cy="34.5" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="97.3" cy="34.5" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="111.4" cy="38.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="145.5" cy="97.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="141.7" cy="111.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="134.4" cy="124.1" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="124.1" cy="134.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="55.9" cy="134.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="45.6" cy="124.1" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="38.3" cy="111.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+          <circle cx="34.5" cy="97.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+        </svg>
+        <p class="text-[11px] text-slate-400 text-center leading-relaxed">
+          4個×3組（計12個）で群間の抜けを確保
+        </p>
+      </div>
+
+      <!-- ④ 片側集中配置 -->
+      <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
+        <div class="text-xs font-bold text-violet-300 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-violet-400"></span>
+          <span>④ 片側集中配置（12個並び）</span>
+        </div>
+        <svg viewBox="0 0 180 180" class="w-40 h-40">
+          <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
+          <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
+          <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+          <circle cx="34.9" cy="100.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="35.9" cy="75.5" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="45.9" cy="53.1" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="63.3" cy="37.8" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="84.5" cy="34.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="106.5" cy="36.5" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="126.0" cy="46.2" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="139.9" cy="62.0" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="145.9" cy="81.6" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="144.2" cy="102.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="135.4" cy="121.0" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+          <circle cx="120.7" cy="136.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+        </svg>
+        <p class="text-[11px] text-slate-400 text-center leading-relaxed">
+          片側に12個を連続配置（反対側は空白）
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 追加サブセクション：キャスト局面ごとの弾道差 & 理論と現実の落とし穴 -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-1">
+    <!-- 弾道差ミニ比較表（2カラム分） -->
+    <div class="lg:col-span-2 bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h4 class="text-xs sm:text-sm font-bold text-slate-200 flex items-center gap-2">
+          <span class="w-1.5 h-4 rounded-full bg-cyan-400"></span>
+          <span>キャスト局面ごとの「弾道差」の現れ方（目安）</span>
+        </h4>
+        <span class="text-[11px] font-mono text-slate-400">◎安定 / ○普通 / △注意 / ×リスク大</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400 font-mono">
+              <th class="py-2 pr-3 whitespace-nowrap">キャスト局面</th>
+              <th class="py-2 px-2 text-center text-amber-300 whitespace-nowrap">① 集中</th>
+              <th class="py-2 px-2 text-center text-cyan-300 whitespace-nowrap">② 均等</th>
+              <th class="py-2 px-2 text-center text-emerald-300 whitespace-nowrap">③ 群化</th>
+              <th class="py-2 px-2 text-center text-violet-300 whitespace-nowrap">④ 片側</th>
+              <th class="py-2 pl-3">理論上の出やすい傾向</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/60 text-slate-300">
+            <tr>
+              <td class="py-2 pr-3 font-bold text-slate-200 whitespace-nowrap">リリース直後</td>
+              <td class="py-2 px-2 text-center">○</td>
+              <td class="py-2 px-2 text-center text-cyan-300 font-bold">◎</td>
+              <td class="py-2 px-2 text-center">○</td>
+              <td class="py-2 px-2 text-center text-violet-300">△</td>
+              <td class="py-2 pl-3">指離れ・慣性の寄与が大。①は噛み込み感、④はヨレ注意</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-bold text-slate-200 whitespace-nowrap">中盤（滞空）</td>
+              <td class="py-2 px-2 text-center">○</td>
+              <td class="py-2 px-2 text-center text-cyan-300 font-bold">◎</td>
+              <td class="py-2 px-2 text-center">○〜◎</td>
+              <td class="py-2 px-2 text-center text-violet-300">△</td>
+              <td class="py-2 pl-3">高回転で時間平均化され、①〜③の差は縮まりやすい</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-bold text-slate-200 whitespace-nowrap">向かい風・横風</td>
+              <td class="py-2 px-2 text-center">○〜△</td>
+              <td class="py-2 px-2 text-center text-cyan-300 font-bold">◎</td>
+              <td class="py-2 px-2 text-center">○</td>
+              <td class="py-2 px-2 text-center text-rose-400">×</td>
+              <td class="py-2 pl-3">飛距離差より膨らみ・波打ちの収まり方に微差が出やすい</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-bold text-slate-200 whitespace-nowrap">終盤（着水前）</td>
+              <td class="py-2 px-2 text-center">△</td>
+              <td class="py-2 px-2 text-center text-cyan-300 font-bold">◎</td>
+              <td class="py-2 px-2 text-center">○</td>
+              <td class="py-2 px-2 text-center text-rose-400">×</td>
+              <td class="py-2 pl-3">低回転で平均化が弱まり、脈動・偏心・糸浮きが最も表出</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 落とし穴（1カラム分） -->
+    <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-2.5">
+      <h4 class="text-xs sm:text-sm font-bold text-slate-200 flex items-center gap-2">
+        <span class="w-1.5 h-4 rounded-full bg-amber-400"></span>
+        <span>理論と現実がズレる主な要因</span>
+      </h4>
+      <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
+        <li class="flex gap-2">
+          <span class="text-amber-400 font-mono shrink-0">01</span>
+          <span><strong class="text-slate-100">隣接リーク（短絡）：</strong>①・④のように磁石同士が近いと磁束が隣へ逃げ、実効 dB/dt が理論より寝やすい。</span>
+        </li>
+        <li class="flex gap-2">
+          <span class="text-amber-400 font-mono shrink-0">02</span>
+          <span><strong class="text-slate-100">ギャップ・ローター条件：</strong>数分の1mmの隙間や導体肉厚・材質の差が、配置差を簡単に上回る。</span>
+        </li>
+        <li class="flex gap-2">
+          <span class="text-amber-400 font-mono shrink-0">03</span>
+          <span><strong class="text-slate-100">組付け公差・軸受振れ：</strong>④の非対称検証では予圧やガタと合算されるため、まずは②を基準に比較推奨。</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
         <!-- 2. 「固定式」と「可動式（回転数連動）」による違い -->
         <div class="space-y-3.5">
           <h3 class="text-base font-bold text-cyan-400 flex items-center gap-2.5">
