@@ -1178,66 +1178,121 @@
     </div>
   </div>
 
-  <!-- 追加サブセクション：キャスト局面ごとの弾道差 & 理論と現実の落とし穴 -->
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-1">
-    <!-- 弾道差ミニ比較表（2カラム分） -->
-    <div class="lg:col-span-2 bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h4 class="text-xs sm:text-sm font-bold text-slate-200 flex items-center gap-2">
-          <span class="w-1.5 h-4 rounded-full bg-cyan-400"></span>
-          <span>キャスト局面ごとの「弾道差」の現れ方（目安）</span>
-        </h4>
-        <span class="text-[11px] font-mono text-slate-400">◎安定 / ○普通 / △注意 / ×リスク大</span>
+ <!-- 弾道差ミニ比較（2カラム分：スマホはカード、PCはテーブル） -->
+<div class="lg:col-span-2 bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-3">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <h4 class="text-xs sm:text-sm font-bold text-slate-200 flex items-center gap-2">
+      <span class="w-1.5 h-4 rounded-full bg-cyan-400"></span>
+      <span>キャスト局面ごとの「弾道差」の現れ方（目安）</span>
+    </h4>
+    <span class="text-[11px] font-mono text-slate-400">◎安定 / ○普通 / △注意 / ×リスク大</span>
+  </div>
+
+  <!-- スマホ用（md未満）: 局面別カード -->
+  <div class="space-y-2.5 md:hidden">
+    <div class="bg-slate-900/70 border border-slate-800/90 rounded-lg p-3 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-bold text-white">リリース直後</span>
+        <div class="flex items-center gap-1 text-[11px] font-mono">
+          <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">①○</span>
+          <span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-bold">②◎</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">③○</span>
+          <span class="px-1.5 py-0.5 rounded bg-violet-500/15 text-violet-300">④△</span>
+        </div>
       </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs">
-          <thead>
-            <tr class="border-b border-slate-800 text-slate-400 font-mono">
-              <th class="py-2 pr-3 whitespace-nowrap">キャスト局面</th>
-              <th class="py-2 px-2 text-center text-amber-300 whitespace-nowrap">① 集中</th>
-              <th class="py-2 px-2 text-center text-cyan-300 whitespace-nowrap">② 均等</th>
-              <th class="py-2 px-2 text-center text-emerald-300 whitespace-nowrap">③ 群化</th>
-              <th class="py-2 px-2 text-center text-violet-300 whitespace-nowrap">④ 片側</th>
-              <th class="py-2 pl-3">理論上の出やすい傾向</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-800/60 text-slate-300">
-            <tr>
-              <td class="py-2 pr-3 font-bold text-slate-200 whitespace-nowrap">リリース直後</td>
-              <td class="py-2 px-2 text-center">○</td>
-              <td class="py-2 px-2 text-center text-cyan-300 font-bold">◎</td>
-              <td class="py-2 px-2 text-center">○</td>
-              <td class="py-2 px-2 text-center text-violet-300">△</td>
-              <td class="py-2 pl-3">指離れ・慣性の寄与が大。①は噛み込み感、④はヨレ注意</td>
-            </tr>
-            <tr>
-              <td class="py-2 pr-3 font-bold text-slate-200 whitespace-nowrap">中盤（滞空）</td>
-              <td class="py-2 px-2 text-center">○</td>
-              <td class="py-2 px-2 text-center text-cyan-300 font-bold">◎</td>
-              <td class="py-2 px-2 text-center">○〜◎</td>
-              <td class="py-2 px-2 text-center text-violet-300">△</td>
-              <td class="py-2 pl-3">高回転で時間平均化され、①〜③の差は縮まりやすい</td>
-            </tr>
-            <tr>
-              <td class="py-2 pr-3 font-bold text-slate-200 whitespace-nowrap">向かい風・横風</td>
-              <td class="py-2 px-2 text-center">○〜△</td>
-              <td class="py-2 px-2 text-center text-cyan-300 font-bold">◎</td>
-              <td class="py-2 px-2 text-center">○</td>
-              <td class="py-2 px-2 text-center text-rose-400">×</td>
-              <td class="py-2 pl-3">飛距離差より膨らみ・波打ちの収まり方に微差が出やすい</td>
-            </tr>
-            <tr>
-              <td class="py-2 pr-3 font-bold text-slate-200 whitespace-nowrap">終盤（着水前）</td>
-              <td class="py-2 px-2 text-center">△</td>
-              <td class="py-2 px-2 text-center text-cyan-300 font-bold">◎</td>
-              <td class="py-2 px-2 text-center">○</td>
-              <td class="py-2 px-2 text-center text-rose-400">×</td>
-              <td class="py-2 pl-3">低回転で平均化が弱まり、脈動・偏心・糸浮きが最も表出</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">指離れ・慣性の寄与が大。①は噛み込み感、④はヨレ注意</p>
     </div>
+
+    <div class="bg-slate-900/70 border border-slate-800/90 rounded-lg p-3 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-bold text-white">中盤（滞空）</span>
+        <div class="flex items-center gap-1 text-[11px] font-mono">
+          <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">①○</span>
+          <span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-bold">②◎</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">③○〜◎</span>
+          <span class="px-1.5 py-0.5 rounded bg-violet-500/15 text-violet-300">④△</span>
+        </div>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">高回転で時間平均化され、①〜③の差は縮まりやすい</p>
+    </div>
+
+    <div class="bg-slate-900/70 border border-slate-800/90 rounded-lg p-3 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-bold text-white">向かい風・横風</span>
+        <div class="flex items-center gap-1 text-[11px] font-mono">
+          <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">①○〜△</span>
+          <span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-bold">②◎</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">③○</span>
+          <span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-400">④×</span>
+        </div>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">飛距離差より膨らみ・波打ちの収まり方に微差が出やすい</p>
+    </div>
+
+    <div class="bg-slate-900/70 border border-slate-800/90 rounded-lg p-3 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-bold text-white">終盤（着水前）</span>
+        <div class="flex items-center gap-1 text-[11px] font-mono">
+          <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">①△</span>
+          <span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-bold">②◎</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">③○</span>
+          <span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-400">④×</span>
+        </div>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">低回転で平均化が弱まり、脈動・偏心・糸浮きが最も表出</p>
+    </div>
+  </div>
+
+  <!-- PC用（md以上）: 比較テーブル -->
+  <div class="hidden md:block overflow-x-auto">
+    <table class="w-full text-left border-collapse text-xs">
+      <thead>
+        <tr class="border-b border-slate-800 text-slate-400 font-mono">
+          <th class="py-2 pr-3 whitespace-nowrap">キャスト局面</th>
+          <th class="py-2 px-2 text-center text-amber-300 whitespace-nowrap">① 集中</th>
+          <th class="py-2 px-2 text-center text-cyan-300 whitespace-nowrap">② 均等</th>
+          <th class="py-2 px-2 text-center text-emerald-300 whitespace-nowrap">③ 群化</th>
+          <th class="py-2 px-2 text-center text-violet-300 whitespace-nowrap">④ 片側</th>
+          <th class="py-2 pl-3">理論上の出やすい傾向</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-800/60 text-slate-300">
+        <tr>
+          <td class="py-2 pr-3 font-bold text-slate-200 whitespace-nowrap">リリース直後</td>
+          <td class="py-2 px-2 text-center">○</td>
+          <td class="py-2 px-2 text-center text-cyan-300 font-bold">◎</td>
+          <td class="py-2 px-2 text-center">○</td>
+          <td class="py-2 px-2 text-center text-violet-300">△</td>
+          <td class="py-2 pl-3">指離れ・慣性の寄与が大。①は噛み込み感、④はヨレ注意</td>
+        </tr>
+        <tr>
+          <td class="py-2 pr-3 font-bold text-slate-200 whitespace-nowrap">中盤（滞空）</td>
+          <td class="py-2 px-2 text-center">○</td>
+          <td class="py-2 px-2 text-center text-cyan-300 font-bold">◎</td>
+          <td class="py-2 px-2 text-center">○〜◎</td>
+          <td class="py-2 px-2 text-center text-violet-300">△</td>
+          <td class="py-2 pl-3">高回転で時間平均化され、①〜③の差は縮まりやすい</td>
+        </tr>
+        <tr>
+          <td class="py-2 pr-3 font-bold text-slate-200 whitespace-nowrap">向かい風・横風</td>
+          <td class="py-2 px-2 text-center">○〜△</td>
+          <td class="py-2 px-2 text-center text-cyan-300 font-bold">◎</td>
+          <td class="py-2 px-2 text-center">○</td>
+          <td class="py-2 px-2 text-center text-rose-400">×</td>
+          <td class="py-2 pl-3">飛距離差より膨らみ・波打ちの収まり方に微差が出やすい</td>
+        </tr>
+        <tr>
+          <td class="py-2 pr-3 font-bold text-slate-200 whitespace-nowrap">終盤（着水前）</td>
+          <td class="py-2 px-2 text-center">△</td>
+          <td class="py-2 px-2 text-center text-cyan-300 font-bold">◎</td>
+          <td class="py-2 px-2 text-center">○</td>
+          <td class="py-2 px-2 text-center text-rose-400">×</td>
+          <td class="py-2 pl-3">低回転で平均化が弱まり、脈動・偏心・糸浮きが最も表出</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
     <!-- 落とし穴（1カラム分） -->
     <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-2.5">
