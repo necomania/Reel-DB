@@ -428,7 +428,7 @@
               <span class="text-sm font-mono text-slate-500 shrink-0">候補機種 (<span id="bait-match-count">0</span>):</span>
               <div id="bait-quick-pills" class="flex items-center gap-1.5"></div>
             </div>
-            <span class="bait-scroll-hint text-[11px] text-slate-500">候補機種の上にマウスカーソルを置き、Shift キーを押しながらホイールを回すと横スクロールします。</span>
+            <span class="bait-scroll-hint text-[11px] text-slate-500">候補機種の上にマウスカーソルを置き、ホイールを回すと横スクロールします。</span>
           </div>
         </div>
       </div>
@@ -2996,6 +2996,25 @@ function initTabScrollControls() {
     const ro = new ResizeObserver(updateControls);
     ro.observe(nav);
   }
+
+  // 候補機種（ベイト・スピニング）上でホイールを回すと横スクロール
+  ['bait-quick-pills', 'spin-quick-pills'].forEach(id => {
+    const container = document.getElementById(id)?.parentElement;
+    if (!container) return;
+
+    container.addEventListener('wheel', (event) => {
+      // 横スクロールできる幅がある場合のみ処理する
+      if (container.scrollWidth <= container.clientWidth) return;
+
+      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY)
+        ? event.deltaX
+        : event.deltaY;
+      if (delta === 0) return;
+
+      event.preventDefault();
+      container.scrollLeft += delta;
+    }, { passive: false });
+  });
 
   setTimeout(updateControls, 60);
 }
