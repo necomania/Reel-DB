@@ -1220,51 +1220,244 @@
           </div>
         </div>
 
-        <!-- 4. ブレーキ形状・構造方式ごとの特性まとめ -->
+       <!-- 4. ブレーキ形状・構造方式ごとの特性まとめ -->
         <div class="space-y-3.5">
           <h3 class="text-base font-bold text-violet-400 flex items-center gap-2.5">
             <span class="w-6 h-6 rounded-lg bg-violet-500/20 border border-violet-500/40 font-mono text-xs flex items-center justify-center shrink-0">4</span>
             <span>ブレーキ形状・構造方式ごとの特性まとめ</span>
           </h3>
           <p class="text-sm text-slate-400 leading-relaxed">上記の要素を組み合わせた、代表的なマグネットブレーキの形状・構造ごとの特徴です。</p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 text-sm">
-            <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
-              <div class="font-bold text-cyan-300 pb-2 border-b border-slate-800/80 leading-snug">
-                A. サイドプレート固定マグネット＋スプール側面（シンプルマグネット式）
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <!-- A. サイドプレート固定マグネット＋スプール側面 -->
+            <div class="space-y-2.5">
+              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+                <div class="font-bold text-cyan-300 pb-2 border-b border-slate-800/80 leading-snug">
+                  A. サイドプレート固定マグネット＋スプール側面（シンプルマグネット式）
+                </div>
+                <div class="space-y-2 text-slate-300 leading-relaxed">
+                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>サイドカップ側に並んだ磁石が、スプールのアルミ側面（または固定リング）に直接作用する構造。</p>
+                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-mono text-xs mr-1.5">特性</span>部品点数が少なく軽量化しやすい反面、回転数に応じた可変幅は磁石の配置（集中か均等か）やダイヤルでのギャップ調整に依存します。全周均等ならリニアで扱いやすく、集中配置なら初速重視の性格になります。</p>
+                </div>
               </div>
-              <div class="space-y-2 text-slate-300 leading-relaxed">
-                <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>サイドカップ側に並んだ磁石が、スプールのアルミ側面（または固定リング）に直接作用する構造。</p>
-                <p><span class="inline-block px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-mono text-xs mr-1.5">特性</span>部品点数が少なく軽量化しやすい反面、回転数に応じた可変幅は磁石の配置（集中か均等か）やダイヤルでのギャップ調整に依存します。全周均等ならリニアで扱いやすく、集中配置なら初速重視の性格になります。</p>
+
+              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2">
+                <div class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                  <span>A. シンプルマグネット式（断面イメージ）</span>
+                </div>
+                <svg viewBox="0 0 280 120" class="w-full max-w-[280px] h-auto">
+                  <!-- スプール断面 -->
+                  <rect x="135" y="18" width="12" height="84" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+                  <rect x="147" y="42" width="58" height="36" rx="2" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+                  <rect x="205" y="18" width="12" height="84" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+                  <!-- シャフト -->
+                  <line x1="60" y1="60" x2="235" y2="60" stroke="#475569" stroke-width="2" stroke-dasharray="4 3" />
+                  <!-- 固定サイドプレート & 磁石 -->
+                  <rect x="74" y="20" width="12" height="80" rx="2" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
+                  <rect x="86" y="28" width="16" height="16" rx="2" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <rect x="86" y="76" width="16" height="16" rx="2" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <!-- 磁束線 -->
+                  <line x1="106" y1="36" x2="131" y2="36" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="3 2" />
+                  <line x1="106" y1="84" x2="131" y2="84" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="3 2" />
+                  <!-- ラベル -->
+                  <text x="68" y="39" fill="#94a3b8" font-size="9" font-family="sans-serif" text-anchor="end">固定磁石</text>
+                  <text x="118" y="14" fill="#22d3ee" font-size="9" font-family="monospace" text-anchor="middle">ギャップ</text>
+                  <line x1="103" y1="19" x2="134" y2="19" stroke="#22d3ee" stroke-width="1" />
+                  <text x="176" y="63" fill="#cbd5e1" font-size="9" font-family="sans-serif" text-anchor="middle">スプール</text>
+                </svg>
+                <p class="text-[11px] text-slate-400 text-center">固定された磁石からスプール側面へ軸方向に磁界を照射</p>
               </div>
             </div>
 
-            <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
-              <div class="font-bold text-emerald-300 pb-2 border-b border-slate-800/80 leading-snug">
-                B. 遠心可動マグネットアーム式（FTB / AURORA AIR 系）
+            <!-- B. 遠心可動マグネットアーム式 -->
+            <div class="space-y-2.5">
+              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+                <div class="font-bold text-emerald-300 pb-2 border-b border-slate-800/80 leading-snug">
+                  B. 遠心可動マグネットアーム式（FTB / AURORA AIR 系）
+                </div>
+                <div class="space-y-2 text-slate-300 leading-relaxed">
+                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>スプール側には磁性体リング（またはスプールリム自体）のみを置き、サイドカップ側の磁石ユニットが回転数（渦電流の引き寄せや遠心力）でスイング・傾斜する構造。</p>
+                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-xs mr-1.5">特性</span><strong class="text-white">スプール側に可動パーツを持たないためスプールを極限まで軽量化でき</strong>、超軽量ルアーの立ち上がりが非常に軽快です。少数配置や集中配置と組み合わせることで、低回転時の抜けの良さと高回転時のガバナー効果を両立します。</p>
+                </div>
               </div>
-              <div class="space-y-2 text-slate-300 leading-relaxed">
-                <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>スプール側には磁性体リング（またはスプールリム自体）のみを置き、サイドカップ側の磁石ユニットが回転数（渦電流の引き寄せや遠心力）でスイング・傾斜する構造。</p>
-                <p><span class="inline-block px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-xs mr-1.5">特性</span><strong class="text-white">スプール側に可動パーツを持たないためスプールを極限まで軽量化でき</strong>、超軽量ルアーの立ち上がりが非常に軽快です。少数配置や集中配置と組み合わせることで、低回転時の抜けの良さと高回転時のガバナー効果を両立します。</p>
+
+              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2">
+                <div class="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span>B. 遠心可動マグネットアーム式（断面イメージ）</span>
+                </div>
+                <svg viewBox="0 0 280 120" class="w-full max-w-[280px] h-auto">
+                  <!-- スプール断面 -->
+                  <rect x="145" y="18" width="10" height="84" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+                  <rect x="155" y="42" width="52" height="36" rx="2" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+                  <rect x="207" y="18" width="10" height="84" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+                  <!-- シャフト -->
+                  <line x1="60" y1="60" x2="235" y2="60" stroke="#475569" stroke-width="2" stroke-dasharray="4 3" />
+                  <!-- スイングアーム支点 -->
+                  <circle cx="80" cy="48" r="4" fill="#64748b" />
+                  <circle cx="80" cy="72" r="4" fill="#64748b" />
+                  <!-- 待機位置（破線） -->
+                  <rect x="78" y="26" width="14" height="14" rx="2" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 2" />
+                  <rect x="78" y="80" width="14" height="14" rx="2" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 2" />
+                  <!-- スイング接近位置（実線） -->
+                  <g transform="rotate(24, 80, 48)">
+                    <line x1="80" y1="48" x2="108" y2="26" stroke="#10b981" stroke-width="2" />
+                    <rect x="100" y="20" width="15" height="14" rx="2" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  </g>
+                  <g transform="rotate(-24, 80, 72)">
+                    <line x1="80" y1="72" x2="108" y2="94" stroke="#10b981" stroke-width="2" />
+                    <rect x="100" y="86" width="15" height="14" rx="2" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  </g>
+                  <!-- 動きの矢印 -->
+                  <path d="M 96 24 Q 112 20 124 28" fill="none" stroke="#34d399" stroke-width="1.5" />
+                  <polygon points="126,30 121,23 118,29" fill="#34d399" />
+                  <!-- ラベル -->
+                  <text x="58" y="34" fill="#94a3b8" font-size="9" font-family="sans-serif" text-anchor="end">回転数で</text>
+                  <text x="58" y="45" fill="#34d399" font-size="9" font-family="sans-serif" text-anchor="end">接近スイング</text>
+                  <text x="181" y="63" fill="#cbd5e1" font-size="9" font-family="sans-serif" text-anchor="middle">軽量スプール</text>
+                </svg>
+                <p class="text-[11px] text-slate-400 text-center">高回転時だけ磁石アームがスプールリム側へ接近・傾斜</p>
               </div>
             </div>
 
-            <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
-              <div class="font-bold text-amber-300 pb-2 border-b border-slate-800/80 leading-snug">
-                C. インダクトローター可動式（マグフォースZ / SV 系）
+            <!-- C. インダクトローター可動式 -->
+            <div class="space-y-2.5">
+              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+                <div class="font-bold text-amber-300 pb-2 border-b border-slate-800/80 leading-snug">
+                  C. インダクトローター可動式（マグフォースZ / SV 系）
+                </div>
+                <div class="space-y-2 text-slate-300 leading-relaxed">
+                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>サイドカップ側のリング状磁石（二重リングなど）の隙間に、スプール側の可動式インダクトローターが遠心力で飛び出して入り込む構造。</p>
+                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono text-xs mr-1.5">特性</span>ローターが磁界の「筒」の中に入るため<strong class="text-white">磁束の密度と効きが非常に強力で安定</strong>しています。ここでも磁石側の配列（全周均等か、極性配置や間隔の工夫があるか）と、ローターのストローク・スプリング設定の組み合わせで、遠投重視からトラブルレス重視まで幅広く味付けされます。</p>
+                </div>
               </div>
-              <div class="space-y-2 text-slate-300 leading-relaxed">
-                <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>サイドカップ側のリング状磁石（二重リングなど）の隙間に、スプール側の可動式インダクトローターが遠心力で飛び出して入り込む構造。</p>
-                <p><span class="inline-block px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono text-xs mr-1.5">特性</span>ローターが磁界の「筒」の中に入るため<strong class="text-white">磁束の密度と効きが非常に強力で安定</strong>しています。ここでも磁石側の配列（全周均等か、極性配置や間隔の工夫があるか）と、ローターのストローク・スプリング設定の組み合わせで、遠投重視からトラブルレス重視まで幅広く味付けされます。</p>
+
+              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2">
+                <div class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                  <span>C. インダクトローター可動式（断面イメージ）</span>
+                </div>
+                <svg viewBox="0 0 280 120" class="w-full max-w-[280px] h-auto">
+                  <!-- スプール断面 -->
+                  <rect x="155" y="18" width="10" height="84" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+                  <rect x="165" y="42" width="46" height="36" rx="2" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+                  <rect x="211" y="18" width="10" height="84" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+                  <!-- シャフト -->
+                  <line x1="60" y1="60" x2="235" y2="60" stroke="#475569" stroke-width="2" stroke-dasharray="4 3" />
+                  <!-- 二重リング磁石（上下断面） -->
+                  <rect x="64" y="18" width="38" height="10" rx="2" fill="#f59e0b" stroke="#fde68a" stroke-width="1.2" />
+                  <rect x="64" y="38" width="38" height="10" rx="2" fill="#f59e0b" stroke="#fde68a" stroke-width="1.2" />
+                  <rect x="64" y="72" width="38" height="10" rx="2" fill="#f59e0b" stroke="#fde68a" stroke-width="1.2" />
+                  <rect x="64" y="92" width="38" height="10" rx="2" fill="#f59e0b" stroke="#fde68a" stroke-width="1.2" />
+                  <!-- 可動インダクトローター（飛び出し状態） -->
+                  <rect x="92" y="30" width="63" height="6" rx="1.5" fill="#cbd5e1" stroke="#f8fafc" stroke-width="1" />
+                  <rect x="92" y="84" width="63" height="6" rx="1.5" fill="#cbd5e1" stroke="#f8fafc" stroke-width="1" />
+                  <!-- 飛び出し矢印 -->
+                  <line x1="142" y1="24" x2="112" y2="24" stroke="#fbbf24" stroke-width="1.5" />
+                  <polygon points="109,24 115,21 115,27" fill="#fbbf24" />
+                  <!-- ラベル -->
+                  <text x="58" y="36" fill="#fde68a" font-size="9" font-family="sans-serif" text-anchor="end">二重磁石</text>
+                  <text x="126" y="17" fill="#fbbf24" font-size="9" font-family="sans-serif" text-anchor="middle">ローター突出</text>
+                  <text x="188" y="63" fill="#cbd5e1" font-size="9" font-family="sans-serif" text-anchor="middle">スプール</text>
+                </svg>
+                <p class="text-[11px] text-slate-400 text-center">遠心力でローターが磁石の隙間（磁界の筒）へ進入</p>
               </div>
             </div>
 
-            <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
-              <div class="font-bold text-pink-300 pb-2 border-b border-slate-800/80 leading-snug">
-                D. スプール最外周延長リム／特殊ローター式
+            <!-- D. スプール最外周延長リム／特殊ローター式 -->
+            <div class="space-y-2.5">
+              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+                <div class="font-bold text-pink-300 pb-2 border-b border-slate-800/80 leading-snug">
+                  D. スプール最外周延長リム／特殊ローター式
+                </div>
+                <div class="space-y-2 text-slate-300 leading-relaxed">
+                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>スプール外周端を延長したスカート部や段差部に対し、内側から外側へ向けて磁界を作用させる構造。</p>
+                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-pink-500/15 text-pink-300 font-mono text-xs mr-1.5">特性</span>最も回転半径が大きい位置で制動をかけるため、<strong class="text-white">小さな磁石や少ない磁束でも強いブレーキ力</strong>を生み出せます。立ち上がりの反応が鋭く、コンパクトな機構で高いピーク制動を得たい設計に向いています。</p>
+                </div>
               </div>
-              <div class="space-y-2 text-slate-300 leading-relaxed">
-                <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>スプール外周端を延長したスカート部や段差部に対し、内側から外側へ向けて磁界を作用させる構造。</p>
-                <p><span class="inline-block px-1.5 py-0.5 rounded bg-pink-500/15 text-pink-300 font-mono text-xs mr-1.5">特性</span>最も回転半径が大きい位置で制動をかけるため、<strong class="text-white">小さな磁石や少ない磁束でも強いブレーキ力</strong>を生み出せます。立ち上がりの反応が鋭く、コンパクトな機構で高いピーク制動を得たい設計に向いています。</p>
+
+              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2">
+                <div class="text-xs font-bold text-pink-300 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-pink-400"></span>
+                  <span>D. 最外周延長リム式（断面イメージ）</span>
+                </div>
+                <svg viewBox="0 0 280 120" class="w-full max-w-[280px] h-auto">
+                  <!-- スプール断面＋最外周延長スカート -->
+                  <path d="M 100 18 L 155 18 L 155 102 L 100 102 L 100 94 L 145 94 L 145 26 L 100 26 Z" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+                  <rect x="155" y="42" width="52" height="36" rx="2" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+                  <rect x="207" y="18" width="10" height="84" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+                  <!-- シャフト -->
+                  <line x1="60" y1="60" x2="235" y2="60" stroke="#475569" stroke-width="2" stroke-dasharray="4 3" />
+                  <!-- 内側配置の磁石 -->
+                  <rect x="108" y="34" width="24" height="12" rx="2" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.5" />
+                  <rect x="108" y="74" width="24" height="12" rx="2" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.5" />
+                  <!-- 内→外の径方向磁束 -->
+                  <line x1="120" y1="33" x2="120" y2="27" stroke="#f472b6" stroke-width="1.8" />
+                  <line x1="120" y1="87" x2="120" y2="93" stroke="#f472b6" stroke-width="1.8" />
+                  <!-- ラベル -->
+                  <text x="94" y="24" fill="#f9a8d4" font-size="9" font-family="sans-serif" text-anchor="end">延長リム</text>
+                  <text x="100" y="44" fill="#fbcfe8" font-size="8.5" font-family="sans-serif" text-anchor="end">内→外</text>
+                  <text x="181" y="63" fill="#cbd5e1" font-size="9" font-family="sans-serif" text-anchor="middle">スプール</text>
+                </svg>
+                <p class="text-[11px] text-slate-400 text-center">最大半径のスカート部へ内側から外側へ向けて磁界を作用</p>
+              </div>
+            </div>
+
+            <!-- E. 金属板シールド／露出面積可変式 -->
+            <div class="space-y-2.5 md:col-span-2">
+              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+                <div class="font-bold text-sky-300 pb-2 border-b border-slate-800/80 leading-snug">
+                  E. 金属板シールド／露出面積可変式（アブガルシア・リニアマグ系）
+                </div>
+                <div class="space-y-2 text-slate-300 leading-relaxed">
+                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>スプールと磁石の距離（エアギャップ）は一定のまま、配置された磁石とスプールの間を金属板（シールドプレート／シャッター）がスライド・回転して、磁石の<strong class="text-white">露出面積（有効磁束量）</strong>を増減させる構造。</p>
+                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-mono text-xs mr-1.5">特性</span>距離変化のように「急激に強まる（非線形）」のではなく、<strong class="text-white">ダイヤル操作に対してブレーキ力が直線的（リニア）に変化</strong>しやすく、微調整のしやすさと高い再現性に優れます。また、磁石自体は固定で金属板のみを動かすため機構がシンプルで耐久性にも有利です。</p>
+                </div>
+              </div>
+
+              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2">
+                <div class="text-xs font-bold text-sky-300 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                  <span>E. 金属板シールド／露出面積可変式（正面・シャッターイメージ）</span>
+                </div>
+                <svg viewBox="0 0 380 120" class="w-full max-w-[380px] h-auto">
+                  <!-- 左：弱（遮蔽多） -->
+                  <g transform="translate(30, 10)">
+                    <circle cx="50" cy="50" r="42" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+                    <circle cx="50" cy="22" r="7" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2" />
+                    <circle cx="72" cy="36" r="7" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2" />
+                    <circle cx="72" cy="64" r="7" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2" />
+                    <circle cx="50" cy="78" r="7" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2" />
+                    <circle cx="28" cy="64" r="7" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2" />
+                    <circle cx="28" cy="36" r="7" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2" />
+                    <!-- シールド板（大部分を遮蔽） -->
+                    <path d="M 50 50 L 50 8 A 42 42 0 1 1 12 68 Z" fill="#475569" fill-opacity="0.88" stroke="#94a3b8" stroke-width="1.5" />
+                    <circle cx="50" cy="50" r="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
+                    <text x="50" y="106" fill="#94a3b8" font-size="9" font-family="sans-serif" text-anchor="middle">弱：露出小（遮蔽多）</text>
+                  </g>
+
+                  <!-- 中央矢印 -->
+                  <line x1="150" y1="60" x2="225" y2="60" stroke="#38bdf8" stroke-width="2" />
+                  <polygon points="228,60 220,55 220,65" fill="#38bdf8" />
+                  <text x="188" y="52" fill="#7dd3fc" font-size="9" font-family="sans-serif" text-anchor="middle">プレート回転</text>
+
+                  <!-- 右：強（露出大） -->
+                  <g transform="translate(248, 10)">
+                    <circle cx="50" cy="50" r="42" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+                    <circle cx="50" cy="22" r="7" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2" />
+                    <circle cx="72" cy="36" r="7" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2" />
+                    <circle cx="72" cy="64" r="7" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2" />
+                    <circle cx="50" cy="78" r="7" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2" />
+                    <circle cx="28" cy="64" r="7" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2" />
+                    <circle cx="28" cy="36" r="7" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2" />
+                    <!-- シールド板（少しだけ遮蔽） -->
+                    <path d="M 50 50 L 12 68 A 42 42 0 0 1 12 32 Z" fill="#475569" fill-opacity="0.88" stroke="#94a3b8" stroke-width="1.5" />
+                    <circle cx="50" cy="50" r="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
+                    <text x="50" y="106" fill="#7dd3fc" font-size="9" font-family="sans-serif" text-anchor="middle">強：露出大（リニア増加）</text>
+                  </g>
+                </svg>
+                <p class="text-[11px] text-slate-400 text-center">距離は一定のまま、金属板のスライド・回転で有効磁束量を直線的に調整</p>
               </div>
             </div>
           </div>
