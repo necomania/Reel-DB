@@ -428,7 +428,7 @@
               <span class="text-sm font-mono text-slate-500 shrink-0">候補機種 (<span id="bait-match-count">0</span>):</span>
               <div id="bait-quick-pills" class="flex items-center gap-1.5"></div>
             </div>
-            <span class="bait-scroll-hint text-[11px] text-slate-500">候補機種の上にマウスカーソルを置き、ホイールを回すと横スクロールします。</span>
+            <span class="bait-scroll-hint text-[11px] text-slate-500">候補機種の上にマウスカーソルを置き、Shift キーを押しながらホイールを回すと横スクロールします。</span>
           </div>
         </div>
       </div>
@@ -784,7 +784,8 @@
     </section>
 
 
-     <!-- TAB: マグネットブレーキ小話                                         -->
+<!-- =================================================================== -->
+    <!-- TAB: マグネットブレーキ小話（科学的検証・補正反映版）               -->
     <!-- =================================================================== -->
     <section id="tab-mag-brake" class="tab-panel hidden space-y-5 sm:space-y-6">
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl space-y-6 sm:space-y-8">
@@ -797,16 +798,19 @@
             ベイトリールのマグネットブレーキ特性まとめ
           </h2>
           <p class="text-sm text-slate-300 leading-relaxed">
-            マグネットブレーキの制動力（ローレンツ力）は、回転するスプールやローター（導体）が<strong class="text-amber-300">「磁束密度の変化（磁界の出入りや極性の切り替わり）」</strong>を通過する際に発生する渦電流によって生まれます。そのため、同じサイズ・個数の磁石であっても、<strong class="text-cyan-300">配置・可動機構・作用位置・構造方式・磁石形状</strong>の組み合わせによってブレーキの性格が大きく変わります。
+            マグネットブレーキの制動力（ローレンツ力）は、回転するスプールやローター（導体）が<strong class="text-amber-300">「磁束密度の空間勾配・変化（磁界の出入りや極性の切り替わり）」</strong>を通過する際に発生する渦電流によって生まれます。そのため、同じサイズ・個数の磁石であっても、<strong class="text-cyan-300">配置・極性（同極／交互極）・可動機構・作用位置・構造方式・磁石形状</strong>の組み合わせによってブレーキの性格が大きく変わります。
           </p>
         </div>
 
-       <!-- 1. 磁石の「配置パターン」による特性の違い -->
+        <!-- 1. 磁石の「配置パターン」による特性の違い（12個基準） -->
         <div class="space-y-3.5">
           <h3 class="text-base font-bold text-amber-400 flex items-center gap-2.5">
             <span class="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/40 font-mono text-xs flex items-center justify-center shrink-0">1</span>
-            <span>磁石の「配置パターン」による特性の違い</span>
+            <span>磁石の「配置パターン」による特性の違い <span class="text-xs font-normal text-slate-400">（12個基準）</span></span>
           </h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            ※ 実際の制動力・脈動は<strong class="text-slate-200">磁極の並び（同極連続か N-S 交互配置か）</strong>や磁気回路（バックヨークの有無）、導体形状にも強く依存します。同極で密着させると内部の磁束変化（dB/dt）が小さくなり、交互極（N-S）では境界の勾配が急峻になります。
+          </p>
 
           <!-- スマホ用レイアウト (md未満): 説明文と配置図を交互に配置 -->
           <div class="space-y-4 md:hidden">
@@ -814,17 +818,17 @@
             <div class="space-y-2.5">
               <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                  <div class="font-bold text-white text-sm">① 集中配置 <span class="text-xs font-normal text-slate-400">（5個×2対向・計10個）</span></div>
+                  <div class="font-bold text-white text-sm">① 集中配置 <span class="text-xs font-normal text-slate-400">（6個×2対向・12個）</span></div>
                   <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">メリハリ型・ピーク重視</span>
                 </div>
                 <div class="space-y-2 text-sm leading-relaxed">
                   <div>
                     <span class="text-[11px] font-mono text-slate-400 block">磁界の作り方</span>
-                    <span class="text-slate-200">局所的に強い「磁束の塊」と広い非作用区間エリアを作る</span>
+                    <span class="text-slate-200">上下2ブロックに磁束を集中させ、左右に広い非作用区間を作る</span>
                   </div>
                   <div>
                     <span class="text-[11px] font-mono text-slate-400 block">ブレーキの性格</span>
-                    <span class="text-slate-300">初速の立ち上がりを強く抑え、後半の非作用区間で抜けが出やすい</span>
+                    <span class="text-slate-300">ブロック通過時に磁界の出入りが集中する設計（交互極なら強いピーク制動、同極連続では内部の変化が減少）。空白区間で抜けが出やすい</span>
                   </div>
                   <div class="pt-1.5 border-t border-slate-800/60">
                     <span class="text-[11px] font-mono text-amber-400/90 block">向いている用途・特性</span>
@@ -836,25 +840,27 @@
               <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
                 <div class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                  <span>① 集中配置（5個×2対向・10個）</span>
+                  <span>① 集中配置（6個×2対向・12個）</span>
                 </div>
                 <svg viewBox="0 0 180 180" class="w-36 h-36">
                   <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
                   <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
                   <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="51" cy="49" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="69" cy="38" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="90" cy="34" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="111" cy="38" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="129" cy="49" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="51" cy="131" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="69" cy="142" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="90" cy="146" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="111" cy="142" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="129" cy="131" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="50.4" cy="50.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="65.1" cy="39.9" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="82.1" cy="34.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="97.9" cy="34.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="114.9" cy="39.9" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="129.6" cy="50.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="129.6" cy="129.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="114.9" cy="140.1" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="97.9" cy="145.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="82.1" cy="145.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="65.1" cy="140.1" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="50.4" cy="129.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
                 </svg>
                 <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  強い「磁束の塊」と広い非作用区間エリア
+                  上下6個ずつ対向（計12個）で左右に空白
                 </p>
               </div>
             </div>
@@ -863,7 +869,7 @@
             <div class="space-y-2.5">
               <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                  <div class="font-bold text-white text-sm">② 全周均等配置 <span class="text-xs font-normal text-slate-400">（等間隔リング・10個）</span></div>
+                  <div class="font-bold text-white text-sm">② 全周均等配置 <span class="text-xs font-normal text-slate-400">（30°間隔・12個）</span></div>
                   <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold">リニア型・フラット重視</span>
                 </div>
                 <div class="space-y-2 text-sm leading-relaxed">
@@ -873,7 +879,7 @@
                   </div>
                   <div>
                     <span class="text-[11px] font-mono text-slate-400 block">ブレーキの性格</span>
-                    <span class="text-slate-300">脈動がなく最初から最後まで一定の抵抗感で滑らかに減速</span>
+                    <span class="text-slate-300">脈動が比較的少なく、全周にわたって均一な抵抗感で滑らかに減速しやすい（極性配列や導体形状で特性は変動）</span>
                   </div>
                   <div class="pt-1.5 border-t border-slate-800/60">
                     <span class="text-[11px] font-mono text-cyan-400/90 block">向いている用途・特性</span>
@@ -885,48 +891,50 @@
               <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
                 <div class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                  <span>② 全周均等配置（等間隔リング・10個）</span>
+                  <span>② 全周均等配置（30°間隔・12個）</span>
                 </div>
                 <svg viewBox="0 0 180 180" class="w-36 h-36">
                   <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
                   <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
                   <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="90" cy="34" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="123" cy="45" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="143" cy="73" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="143" cy="107" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="123" cy="135" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="90" cy="146" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="57" cy="135" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="37" cy="107" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="37" cy="73" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="57" cy="45" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="90.0" cy="34.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="118.0" cy="41.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="138.5" cy="62.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="146.0" cy="90.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="138.5" cy="118.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="118.0" cy="138.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="90.0" cy="146.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="62.0" cy="138.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="41.5" cy="118.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="34.0" cy="90.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="41.5" cy="62.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="62.0" cy="41.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
                 </svg>
                 <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  全周に等間隔で脈動の少ない均一磁界
+                  12方向等間隔で脈動の少ない均一磁界
                 </p>
               </div>
             </div>
 
-            <!-- ③ 少数均等配置 -->
+            <!-- ③ グループ均等配置 -->
             <div class="space-y-2.5">
               <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                  <div class="font-bold text-white text-sm">③ 少数均等配置 <span class="text-xs font-normal text-slate-400">（3個×3組・計9個）</span></div>
-                  <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">軽量・高レスポンス型</span>
+                  <div class="font-bold text-white text-sm">③ グループ均等配置 <span class="text-xs font-normal text-slate-400">（4個×3組・12個）</span></div>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">高レスポンス・群化型</span>
                 </div>
                 <div class="space-y-2 text-sm leading-relaxed">
                   <div>
                     <span class="text-[11px] font-mono text-slate-400 block">磁界の作り方</span>
-                    <span class="text-slate-200">離散配置により磁界の非作用区間を広く確保</span>
+                    <span class="text-slate-200">120°ごとに4個をまとめて配置し、群間の非作用区間を確保</span>
                   </div>
                   <div>
                     <span class="text-[11px] font-mono text-slate-400 block">ブレーキの性格</span>
-                    <span class="text-slate-300">低抵抗で立ち上がりと抜けが軽く、可変機構と組むと幅が広がる</span>
+                    <span class="text-slate-300">総量（12個）を保ちつつ群ごとの出入りでメリハリと抜けを両立しやすい</span>
                   </div>
                   <div class="pt-1.5 border-t border-slate-800/60">
                     <span class="text-[11px] font-mono text-emerald-400/90 block">向いている用途・特性</span>
-                    <span class="text-slate-200">軽量ルアーのフィネス、可変シュー等と組み合わせた広域対応</span>
+                    <span class="text-slate-200">軽量〜中量ルアーの広域対応、可変機構との組み合わせ</span>
                   </div>
                 </div>
               </div>
@@ -934,47 +942,50 @@
               <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
                 <div class="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                  <span>③ 少数均等配置（3個×3組・9個）</span>
+                  <span>③ グループ均等配置（4個×3組・12個）</span>
                 </div>
                 <svg viewBox="0 0 180 180" class="w-36 h-36">
                   <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
                   <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
                   <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="71" cy="37" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="90" cy="34" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="109" cy="37" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="145" cy="100" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="138" cy="118" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="126" cy="133" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="54" cy="133" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="42" cy="118" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="35" cy="100" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="68.6" cy="38.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="82.7" cy="34.5" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="97.3" cy="34.5" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="111.4" cy="38.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="145.5" cy="97.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="141.7" cy="111.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="134.4" cy="124.1" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="124.1" cy="134.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="55.9" cy="134.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="45.6" cy="124.1" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="38.3" cy="111.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="34.5" cy="97.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
                 </svg>
                 <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  3点等間隔で広い抜け区間を確保
+                  4個×3組（計12個）で群間の抜けを確保
                 </p>
               </div>
             </div>
 
-            <!-- ④ 片側集中配置（6個） -->
+            <!-- ④ 片側集中配置（12個並び） -->
             <div class="space-y-2.5">
               <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                  <div class="font-bold text-white text-sm">④ 片側集中配置 <span class="text-xs font-normal text-slate-400">（片側6個・半周側）</span></div>
-                  <span class="px-2 py-0.5 rounded bg-violet-500/15 border border-violet-500/30 text-violet-300 text-xs font-bold">偏心ピーク・中間抜け型</span>
+                  <div class="font-bold text-white text-sm">④ 片側集中配置 <span class="text-xs font-normal text-slate-400">（12個並び・連続アーチ）</span></div>
+                  <span class="px-2 py-0.5 rounded bg-violet-500/15 border border-violet-500/30 text-violet-300 text-xs font-bold">偏心・高密度型</span>
                 </div>
                 <div class="space-y-2 text-sm leading-relaxed">
                   <div>
                     <span class="text-[11px] font-mono text-slate-400 block">磁界の作り方</span>
-                    <span class="text-slate-200">片側の円弧に6個を寄せて強弱の段差を作り、反対側は非作用にする</span>
+                    <span class="text-slate-200">12個すべてを片側寄りに連続配置し、強磁界の塊と反対側の空白を作る</span>
                   </div>
                   <div>
                     <span class="text-[11px] font-mono text-slate-400 block">ブレーキの性格</span>
-                    <span class="text-slate-300">1回転ごとの磁束変化が非対称になり、ピークは抑えつつ総量は控えめ</span>
+                    <span class="text-slate-300">1回転ごとの偏心・脈動が出やすい（同極連続では塊内部の変化が小さくなる点に留意）</span>
                   </div>
                   <div class="pt-1.5 border-t border-slate-800/60">
                     <span class="text-[11px] font-mono text-violet-400/90 block">向いている用途・特性</span>
-                    <span class="text-slate-200">少個数での実験・微調整、片側アーム系やオフセット配置の比較</span>
+                    <span class="text-slate-200">片側集中レイアウトの比較検証、強弱差の実験</span>
                   </div>
                 </div>
               </div>
@@ -982,27 +993,33 @@
               <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
                 <div class="text-xs font-bold text-violet-300 flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-violet-400"></span>
-                  <span>④ 片側集中配置（6個）</span>
+                  <span>④ 片側集中配置（12個並び）</span>
                 </div>
                 <svg viewBox="0 0 180 180" class="w-36 h-36">
                   <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
                   <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
                   <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="44" cy="60" r="7" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="59" cy="42" r="7" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="80" cy="34" r="7" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="100" cy="34" r="7" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="121" cy="42" r="7" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="136" cy="60" r="7" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="34.9" cy="100.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="35.9" cy="75.5" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="45.9" cy="53.1" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="63.3" cy="37.8" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="84.5" cy="34.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="106.5" cy="36.5" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="126.0" cy="46.2" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="139.9" cy="62.0" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="145.9" cy="81.6" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="144.2" cy="102.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="135.4" cy="121.0" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="120.7" cy="136.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
                 </svg>
                 <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  片側6個アーチ＋反対側の広い非作用区間
+                  片側に12個を連続配置（反対側は空白）
                 </p>
               </div>
             </div>
           </div>
 
-          <!-- PC用レイアウト (md以上): テーブル＋SVGグリッド -->
+          <!-- PC用レイアウト (md以上): テーブル＋4列SVG -->
           <div class="hidden md:block space-y-4">
             <div class="overflow-x-auto border border-slate-800 rounded-xl">
               <table class="w-full text-left border-collapse text-sm">
@@ -1016,60 +1033,60 @@
                 </thead>
                 <tbody class="divide-y divide-slate-800/70 bg-slate-950/40">
                   <tr class="hover:bg-slate-850/60">
-                    <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">① 集中配置<br><span class="text-xs font-normal text-slate-400">（5個×2対向・計10個）</span></td>
-                    <td class="py-3.5 px-4 text-slate-300">局所的に強い「磁束の塊」と広い空白エリアを作る</td>
-                    <td class="py-3.5 px-4 text-slate-200"><strong class="text-amber-300">メリハリ型・ピーク重視</strong><br><span class="text-xs text-slate-400">初速の立ち上がりを強く抑え、後半の空白区間で抜けが出やすい</span></td>
+                    <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">① 集中配置<br><span class="text-xs font-normal text-slate-400">（6個×2対向・12個）</span></td>
+                    <td class="py-3.5 px-4 text-slate-300">上下2ブロックに磁束を集中させ、左右に広い空白エリアを作る</td>
+                    <td class="py-3.5 px-4 text-slate-200"><strong class="text-amber-300">メリハリ型・ピーク重視</strong><br><span class="text-xs text-slate-400">ブロック通過時に磁界の出入りが集中（交互極なら強いピーク、同極連続は内部変化が減少）。空白区間で抜けが出やすい</span></td>
                     <td class="py-3.5 px-4 text-slate-300">初速の暴れ抑え、遠投時のピーク制御、可動機構と組んだ強弱表現</td>
                   </tr>
                   <tr class="hover:bg-slate-850/60">
-                    <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">② 全周均等配置<br><span class="text-xs font-normal text-slate-400">（等間隔リング・10個）</span></td>
+                    <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">② 全周均等配置<br><span class="text-xs font-normal text-slate-400">（30°間隔・12個）</span></td>
                     <td class="py-3.5 px-4 text-slate-300">全周に細かい磁界の出入り（エッジ）を均一に配置</td>
-                    <td class="py-3.5 px-4 text-slate-200"><strong class="text-cyan-300">リニア型・フラット重視</strong><br><span class="text-xs text-slate-400">脈動がなく最初から最後まで一定の抵抗感で滑らかに減速</span></td>
+                    <td class="py-3.5 px-4 text-slate-200"><strong class="text-cyan-300">リニア型・フラット重視</strong><br><span class="text-xs text-slate-400">脈動が比較的少なく一定の抵抗感で滑らかに減速しやすい（極性配列や導体形状で変動）</span></td>
                     <td class="py-3.5 px-4 text-slate-300">近〜中距離の安定キャスト、風の中での弾道安定、微調整向き</td>
                   </tr>
                   <tr class="hover:bg-slate-850/60">
-                    <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">③ 少数均等配置<br><span class="text-xs font-normal text-slate-400">（3個×3組・計9個）</span></td>
-                    <td class="py-3.5 px-4 text-slate-300">離散配置により磁界の空白（非作用区間）を広く確保</td>
-                    <td class="py-3.5 px-4 text-slate-200"><strong class="text-emerald-300">軽量・高レスポンス型</strong><br><span class="text-xs text-slate-400">低抵抗で立ち上がりと抜けが軽く、可変機構と組むと幅が広がる</span></td>
-                    <td class="py-3.5 px-4 text-slate-300">軽量ルアーのフィネス、可変シュー等と組み合わせた広域対応</td>
+                    <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">③ グループ均等配置<br><span class="text-xs font-normal text-slate-400">（4個×3組・12個）</span></td>
+                    <td class="py-3.5 px-4 text-slate-300">120°ごとに4個をまとめて配置し、群間の非作用区間を確保</td>
+                    <td class="py-3.5 px-4 text-slate-200"><strong class="text-emerald-300">高レスポンス・群化型</strong><br><span class="text-xs text-slate-400">総量（12個）を保ちつつ群ごとの出入りでメリハリと抜けを両立しやすい</span></td>
+                    <td class="py-3.5 px-4 text-slate-300">軽量〜中量ルアーの広域対応、可変機構との組み合わせ</td>
                   </tr>
                   <tr class="hover:bg-slate-850/60">
-                    <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">④ 片側集中配置<br><span class="text-xs font-normal text-slate-400">（片側6個・半周側）</span></td>
-                    <td class="py-3.5 px-4 text-slate-300">片側の円弧に6個を寄せて強弱の段差を作り、反対側は非作用にする</td>
-                    <td class="py-3.5 px-4 text-slate-200"><strong class="text-violet-300">偏心ピーク・中間抜け型</strong><br><span class="text-xs text-slate-400">非対称な磁束変化で総量を抑えつつ、反対側の抜けを確保</span></td>
-                    <td class="py-3.5 px-4 text-slate-300">少個数での実験・微調整、片側アーム系やオフセット配置の比較</td>
+                    <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">④ 片側集中配置<br><span class="text-xs font-normal text-slate-400">（12個並び・連続アーチ）</span></td>
+                    <td class="py-3.5 px-4 text-slate-300">12個すべてを片側寄りに連続配置し、強磁界の塊と反対側の空白を作る</td>
+                    <td class="py-3.5 px-4 text-slate-200"><strong class="text-violet-300">偏心・高密度型</strong><br><span class="text-xs text-slate-400">1回転ごとの偏心・脈動が出やすい（同極連続では塊内部の変化が小さくなる点に留意）</span></td>
+                    <td class="py-3.5 px-4 text-slate-300">片側集中レイアウトの比較検証、強弱差の実験</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <!-- 配置パターン SVG図例 -->
+            <!-- 配置パターン SVG図例（全12個） -->
             <div class="grid grid-cols-2 xl:grid-cols-4 gap-4 pt-1">
               <!-- ① 集中配置 -->
               <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
                 <div class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                  <span>① 集中配置（5個×2対向・10個）</span>
+                  <span>① 集中配置（6個×2・12個）</span>
                 </div>
                 <svg viewBox="0 0 180 180" class="w-40 h-40">
                   <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
                   <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
                   <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="51" cy="49" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="69" cy="38" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="90" cy="34" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="111" cy="38" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="129" cy="49" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="51" cy="131" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="69" cy="142" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="90" cy="146" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="111" cy="142" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="129" cy="131" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <text x="34" y="94" fill="#64748b" font-size="9" font-family="monospace" text-anchor="middle">空白</text>
-                  <text x="146" y="94" fill="#64748b" font-size="9" font-family="monospace" text-anchor="middle">空白</text>
+                  <circle cx="50.4" cy="50.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="65.1" cy="39.9" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="82.1" cy="34.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="97.9" cy="34.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="114.9" cy="39.9" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="129.6" cy="50.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="129.6" cy="129.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="114.9" cy="140.1" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="97.9" cy="145.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="82.1" cy="145.4" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="65.1" cy="140.1" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+                  <circle cx="50.4" cy="129.6" r="6.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
                 </svg>
                 <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  強い「磁束の塊」と広い空白エリア
+                  上下6個ずつ対向（計12個）で左右に空白
                 </p>
               </div>
 
@@ -1077,51 +1094,55 @@
               <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
                 <div class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                  <span>② 全周均等配置（10個）</span>
+                  <span>② 全周均等配置（30°・12個）</span>
                 </div>
                 <svg viewBox="0 0 180 180" class="w-40 h-40">
                   <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
                   <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
                   <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="90" cy="34" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="123" cy="45" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="143" cy="73" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="143" cy="107" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="123" cy="135" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="90" cy="146" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="57" cy="135" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="37" cy="107" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="37" cy="73" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="57" cy="45" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="90.0" cy="34.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="118.0" cy="41.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="138.5" cy="62.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="146.0" cy="90.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="138.5" cy="118.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="118.0" cy="138.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="90.0" cy="146.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="62.0" cy="138.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="41.5" cy="118.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="34.0" cy="90.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="41.5" cy="62.0" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
+                  <circle cx="62.0" cy="41.5" r="6.5" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
                 </svg>
                 <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  全周に等間隔で脈動の少ない均一磁界
+                  12方向等間隔で脈動の少ない均一磁界
                 </p>
               </div>
 
-              <!-- ③ 少数均等配置 -->
+              <!-- ③ グループ均等配置 -->
               <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
                 <div class="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                  <span>③ 少数均等配置（3個×3組・9個）</span>
+                  <span>③ グループ均等配置（4個×3・12個）</span>
                 </div>
                 <svg viewBox="0 0 180 180" class="w-40 h-40">
                   <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
                   <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
                   <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="71" cy="37" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="90" cy="34" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="109" cy="37" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="145" cy="100" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="138" cy="118" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="126" cy="133" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="54" cy="133" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="42" cy="118" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="35" cy="100" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <text x="90" y="156" fill="#64748b" font-size="9" font-family="monospace" text-anchor="middle">非作用区間</text>
+                  <circle cx="68.6" cy="38.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="82.7" cy="34.5" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="97.3" cy="34.5" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="111.4" cy="38.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="145.5" cy="97.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="141.7" cy="111.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="134.4" cy="124.1" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="124.1" cy="134.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="55.9" cy="134.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="45.6" cy="124.1" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="38.3" cy="111.4" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+                  <circle cx="34.5" cy="97.3" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
                 </svg>
                 <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  3点等間隔で広い抜け区間を確保
+                  4個×3組（計12個）で群間の抜けを確保
                 </p>
               </div>
 
@@ -1129,25 +1150,32 @@
               <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
                 <div class="text-xs font-bold text-violet-300 flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-violet-400"></span>
-                  <span>④ 片側集中配置（6個）</span>
+                  <span>④ 片側集中配置（12個並び）</span>
                 </div>
                 <svg viewBox="0 0 180 180" class="w-40 h-40">
                   <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
                   <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
                   <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="44" cy="60" r="7" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="59" cy="42" r="7" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="80" cy="34" r="7" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="100" cy="34" r="7" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="121" cy="42" r="7" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <circle cx="136" cy="60" r="7" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
-                  <text x="90" y="138" fill="#64748b" font-size="9" font-family="monospace" text-anchor="middle">非作用区間</text>
+                  <circle cx="34.9" cy="100.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="35.9" cy="75.5" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="45.9" cy="53.1" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="63.3" cy="37.8" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="84.5" cy="34.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="106.5" cy="36.5" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="126.0" cy="46.2" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="139.9" cy="62.0" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="145.9" cy="81.6" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="144.2" cy="102.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="135.4" cy="121.0" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
+                  <circle cx="120.7" cy="136.3" r="6.5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.5" />
                 </svg>
                 <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  片側6個アーチ＋反対側の広い非作用区間
+                  片側に12個を連続配置（反対側は空白）
                 </p>
               </div>
             </div>
+          </div>
+        </div>
 
         <!-- 2. 「固定式」と「可動式（回転数連動）」による違い -->
         <div class="space-y-3.5">
@@ -1155,37 +1183,39 @@
             <span class="w-6 h-6 rounded-lg bg-cyan-500/20 border border-cyan-500/40 font-mono text-xs flex items-center justify-center shrink-0">2</span>
             <span>「固定式」と「可動式（回転数連動）」による違い</span>
           </h3>
-          <p class="text-sm text-slate-400 leading-relaxed">磁石（または対向するローター）が回転数に応じて動くかどうかで、減速カーブの描き方が変わります。</p>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            固定式では磁石と導体の相対位置が一定です。一方、可動式には磁石が移動する方式と、スプール側のインダクトローターが移動する方式があり、構造と制動特性を分けて考える必要があります。
+          </p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 text-sm">
             <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
               <div class="font-bold text-slate-100 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
                 <span>固定式（エアギャップ一定）</span>
-                <span class="font-mono text-xs px-2 py-0.5 rounded bg-slate-800 text-cyan-300">F ∝ ω</span>
+                <span class="font-mono text-xs px-2 py-0.5 rounded bg-slate-800 text-cyan-300">T ≈ kω（低速域）</span>
               </div>
               <ul class="space-y-2 text-slate-300 leading-relaxed">
                 <li class="flex items-start gap-2">
                   <span class="text-cyan-400 mt-1 shrink-0">•</span>
-                  <span>ブレーキ力はスプール回転数に比例（<span class="font-mono text-cyan-300">F ∝ ω</span>）します。</span>
+                  <span>一定の磁界・導体条件で低速域では制動トルクが角速度にほぼ比例（<span class="font-mono text-cyan-300">T ≈ kω（低速域）</span>）します。</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <span class="text-cyan-400 mt-1 shrink-0">•</span>
-                  <span>挙動が予測しやすく安定感に優れますが、初速に合わせて強めると中〜後半の回転が落ちた領域でも抵抗が残りやすい傾向があります。</span>
+                  <span>高速域では表皮効果や渦電流自身の反作用磁界（電機子反作用・自己インダクタンスによる位相遅れ）により、全域で厳密な比例関係が成立するわけではなく、初速に合わせて強く設定すると後半にも制動が残る場合があります。</span>
                 </li>
               </ul>
             </div>
             <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
               <div class="font-bold text-amber-300 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                <span>可動式（FTB・マグフォースZ・AURORA AIR等）</span>
+                <span>可動式（磁石可動型／インダクトローター可動型）</span>
                 <span class="font-mono text-xs px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">回転数連動</span>
               </div>
               <ul class="space-y-2 text-slate-300 leading-relaxed">
                 <li class="flex items-start gap-2">
                   <span class="text-amber-400 mt-1 shrink-0">•</span>
-                  <span>遠心力や磁力バランスによって高回転時だけ磁石（またはローター）が接近・展開し、回転が落ちるとスプリングで元の位置に戻ります。</span>
+                  <span>マグフォースZ・SVなどはスプール側のインダクトローターが回転状態に応じて動き、磁界への進入量が変わります。一方、FTB系はスプールにブレーキユニットを載せず、磁石側の作用位置や範囲を調整する構造です。両者の可動原理を同一視しないでください。</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <span class="text-amber-400 mt-1 shrink-0">•</span>
-                  <span><strong class="text-white">高回転のピークだけを抑え込み、中〜後半は直線的な減速よりも早くブレーキを抜く</strong>ことができるため、バックラッシュ防止と飛距離（後半の伸び）を両立しやすくなります。</span>
+                  <span><strong class="text-white">可動部の位置変化によって回転域ごとの制動力を調整</strong>できます。具体的な効き方や後半の伸びは機種の構造、ばね設定、磁束分布およびキャスト条件によって異なります。</span>
                 </li>
               </ul>
             </div>
@@ -1198,7 +1228,9 @@
             <span class="w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-500/40 font-mono text-xs flex items-center justify-center shrink-0">3</span>
             <span>磁界を当てる「位置・面の向き」による違い</span>
           </h3>
-          <p class="text-sm text-slate-400 leading-relaxed">スプールのどの部位に、どの向きで磁束を通すかによっても効率とフィーリングが変わります。</p>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            スプールのどの部位に、どの向きで磁束を通すかによっても効率とフィーリングが変わります。理想条件下では周速 <span class="font-mono text-slate-200">v = rω</span> と腕の長さ <span class="font-mono text-slate-200">r</span> の両方が効くため、制動トルクは半径の2乗（<span class="font-mono text-slate-200">r²</span>）に比例しやすくなりますが、同時にスプール慣性モーメント（<span class="font-mono text-slate-200">I ∝ r²</span>）とのトレードオフが生じます。
+          </p>
 
           <!-- スマホ用カードレイアウト (md未満) -->
           <div class="grid grid-cols-1 gap-3 md:hidden">
@@ -1214,11 +1246,10 @@
                 </div>
                 <div class="pt-1.5 border-t border-slate-800/60">
                   <span class="text-[11px] font-mono text-amber-400/90 block">設計上の注意点</span>
-                  <span class="text-slate-300">作用する半径位置（内周寄りか外周寄りか）でトルクが変わる</span>
+                  <span class="text-slate-300">作用する半径位置（内周寄りか外周寄りか）でトルクが大きく変わる</span>
                 </div>
               </div>
             </div>
-
             <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
                 <span class="font-bold text-white text-sm">② スプール内側（外周方向）</span>
@@ -1235,7 +1266,6 @@
                 </div>
               </div>
             </div>
-
             <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
                 <span class="font-bold text-white text-sm">③ 最外周延長部（リム・スカート）</span>
@@ -1244,11 +1274,11 @@
               <div class="space-y-2 text-sm leading-relaxed">
                 <div>
                   <span class="text-[11px] font-mono text-slate-400 block">特性・メリット</span>
-                  <span class="text-slate-200">回転半径が最大のため<strong class="text-amber-300">制動トルク効率が最も高く</strong>、エッジ効果で立ち上がりがシャープ</span>
+                  <span class="text-slate-200">理想条件下では周速・腕の長さの両方が効き<strong class="text-amber-300">制動トルクが半径の2乗（r²）で効きやすい</strong>が、実際の効率は磁束分布や導体形状に依存</span>
                 </div>
                 <div class="pt-1.5 border-t border-slate-800/60">
                   <span class="text-[11px] font-mono text-amber-400/90 block">設計上の注意点</span>
-                  <span class="text-slate-300">延長部の剛性確保や、微小な振れ・クリアランス管理がシビア</span>
+                  <span class="text-slate-300">外周側の質量増加による<strong class="text-slate-200">慣性モーメント（I ∝ r²）増大</strong>とのトレードオフや、微小な振れ・クリアランス管理がシビア</span>
                 </div>
               </div>
             </div>
@@ -1260,7 +1290,7 @@
               <thead>
                 <tr class="border-b border-slate-800 bg-slate-950/80 text-xs font-mono text-slate-400">
                   <th class="py-3.5 px-4 whitespace-nowrap">作用位置・向き</th>
-                  <th class="py-3.5 px-4 whitespace-nowrap">磁束の向き</th>
+                  <th class="py-3.5 px-4 whitespace-nowrap">磁界の主な方向</th>
                   <th class="py-3.5 px-4">特性・メリット</th>
                   <th class="py-3.5 px-4">設計上の注意点</th>
                 </tr>
@@ -1270,7 +1300,7 @@
                   <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">① スプール側面</td>
                   <td class="py-3.5 px-4 text-cyan-300 font-mono text-xs whitespace-nowrap">軸方向（横から当てる）</td>
                   <td class="py-3.5 px-4 text-slate-300">面積を広く使いやすく、ギャップ調整による効き方の変化が素直</td>
-                  <td class="py-3.5 px-4 text-slate-400">作用する半径位置（内周寄りか外周寄りか）でトルクが変わる</td>
+                  <td class="py-3.5 px-4 text-slate-400">作用する半径位置（内周寄りか外周寄りか）でトルクが大きく変わる</td>
                 </tr>
                 <tr class="hover:bg-slate-850/60">
                   <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">② スプール内側（外周方向）</td>
@@ -1281,21 +1311,23 @@
                 <tr class="hover:bg-slate-850/60">
                   <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">③ 最外周延長部（リム・スカート）</td>
                   <td class="py-3.5 px-4 text-amber-300 font-mono text-xs whitespace-nowrap">径方向（最外周の内→外）</td>
-                  <td class="py-3.5 px-4 text-slate-300">回転半径が最大のため<strong class="text-amber-300">制動トルク効率が最も高く</strong>、エッジ効果で立ち上がりがシャープ</td>
-                  <td class="py-3.5 px-4 text-slate-400">延長部の剛性確保や、微小な振れ・クリアランス管理がシビア</td>
+                  <td class="py-3.5 px-4 text-slate-300">理想条件下では周速・腕の長さの両方が効き<strong class="text-amber-300">制動トルクが半径の2乗（r²）で効きやすい</strong>が、実際の効率は磁束分布や導体形状に依存</td>
+                  <td class="py-3.5 px-4 text-slate-400">外周側の質量増加による<strong class="text-slate-200">慣性モーメント（I ∝ r²）増大</strong>とのトレードオフや、微小な振れ・クリアランス管理がシビア</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
-<!-- 4. ブレーキ形状・構造方式ごとの特性まとめ -->
+        <!-- 4. ブレーキ形状・構造方式ごとの特性まとめ -->
         <div class="space-y-3.5">
           <h3 class="text-base font-bold text-violet-400 flex items-center gap-2.5">
             <span class="w-6 h-6 rounded-lg bg-violet-500/20 border border-violet-500/40 font-mono text-xs flex items-center justify-center shrink-0">4</span>
             <span>ブレーキ形状・構造方式ごとの特性まとめ</span>
           </h3>
-          <p class="text-sm text-slate-400 leading-relaxed">上記の要素を組み合わせた、代表的なマグネットブレーキの形状・構造ごとの特徴です。</p>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            上記の要素を組み合わせた、代表的なマグネットブレーキの形状・構造ごとの特徴です。
+          </p>
 
           <div class="space-y-4 text-sm">
             <!-- A / B -->
@@ -1307,7 +1339,7 @@
                 </div>
                 <div class="space-y-2 text-slate-300 leading-relaxed">
                   <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>サイドカバー側に固定された磁石が、回転するスプールのアルミ側面（良導体部）に直接作用する構造。</p>
-                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-xs mr-1.5">特性</span>制動力は回転数（角速度 ω ）に比例しやすく、全周均等配置では磁束変化が連続的になって滑らかに効きます。一方、集中配置では1回転ごとの磁束変化 (dφ/dt）が急になるため、高回転時（初速）に強いピーク制動が出やすくなります。</p>
+                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-xs mr-1.5">特性</span>一定の磁石・導体配置では、低速域で制動トルクが角速度にほぼ比例する近似が使えます。ただし、全周均等配置で必ず滑らかになる、集中配置で必ずピーク制動が強まるとは言えません。磁極方向・磁気回路・導体形状とともに評価する必要があります。</p>
                 </div>
               </div>
 
@@ -1317,65 +1349,83 @@
                   <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
                   <span>A. シンプルマグネット式（断面イメージ）</span>
                 </div>
-                <svg viewBox="0 0 280 120" class="w-full max-w-[280px] h-auto">
-                  <rect x="135" y="18" width="12" height="84" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
-                  <rect x="147" y="42" width="58" height="36" rx="2" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <rect x="205" y="18" width="12" height="84" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
-                  <line x1="60" y1="60" x2="235" y2="60" stroke="#475569" stroke-width="2" stroke-dasharray="4 3" />
-                  <rect x="74" y="20" width="12" height="80" rx="2" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
-                  <rect x="86" y="28" width="16" height="16" rx="2" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <rect x="86" y="76" width="16" height="16" rx="2" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <line x1="106" y1="36" x2="131" y2="36" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="3 2" />
-                  <line x1="106" y1="84" x2="131" y2="84" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="3 2" />
-                  <text x="68" y="39" fill="#94a3b8" font-size="9" font-family="sans-serif" text-anchor="end">固定磁石</text>
-                  <text x="118" y="14" fill="#22d3ee" font-size="9" font-family="monospace" text-anchor="middle">ギャップ</text>
-                  <line x1="103" y1="19" x2="134" y2="19" stroke="#22d3ee" stroke-width="1" />
-                  <text x="176" y="63" fill="#cbd5e1" font-size="9" font-family="sans-serif" text-anchor="middle">スプール</text>
+                <svg class="w-full max-w-[640px] h-auto" viewBox="0 0 280 120">
+                  <rect fill="#334155" height="84" rx="2" stroke="#94a3b8" stroke-width="1.5" width="12" x="135" y="18"></rect>
+                  <rect fill="#1e293b" height="36" rx="2" stroke="#475569" stroke-width="1.5" width="58" x="147" y="42"></rect>
+                  <rect fill="#334155" height="84" rx="2" stroke="#94a3b8" stroke-width="1.5" width="12" x="205" y="18"></rect>
+                  <line stroke="#475569" stroke-dasharray="4 3" stroke-width="2" x1="60" x2="235" y1="60" y2="60"></line>
+                  <rect fill="#0f172a" height="80" rx="2" stroke="#475569" stroke-width="1.5" width="12" x="74" y="20"></rect>
+                  <rect fill="#06b6d4" height="16" rx="2" stroke="#a5f3fc" stroke-width="1.5" width="16" x="86" y="28"></rect>
+                  <rect fill="#06b6d4" height="16" rx="2" stroke="#a5f3fc" stroke-width="1.5" width="16" x="86" y="76"></rect>
+                  <line stroke="#22d3ee" stroke-dasharray="3 2" stroke-width="1.5" x1="106" x2="131" y1="36" y2="36"></line>
+                  <line stroke="#22d3ee" stroke-dasharray="3 2" stroke-width="1.5" x1="106" x2="131" y1="84" y2="84"></line>
+                  <text fill="#94a3b8" font-family="sans-serif" font-size="9" text-anchor="end" x="68" y="39">固定磁石</text>
+                  <text fill="#22d3ee" font-family="monospace" font-size="9" text-anchor="middle" x="118" y="14">ギャップ</text>
+                  <line stroke="#22d3ee" stroke-width="1" x1="103" x2="134" y1="19" y2="19"></line>
+                  <text fill="#cbd5e1" font-family="sans-serif" font-size="9" text-anchor="middle" x="176" y="63">スプール</text>
                 </svg>
-                <p class="text-[11px] text-slate-400 text-center">固定された磁石からスプール側面へ軸方向に磁界を照射</p>
+                <p class="text-[11px] text-slate-400 text-center">固定磁石の磁界をスプール側面に作用させる構造の概念図</p>
               </div>
 
               <!-- B説明 -->
               <div class="order-3 md:col-start-2 md:row-start-1 h-full bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
                 <div class="font-bold text-emerald-300 pb-2 border-b border-slate-800/80 leading-snug">
-                  B. 誘導可動マグネットアーム式（FTB / AURORA AIR 系）
+                  B. スプール非搭載ブレーキユニット式（FTBを中心とする概念例）
                 </div>
                 <div class="space-y-2 text-slate-300 leading-relaxed">
-                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>スプール側はアルミ合金などの良導体リムで構成し、非回転側のサイドカバーに支持された磁石アームが、回転に伴う渦電流との電磁相互作用（引きずり力・誘導磁界）でスイング・接近する構造。</p>
-                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-xs mr-1.5">特性</span>固定アームには遠心力は働かないため、スプール側に可動機構を持たせず軽量化できる点が強みです。高回転域でギャップが詰まって磁束密度 B が立ち上がり、低回転域では離れて抜けを確保しやすくなります。</p>
+                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>FTBではスプール本体を導体として利用し、回転側にブレーキユニットを追加しません。ここでは浅溝（シャロー）スプールの糸巻き胴部の内周面に対向する位置に磁石を配置した構造例を示します。磁石はスプール軸に近い内側位置から外向きの径方向へ移動し、胴部内面とのギャップを変える想定です。</p>
+                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-xs mr-1.5">動作・特性</span>磁石が外側へ移動して導電性の糸巻き胴部に近づくと、磁界の作用が増して制動力が変化します。内側へ戻ると作用は小さくなります。ただし、磁石の径方向移動を生む駆動力や復帰機構、回転数に対する移動量は実機ごとに確認が必要です。以下は指定された配置を説明する概念図で、シマノFTBの特定モデルの内部構造を再現した図ではありません。</p>
                 </div>
               </div>
 
-              <!-- Bイラスト -->
+              <!-- Bイラスト（SVGラベル・説明整合修正済） -->
               <div class="order-4 md:col-start-2 md:row-start-2 h-full bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center justify-between space-y-2">
                 <div class="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                  <span>B. 誘導可動マグネットアーム式（断面イメージ）</span>
+                  <span>B. 糸巻き胴部内側へ作用する磁石配置（断面図＋側面図）</span>
                 </div>
-                <svg viewBox="0 0 280 120" class="w-full max-w-[280px] h-auto">
-                  <rect x="145" y="18" width="10" height="84" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
-                  <rect x="155" y="42" width="52" height="36" rx="2" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <rect x="207" y="18" width="10" height="84" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
-                  <line x1="60" y1="60" x2="235" y2="60" stroke="#475569" stroke-width="2" stroke-dasharray="4 3" />
-                  <circle cx="80" cy="48" r="4" fill="#64748b" />
-                  <circle cx="80" cy="72" r="4" fill="#64748b" />
-                  <rect x="78" y="26" width="14" height="14" rx="2" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 2" />
-                  <rect x="78" y="80" width="14" height="14" rx="2" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 2" />
-                  <g transform="rotate(24, 80, 48)">
-                    <line x1="80" y1="48" x2="108" y2="26" stroke="#10b981" stroke-width="2" />
-                    <rect x="100" y="20" width="15" height="14" rx="2" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  </g>
-                  <g transform="rotate(-24, 80, 72)">
-                    <line x1="80" y1="72" x2="108" y2="94" stroke="#10b981" stroke-width="2" />
-                    <rect x="100" y="86" width="15" height="14" rx="2" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  </g>
-                  <path d="M 96 24 Q 112 20 124 28" fill="none" stroke="#34d399" stroke-width="1.5" />
-                  <polygon points="126,30 121,23 118,29" fill="#34d399" />
-                  <text x="58" y="34" fill="#94a3b8" font-size="9" font-family="sans-serif" text-anchor="end">渦電流誘導で</text>
-                  <text x="58" y="45" fill="#34d399" font-size="9" font-family="sans-serif" text-anchor="end">接近スイング</text>
-                  <text x="181" y="63" fill="#cbd5e1" font-size="9" font-family="sans-serif" text-anchor="middle">軽量スプール</text>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" class="w-full max-w-[640px] h-auto" aria-label="シャロースプールFTB概念図。左にスプール断面、右にスプール側面。" role="img">
+                  <defs>
+                    <marker id="arrowYellowStart" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 10 1 L 2 5 L 10 9 z" fill="#facc15" />
+                    </marker>
+                    <marker id="arrowYellowEnd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 8 5 L 0 9 z" fill="#facc15" />
+                    </marker>
+                  </defs>
+                  <text x="46" y="114" fill="#eef4fa" font-family="'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="22" font-weight="bold">A. スプール断面（軸を含む断面）</text>
+                  <line x1="76" y1="324" x2="112" y2="324" stroke="#8ca4bf" stroke-width="3" stroke-dasharray="8,8" />
+                  <text x="58" y="302" fill="#a8bed6" font-family="'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="16">軸中心線</text>
+                  <rect x="134" y="198" width="328" height="24" rx="4" fill="#e2a63a" stroke="#f6d17f" stroke-width="2.5" />
+                  <rect x="134" y="426" width="328" height="24" rx="4" fill="#e2a63a" stroke="#f6d17f" stroke-width="2.5" />
+                  <text x="298" y="168" fill="#dce7f2" font-family="'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="19" text-anchor="middle">シャロースプール（糸巻き胴部）</text>
+                  <line x1="298" y1="176" x2="298" y2="198" stroke="#8ca4bf" stroke-width="1.5" />
+                  <rect x="286" y="222" width="24" height="204" fill="#e2a63a" stroke="#f6d17f" stroke-width="2" />
+                  <rect x="268" y="300" width="60" height="48" rx="4" fill="#e2a63a" stroke="#f6d17f" stroke-width="2" />
+                  <text x="254" y="396" fill="#dce7f2" font-family="'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="16" text-anchor="end">スプール構造体</text>
+                  <line x1="260" y1="390" x2="286" y2="390" stroke="#8ca4bf" stroke-width="1.5" />
+                  <rect x="116" y="314" width="404" height="20" rx="10" fill="#6f87a3" />
+                  <!-- 径方向（上下）の可動方向矢印 -->
+                  <polygon points="416,222 396,262 436,262" fill="#facc15" />
+                  <polygon points="416,426 396,386 436,386" fill="#facc15" />
+                  <rect x="378" y="262" width="76" height="16" rx="5" fill="#6ee7b7" stroke="#a7f3d0" stroke-width="2" />
+                  <rect x="378" y="370" width="76" height="16" rx="5" fill="#6ee7b7" stroke="#a7f3d0" stroke-width="2" />
+                  <rect x="358" y="280" width="96" height="88" rx="10" fill="#1e364f" stroke="#7da1c4" stroke-width="3" />
+                  <text x="518" y="352" fill="#dce7f2" font-family="'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="16" text-anchor="middle">磁石可動方向</text>
+                  <text x="518" y="374" fill="#a8bed6" font-family="'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="14" text-anchor="middle">（径方向可動）</text>
+                  <text x="634" y="114" fill="#eef4fa" font-family="'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="22" font-weight="bold">B. スプール側面（軸垂直断面）</text>
+                  <circle cx="894" cy="324" r="192" fill="none" stroke="#809ab5" stroke-width="14" />
+                  <circle cx="894" cy="324" r="142" fill="none" stroke="#e2a63a" stroke-width="14" />
+                  <circle cx="894" cy="324" r="102" fill="none" stroke="#5b738c" stroke-width="2" stroke-dasharray="7,7" />
+                  <circle cx="894" cy="324" r="20" fill="#4f657d" stroke="#d5e2ef" stroke-width="2.5" />
+                  <circle cx="848" cy="190" r="16" fill="#6ee7b7" stroke="#a7f3d0" stroke-width="2" />
+                  <circle cx="894" cy="182" r="16" fill="#6ee7b7" stroke="#a7f3d0" stroke-width="2" />
+                  <circle cx="940" cy="190" r="16" fill="#6ee7b7" stroke="#a7f3d0" stroke-width="2" />
+                  <circle cx="848" cy="458" r="16" fill="#6ee7b7" stroke="#a7f3d0" stroke-width="2" />
+                  <circle cx="894" cy="466" r="16" fill="#6ee7b7" stroke="#a7f3d0" stroke-width="2" />
+                  <circle cx="940" cy="458" r="16" fill="#6ee7b7" stroke="#a7f3d0" stroke-width="2" />
                 </svg>
-                <p class="text-[11px] text-slate-400 text-center">高回転時の渦電流作用で磁石アームがスプールリム側へ接近・傾斜</p>
+                <p class="text-[11px] text-slate-400 text-center">シャロースプールの糸巻き胴部（芯の部分）の内面に磁石が対向し、内側から径方向外側へ移動する概念図。実機寸法・磁石個数・駆動原理は模式化しています。</p>
               </div>
             </div>
 
@@ -1387,8 +1437,8 @@
                   C. インダクトローター可動式（マグフォースZ / SV 系）
                 </div>
                 <div class="space-y-2 text-slate-300 leading-relaxed">
-                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>サイドカバー側のリング状磁石（二重リングなど）の隙間に、スプール側の可動式インダクトローターが遠心力で飛び出して入り込む構造。</p>
-                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono text-xs mr-1.5">特性</span>ローターが磁界の「筒」の中に入るため磁束の密度と効きが非常に強力で安定しています。配列やスプリング設定の組み合わせで、遠投重視からトラブルレス重視まで幅広く味付けされます。</p>
+                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>サイドカバー側のリング状磁石（二重リングなど）の隙間に、スプール側の可動式インダクトローターが遠心力で飛び出して入り込む構造。なお、磁石がインダクトローターの内外両側に配置される二重リング方式だけでなく、ローター外周側のみに磁石を配置した片側配置の構成も考えられます。磁気回路と制動力は方式ごとに異なります。</p>
+                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono text-xs mr-1.5">特性</span>インダクトローターが二重リング状の磁石の間に進入すると、磁界との重なりが増して制動力が変化します。進入量やばね設定を利用して回転域ごとの制動特性を設計できます。片側磁石の場合はローターを二重リング間へ挿入するという説明は当てはめず、外側磁石とローターの相対位置・ギャップによって制動が変わる構造として区別します。</p>
                 </div>
               </div>
 
@@ -1398,24 +1448,27 @@
                   <span class="w-2 h-2 rounded-full bg-amber-400"></span>
                   <span>C. インダクトローター可動式（断面イメージ）</span>
                 </div>
-                <svg viewBox="0 0 280 120" class="w-full max-w-[280px] h-auto">
-                  <rect x="155" y="18" width="10" height="84" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
-                  <rect x="165" y="42" width="46" height="36" rx="2" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <rect x="211" y="18" width="10" height="84" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
-                  <line x1="60" y1="60" x2="235" y2="60" stroke="#475569" stroke-width="2" stroke-dasharray="4 3" />
-                  <rect x="64" y="18" width="38" height="10" rx="2" fill="#f59e0b" stroke="#fde68a" stroke-width="1.2" />
-                  <rect x="64" y="38" width="38" height="10" rx="2" fill="#f59e0b" stroke="#fde68a" stroke-width="1.2" />
-                  <rect x="64" y="72" width="38" height="10" rx="2" fill="#f59e0b" stroke="#fde68a" stroke-width="1.2" />
-                  <rect x="64" y="92" width="38" height="10" rx="2" fill="#f59e0b" stroke="#fde68a" stroke-width="1.2" />
-                  <rect x="92" y="30" width="63" height="6" rx="1.5" fill="#cbd5e1" stroke="#f8fafc" stroke-width="1" />
-                  <rect x="92" y="84" width="63" height="6" rx="1.5" fill="#cbd5e1" stroke="#f8fafc" stroke-width="1" />
-                  <line x1="142" y1="24" x2="112" y2="24" stroke="#fbbf24" stroke-width="1.5" />
-                  <polygon points="109,24 115,21 115,27" fill="#fbbf24" />
-                  <text x="58" y="36" fill="#fde68a" font-size="9" font-family="sans-serif" text-anchor="end">二重磁石</text>
-                  <text x="126" y="17" fill="#fbbf24" font-size="9" font-family="sans-serif" text-anchor="middle">ローター突出</text>
-                  <text x="188" y="63" fill="#cbd5e1" font-size="9" font-family="sans-serif" text-anchor="middle">スプール</text>
+                <svg class="w-full max-w-[640px] h-auto" viewBox="0 0 280 120">
+                  <rect fill="#334155" height="84" rx="2" stroke="#94a3b8" stroke-width="1.5" width="10" x="155" y="18"></rect>
+                  <rect fill="#1e293b" height="36" rx="2" stroke="#475569" stroke-width="1.5" width="46" x="165" y="42"></rect>
+                  <rect fill="#334155" height="84" rx="2" stroke="#94a3b8" stroke-width="1.5" width="10" x="211" y="18"></rect>
+                  <line stroke="#475569" stroke-dasharray="4 3" stroke-width="2" x1="60" x2="235" y1="60" y2="60"></line>
+                  <rect fill="#f59e0b" height="10" rx="2" stroke="#fde68a" stroke-width="1.2" width="38" x="64" y="18"></rect>
+                  <rect fill="#f59e0b" height="10" rx="2" stroke="#fde68a" stroke-width="1.2" width="38" x="64" y="38"></rect>
+                  <rect fill="#f59e0b" height="10" rx="2" stroke="#fde68a" stroke-width="1.2" width="38" x="64" y="72"></rect>
+                  <rect fill="#f59e0b" height="10" rx="2" stroke="#fde68a" stroke-width="1.2" width="38" x="64" y="92"></rect>
+                  <rect fill="#cbd5e1" height="6" rx="1.5" stroke="#f8fafc" stroke-width="1" width="63" x="92" y="30"></rect>
+                  <rect fill="#cbd5e1" height="6" rx="1.5" stroke="#f8fafc" stroke-width="1" width="63" x="92" y="84"></rect>
+                  <line stroke="#fbbf24" stroke-width="1.5" x1="142" x2="112" y1="24" y2="24"></line>
+                  <polygon fill="#fbbf24" points="109,24 115,21 115,27"></polygon>
+                  <text fill="#fde68a" font-family="sans-serif" font-size="9" text-anchor="end" x="58" y="36">二重磁石</text>
+                  <text fill="#fbbf24" font-family="sans-serif" font-size="9" text-anchor="middle" x="126" y="17">ローター突出</text>
+                  <text fill="#cbd5e1" font-family="sans-serif" font-size="9" text-anchor="middle" x="188" y="63">スプール</text>
                 </svg>
-                <p class="text-[11px] text-slate-400 text-center">遠心力でローターが磁石の隙間（磁界の筒）へ進入</p>
+                <p class="text-[11px] text-slate-400 text-center">左の二重磁石方式は代表的な概念例。ローター外側のみの磁石配置も別構成としてあり得るため、すべてをこの図に当てはめないでください。</p>
+                <div class="mt-3 bg-slate-900 border border-slate-700 rounded-lg p-3 text-xs text-slate-300">
+                  <strong class="text-amber-300">磁石配置の違い：</strong>二重リング方式ではローター内外に磁石が位置する。外側のみの方式ではローターの外周側に磁石があり、内側磁石を持たない。どちらも磁束の戻り経路や実機の設計条件を確認する。
+                </div>
               </div>
 
               <!-- D説明 -->
@@ -1425,7 +1478,7 @@
                 </div>
                 <div class="space-y-2 text-slate-300 leading-relaxed">
                   <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>スプール外周端を延長したスカート部や段差部に対し、内側から外側へ向けて磁界を作用させる構造。</p>
-                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-pink-500/15 text-pink-300 font-mono text-xs mr-1.5">特性</span>最も回転半径が大きい位置で制動をかけるため、小さな磁石や少ない磁束でも強いブレーキ力を生み出せます。立ち上がりの反応が鋭く、コンパクトな機構で高いピーク制動を得たい設計に向いています。</p>
+                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-pink-500/15 text-pink-300 font-mono text-xs mr-1.5">特性</span>理想条件下では周速・腕の長さの両方が効き半径の2乗（r²）でトルク効率を高められますが、同時に外周側の導体質量による慣性モーメント（I ∝ r²）も増大するトレードオフが生じます。実際の効率は磁界分布と導体形状にも左右され、外周配置が常に最適とは限りません。</p>
                 </div>
               </div>
 
@@ -1435,89 +1488,87 @@
                   <span class="w-2 h-2 rounded-full bg-pink-400"></span>
                   <span>D. 最外周延長リム式（断面イメージ）</span>
                 </div>
-                <svg viewBox="0 0 280 120" class="w-full max-w-[280px] h-auto">
-                  <path d="M 100 18 L 155 18 L 155 102 L 100 102 L 100 94 L 145 94 L 145 26 L 100 26 Z" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
-                  <rect x="155" y="42" width="52" height="36" rx="2" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <rect x="207" y="18" width="10" height="84" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
-                  <line x1="60" y1="60" x2="235" y2="60" stroke="#475569" stroke-width="2" stroke-dasharray="4 3" />
-                  <rect x="108" y="34" width="24" height="12" rx="2" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.5" />
-                  <rect x="108" y="74" width="24" height="12" rx="2" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.5" />
-                  <line x1="120" y1="33" x2="120" y2="27" stroke="#f472b6" stroke-width="1.8" />
-                  <line x1="120" y1="87" x2="120" y2="93" stroke="#f472b6" stroke-width="1.8" />
-                  <text x="94" y="24" fill="#f9a8d4" font-size="9" font-family="sans-serif" text-anchor="end">延長リム</text>
-                  <text x="100" y="44" fill="#fbcfe8" font-size="8.5" font-family="sans-serif" text-anchor="end">内→外</text>
-                  <text x="181" y="63" fill="#cbd5e1" font-size="9" font-family="sans-serif" text-anchor="middle">スプール</text>
+                <svg class="w-full max-w-[640px] h-auto" viewBox="0 0 280 120">
+                  <path d="M 100 18 L 155 18 L 155 102 L 100 102 L 100 94 L 145 94 L 145 26 L 100 26 Z" fill="#334155" stroke="#94a3b8" stroke-width="1.5"></path>
+                  <rect fill="#1e293b" height="36" rx="2" stroke="#475569" stroke-width="1.5" width="52" x="155" y="42"></rect>
+                  <rect fill="#334155" height="84" rx="2" stroke="#94a3b8" stroke-width="1.5" width="10" x="207" y="18"></rect>
+                  <line stroke="#475569" stroke-dasharray="4 3" stroke-width="2" x1="60" x2="235" y1="60" y2="60"></line>
+                  <rect fill="#ec4899" height="12" rx="2" stroke="#fbcfe8" stroke-width="1.5" width="24" x="108" y="34"></rect>
+                  <rect fill="#ec4899" height="12" rx="2" stroke="#fbcfe8" stroke-width="1.5" width="24" x="108" y="74"></rect>
+                  <line stroke="#f472b6" stroke-width="1.8" x1="120" x2="120" y1="33" y2="27"></line>
+                  <line stroke="#f472b6" stroke-width="1.8" x1="120" x2="120" y1="87" y2="93"></line>
+                  <text fill="#f9a8d4" font-family="sans-serif" font-size="9" text-anchor="end" x="94" y="24">延長リム</text>
+                  <text fill="#fbcfe8" font-family="sans-serif" font-size="8.5" text-anchor="end" x="100" y="44">内→外</text>
+                  <text fill="#cbd5e1" font-family="sans-serif" font-size="9" text-anchor="middle" x="181" y="63">スプール</text>
                 </svg>
                 <p class="text-[11px] text-slate-400 text-center">最大半径のスカート部へ内側から外側へ向けて磁界を作用</p>
               </div>
             </div>
 
             <!-- E -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2.5 items-stretch">
+            <div class="grid grid-cols-1 gap-y-2.5">
               <!-- E説明 -->
-              <div class="md:col-start-1 h-full bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
+              <div class="h-full bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
                 <div class="font-bold text-sky-300 pb-2 border-b border-slate-800/80 leading-snug">
                   E. シールド／露出面積可変式（シャッター・オフセット概念モデル）
                 </div>
                 <div class="space-y-2 text-slate-300 leading-relaxed">
                   <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>磁石とスプールの距離を大きく変えず、遮蔽プレートの回動や磁石群のオフセット（有効重なり面積）によって、スプールへ届く有効磁束量を増減させる構造モデル。</p>
-                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-mono text-xs mr-1.5">特性</span>露出面積の変化に連動して制動力が直線的（リニア）に変わりやすく、微調整の再現性を出しやすいのが特徴です。なお、実機ではシャッター板を挟む方式よりも、磁石プレート自体の回転・スライドやカムによるギャップ調整が採られるケースが多くなります。</p>
+                  <p><span class="inline-block px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-mono text-xs mr-1.5">特性</span>磁界の有効作用範囲や磁気回路を変えて制動力を調整する概念方式です。遮蔽材や磁石配置によって応答は変わり、露出面積と制動力が必ず直線的な関係になるわけではありません。実在の機種の構造として説明する際は個別の裏付けが必要です。</p>
                 </div>
               </div>
 
               <!-- Eイラスト -->
-              <div class="md:col-start-1 h-full bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center justify-between space-y-2">
+              <div class="h-full bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center justify-between space-y-2">
                 <div class="text-xs font-bold text-sky-300 flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-                  <span>E. シールド／露出面積可変式（5連帯域カットリング駆動）</span>
+                  <span>E. シールド／露出面積可変式（帯域カット駆動）</span>
                 </div>
-                <svg viewBox="0 0 360 132" class="w-full max-w-[360px] h-auto">
+                <svg class="w-full max-w-[640px] h-auto" viewBox="0 0 360 132">
                   <g transform="translate(12, 8)">
-                    <circle cx="62" cy="54" r="46" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
-                    <circle cx="62" cy="54" r="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
-                    <circle cx="34" cy="24" r="6" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2" />
-                    <circle cx="48" cy="15" r="6" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2" />
-                    <circle cx="62" cy="12" r="6" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2" />
-                    <circle cx="76" cy="15" r="6" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2" />
-                    <circle cx="90" cy="24" r="6" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2" />
-                    <path d="M 23.1 22.6 A 50 50 0 0 1 100.9 22.6 L 88.4 32.6 A 34 34 0 0 0 35.6 32.6 Z"
-                          fill="#64748b" fill-opacity="0.72" stroke="#cbd5e1" stroke-width="1.3" stroke-linejoin="round" />
-                    <path d="M 106 32 A 52 52 0 0 1 112 46" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="2.5 2" />
-                    <polygon points="113,49 109,44 115,43" fill="#38bdf8" />
-                    <text x="62" y="114" fill="#94a3b8" font-size="9" font-family="sans-serif" text-anchor="middle">遮蔽あり：ブレーキ（弱）</text>
+                    <circle cx="62" cy="54" fill="#0f172a" r="46" stroke="#334155" stroke-width="1.5"></circle>
+                    <circle cx="62" cy="54" fill="#1e293b" r="10" stroke="#64748b" stroke-width="1.5"></circle>
+                    <circle cx="34" cy="24" fill="#0ea5e9" r="6" stroke="#bae6fd" stroke-width="1.2"></circle>
+                    <circle cx="48" cy="15" fill="#0ea5e9" r="6" stroke="#bae6fd" stroke-width="1.2"></circle>
+                    <circle cx="62" cy="12" fill="#0ea5e9" r="6" stroke="#bae6fd" stroke-width="1.2"></circle>
+                    <circle cx="76" cy="15" fill="#0ea5e9" r="6" stroke="#bae6fd" stroke-width="1.2"></circle>
+                    <circle cx="90" cy="24" fill="#0ea5e9" r="6" stroke="#bae6fd" stroke-width="1.2"></circle>
+                    <path d="M 23.1 22.6 A 50 50 0 0 1 100.9 22.6 L 88.4 32.6 A 34 34 0 0 0 35.6 32.6 Z" fill="#64748b" fill-opacity="0.72" stroke="#cbd5e1" stroke-linejoin="round" stroke-width="1.3"></path>
+                    <path d="M 106 32 A 52 52 0 0 1 112 46" fill="none" stroke="#38bdf8" stroke-dasharray="2.5 2" stroke-width="1.4"></path>
+                    <polygon fill="#38bdf8" points="113,49 109,44 115,43"></polygon>
+                    <text fill="#94a3b8" font-family="sans-serif" font-size="9" text-anchor="middle" x="62" y="114">遮蔽あり：制動が弱い例</text>
                   </g>
-
-                  <line x1="154" y1="62" x2="202" y2="62" stroke="#38bdf8" stroke-width="2" />
-                  <polygon points="206,62 198,57 198,67" fill="#38bdf8" />
-                  <text x="180" y="53" fill="#7dd3fc" font-size="8.5" font-family="sans-serif" text-anchor="middle">磁石遮蔽面積が変化</text>
-
+                  <line stroke="#38bdf8" stroke-width="2" x1="154" x2="202" y1="62" y2="62"></line>
+                  <polygon fill="#38bdf8" points="206,62 198,57 198,67"></polygon>
+                  <text fill="#7dd3fc" font-family="sans-serif" font-size="8.5" text-anchor="middle" x="180" y="53">磁石遮蔽面積が変化</text>
                   <g transform="translate(224, 8)">
-                    <circle cx="62" cy="54" r="46" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
-                    <circle cx="62" cy="54" r="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
-                    <circle cx="34" cy="24" r="6" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.4" />
-                    <circle cx="48" cy="15" r="6" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.4" />
-                    <circle cx="62" cy="12" r="6" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.4" />
-                    <circle cx="76" cy="15" r="6" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.4" />
-                    <circle cx="90" cy="24" r="6" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.4" />
-                    <path d="M 99.2 20.6 A 50 50 0 0 1 86.9 97.3 L 79.0 83.5 A 34 34 0 0 0 87.3 31.3 Z"
-                          fill="#64748b" fill-opacity="0.65" stroke="#cbd5e1" stroke-width="1.3" stroke-linejoin="round" />
-                    <line x1="62" y1="54" x2="105.1" y2="15.2" stroke="#7dd3fc" stroke-width="1.2" stroke-dasharray="2 2" />
-                    <text x="62" y="114" fill="#7dd3fc" font-size="9" font-family="sans-serif" text-anchor="middle">遮蔽無し：ブレーキ（強）</text>
+                    <circle cx="62" cy="54" fill="#0f172a" r="46" stroke="#334155" stroke-width="1.5"></circle>
+                    <circle cx="62" cy="54" fill="#1e293b" r="10" stroke="#64748b" stroke-width="1.5"></circle>
+                    <circle cx="34" cy="24" fill="#38bdf8" r="6" stroke="#e0f2fe" stroke-width="1.4"></circle>
+                    <circle cx="48" cy="15" fill="#38bdf8" r="6" stroke="#e0f2fe" stroke-width="1.4"></circle>
+                    <circle cx="62" cy="12" fill="#38bdf8" r="6" stroke="#e0f2fe" stroke-width="1.4"></circle>
+                    <circle cx="76" cy="15" fill="#38bdf8" r="6" stroke="#e0f2fe" stroke-width="1.4"></circle>
+                    <circle cx="90" cy="24" fill="#38bdf8" r="6" stroke="#e0f2fe" stroke-width="1.4"></circle>
+                    <path d="M 99.2 20.6 A 50 50 0 0 1 86.9 97.3 L 79.0 83.5 A 34 34 0 0 0 87.3 31.3 Z" fill="#64748b" fill-opacity="0.65" stroke="#cbd5e1" stroke-linejoin="round" stroke-width="1.3"></path>
+                    <line stroke="#7dd3fc" stroke-dasharray="2 2" stroke-width="1.2" x1="62" x2="105.1" y1="54" y2="15.2"></line>
+                    <text fill="#7dd3fc" font-family="sans-serif" font-size="9" text-anchor="middle" x="62" y="114">遮蔽なし：制動が強い例</text>
                   </g>
                 </svg>
-                <p class="text-[11px] text-slate-400 text-center">マグネット露出の面積によって、ブレーキの強弱が変化</p>
+                <p class="text-[11px] text-slate-400 text-center">遮蔽・露出領域による磁界調整の概念例（制動力との比例関係は未保証）</p>
               </div>
             </div>
           </div>
         </div>
-    
+
         <!-- 5. 磁石の形状（丸型 vs 角型）による特性の違い -->
         <div class="space-y-3.5">
           <h3 class="text-base font-bold text-pink-400 flex items-center gap-2.5">
             <span class="w-6 h-6 rounded-lg bg-pink-500/20 border border-pink-500/40 font-mono text-xs flex items-center justify-center shrink-0">5</span>
             <span>磁石の形状（丸型 vs 角型）による特性の違い</span>
           </h3>
-          <p class="text-sm text-slate-400 leading-relaxed">例として、同じ材質・グレード・厚み（2mm）で<strong class="text-slate-200">「直径5mmの円柱（丸型）」</strong>と<strong class="text-slate-200">「5mm四方の正方形（角型）」</strong>を比較した場合、体積・エッジ形状・作用幅によって以下の違いが生まれます。</p>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            例として、同じ材質・グレード・厚み（2mm）で<strong class="text-slate-200">「直径5mmの円柱（丸型）」</strong>と<strong class="text-slate-200">「5mm四方の正方形（角型）」</strong>を比較した場合、体積・エッジ形状・作用幅によって以下の違いが生まれます（特に連続配置時は、同極密着か交互極 N-S 密着かで結果が大きく異なります）。
+          </p>
 
           <!-- スマホ用カードレイアウト (md未満) -->
           <div class="grid grid-cols-1 gap-3 md:hidden">
@@ -1548,7 +1599,7 @@
                 </div>
                 <div class="pt-1.5 border-t border-slate-800/60">
                   <span class="text-[11px] font-mono text-amber-400/90 block">5mm四方 × 厚さ2mm（角型）</span>
-                  <span class="text-slate-200"><strong class="text-amber-300">強い</strong>（体積増＋エッジ効果で大幅にアップ）</span>
+                  <span class="text-slate-200"><strong class="text-amber-300">強い</strong>（体積増＋エッジ効果でアップ。特に交互極 N-S 配置で最大）</span>
                 </div>
               </div>
             </div>
@@ -1564,7 +1615,7 @@
                 </div>
                 <div class="pt-1.5 border-t border-slate-800/60">
                   <span class="text-[11px] font-mono text-amber-400/90 block">5mm四方 × 厚さ2mm（角型）</span>
-                  <span class="text-slate-200"><strong class="text-amber-300">シャープ・鋭い</strong>（直線エッジで一気に進入・離脱）</span>
+                  <span class="text-slate-200"><strong class="text-amber-300">シャープ・鋭い</strong>（エッジが半径線と平行な場合に一気に進入・離脱）</span>
                 </div>
               </div>
             </div>
@@ -1580,7 +1631,7 @@
                 </div>
                 <div class="pt-1.5 border-t border-slate-800/60">
                   <span class="text-[11px] font-mono text-amber-400/90 block">5mm四方 × 厚さ2mm（角型）</span>
-                  <span class="text-slate-200">辺同士が密着し、<strong class="text-amber-300">巨大な1つの磁束の塊</strong>になる</span>
+                  <span class="text-slate-200">辺同士が密着。<strong class="text-amber-300">同極密着は内部のdB/dtが減少し効率低下、交互極（N-S）密着は境界の勾配が急峻になり最大効力</strong></span>
                 </div>
               </div>
             </div>
@@ -1637,17 +1688,17 @@
                 <tr class="hover:bg-slate-850/60">
                   <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">全体的なブレーキ力</td>
                   <td class="py-3.5 px-4 text-slate-300">標準（扱いやすい強さ）</td>
-                  <td class="py-3.5 px-4 text-slate-200"><strong class="text-amber-300">強い</strong>（体積増＋エッジ効果で大幅にアップ）</td>
+                  <td class="py-3.5 px-4 text-slate-200"><strong class="text-amber-300">強い</strong>（体積増＋エッジ効果でアップ。特に交互極 N-S 配置で最大）</td>
                 </tr>
                 <tr class="hover:bg-slate-850/60">
                   <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">効きの立ち上がり</td>
                   <td class="py-3.5 px-4 text-slate-300"><strong class="text-cyan-300">滑らか・マイルド</strong>（円弧で徐々に進入・離脱）</td>
-                  <td class="py-3.5 px-4 text-slate-200"><strong class="text-amber-300">シャープ・鋭い</strong>（直線エッジで一気に進入・離脱）</td>
+                  <td class="py-3.5 px-4 text-slate-200"><strong class="text-amber-300">シャープ・鋭い</strong>（エッジが半径線と平行な場合に一気に進入・離脱）</td>
                 </tr>
                 <tr class="hover:bg-slate-850/60">
                   <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">連続配置したときのつながり</td>
                   <td class="py-3.5 px-4 text-slate-300">隣との間に隙間（くびれ）が残り、個々の脈動がある</td>
-                  <td class="py-3.5 px-4 text-slate-200">辺同士が密着し、<strong class="text-amber-300">巨大な1つの磁束の塊</strong>になる</td>
+                  <td class="py-3.5 px-4 text-slate-200">辺同士が密着。<strong class="text-amber-300">同極密着は内部のdB/dtが減少し効率低下、交互極（N-S）密着は境界の勾配が急峻になり最大効力</strong></td>
                 </tr>
                 <tr class="hover:bg-slate-850/60">
                   <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">作用幅（有効トラック幅）</td>
@@ -1673,11 +1724,11 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3 text-sm">
             <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5 space-y-1">
               <div class="font-bold text-amber-300">1. 磁石の配置・極性・形状</div>
-              <p class="text-slate-300 leading-relaxed text-xs sm:text-sm">塊でピークを作るか、均等で滑らかにするか（丸型でマイルドにするか、角型でシャープに強めるか）</p>
+              <p class="text-slate-300 leading-relaxed text-xs sm:text-sm">塊でピークを作るか、均等で滑らかにするか（交互極か同極か、丸型か角型かで磁束勾配が決定）</p>
             </div>
             <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5 space-y-1">
               <div class="font-bold text-emerald-300">2. 作用する半径位置</div>
-              <p class="text-slate-300 leading-relaxed text-xs sm:text-sm">回転中心からの距離による周速とトルク効率</p>
+              <p class="text-slate-300 leading-relaxed text-xs sm:text-sm">周速と腕の長さ（r²）によるトルク効率と、慣性モーメント（I ∝ r²）のトレードオフ</p>
             </div>
             <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5 space-y-1">
               <div class="font-bold text-cyan-300">3. 可動機構の有無と設定</div>
@@ -1687,6 +1738,7 @@
         </div>
       </div>
     </section>
+
 
 
     <!-- =================================================================== -->
@@ -1978,17 +2030,17 @@
       { d: 3, D: 7, B: 2, jis: '683', nskOpen: '683', nskZZ: '683ZZ', nmbOpen: 'L-730', nmbZZ: 'DDL-730ZZ', ntnOpen: '683', ntnZZ: '683ZZ', note: '開放型薄肉・ウォーム軸' },
       { d: 3, D: 7, B: 3, jis: '683ZZ', nskOpen: '683', nskZZ: '683ZZ', nmbOpen: 'L-730', nmbZZ: 'DDL-730ZZ', ntnOpen: '683', ntnZZ: '683ZZ', note: 'ウォームシャフト・サイドカバー(3×7×3)' },
       { d: 3, D: 8, B: 3, jis: '693', nskOpen: '693', nskZZ: '693ZZ', nmbOpen: 'L-830', nmbZZ: 'DDL-830ZZ', ntnOpen: '693', ntnZZ: '693ZZ', note: 'BFSスプール・サイドカバー(開放幅)' },
-      { d: 3, D: 8, B: 4, jis: '693ZZ', nskOpen: '693', nskZZ: '693ZZ', nmbOpen: 'L-830', nmbZZ: 'DDL-830ZZ', ntnOpen: '693', ntnZZ: '693ZZ', note: 'BFS機スプール・サイドカバー定番(3×8×4)' },
+      { d: 3, D: 8, B: 4, jis: '693ZZ', nskOpen: '693', nskZZ: '693ZZ', nmbOpen: 'L-830', nmbZZ: 'DDL-830ZZ', ntnOpen: '693', ntnZZ: '693ZZ', note: 'BFS機スプール・サイドカップ定番(3×8×4)' },
       { d: 3, D: 9, B: 3, jis: 'MR93', nskOpen: 'MR93', nskZZ: 'MR93ZZ', nmbOpen: 'L-930', nmbZZ: 'DDL-930ZZ', ntnOpen: 'MR93', ntnZZ: 'MR93ZZ', note: '特殊スプール軸' },
       { d: 3, D: 9, B: 4, jis: 'MR93ZZ', nskOpen: 'MR93', nskZZ: 'MR93ZZ', nmbOpen: 'L-930', nmbZZ: 'DDL-930ZZ', ntnOpen: 'MR93', ntnZZ: 'MR93ZZ', note: '小型スプール・ローラー' },
-      { d: 3, D: 10, B: 4, jis: '623', nskOpen: '623', nskZZ: '623ZZ', nmbOpen: 'R-1030', nmbZZ: 'DDR-1030ZZ', ntnOpen: '623', ntnZZ: '623ZZ', note: 'ベイトリール スプール/サイドカバー定番(3×10×4)' },
+      { d: 3, D: 10, B: 4, jis: '623', nskOpen: '623', nskZZ: '623ZZ', nmbOpen: 'R-1030', nmbZZ: 'DDR-1030ZZ', ntnOpen: '623', ntnZZ: '623ZZ', note: 'ベイトリール スプール/サイドカップ定番(3×10×4)' },
       { d: 4, D: 7, B: 2, jis: 'MR74', nskOpen: 'MR74', nskZZ: 'MR74ZZ', nmbOpen: 'L-740', nmbZZ: 'DDL-740ZZ', ntnOpen: 'MR74', ntnZZ: 'MR74ZZ', note: 'ハンドルノブ・ウォームシャフト(開放幅)' },
       { d: 4, D: 7, B: 2.5, jis: 'MR74ZZ', nskOpen: 'MR74', nskZZ: 'MR74ZZ', nmbOpen: 'L-740', nmbZZ: 'DDL-740ZZ', ntnOpen: 'MR74', ntnZZ: 'MR74ZZ', note: 'ハンドルノブ・ウォームシャフト超定番(4×7×2.5)' },
       { d: 4, D: 8, B: 2, jis: 'MR84', nskOpen: 'MR84', nskZZ: 'MR84ZZ', nmbOpen: 'L-840', nmbZZ: 'DDL-840ZZ', ntnOpen: 'MR84', ntnZZ: 'MR84ZZ', note: 'ウォームシャフト・薄型機構' },
       { d: 4, D: 8, B: 3, jis: 'MR84ZZ', nskOpen: 'MR84', nskZZ: 'MR84ZZ', nmbOpen: 'L-840', nmbZZ: 'DDL-840ZZ', ntnOpen: 'MR84', ntnZZ: 'MR84ZZ', note: 'ウォームシャフト・ラインローラー(4×8×3)' },
       { d: 4, D: 9, B: 2.5, jis: '684', nskOpen: '684', nskZZ: '684ZZ', nmbOpen: 'L-940', nmbZZ: 'DDL-940ZZ', ntnOpen: '684', ntnZZ: '684ZZ', note: '開放幅・ラインローラー等' },
       { d: 4, D: 9, B: 4, jis: '684ZZ', nskOpen: '684', nskZZ: '684ZZ', nmbOpen: 'L-940', nmbZZ: 'DDL-940ZZ', ntnOpen: '684', ntnZZ: '684ZZ', note: 'ラインローラー・ハンドルノブ基部' },
-      { d: 4, D: 10, B: 4, jis: 'MR104ZZ', nskOpen: 'MR104', nskZZ: 'MR104ZZ', nmbOpen: 'L-1040', nmbZZ: 'DDL-1040ZZ', ntnOpen: 'MR104', ntnZZ: 'MR104ZZ', note: 'スプール軸・サイドカバー' },
+      { d: 4, D: 10, B: 4, jis: 'MR104ZZ', nskOpen: 'MR104', nskZZ: 'MR104ZZ', nmbOpen: 'L-1040', nmbZZ: 'DDL-1040ZZ', ntnOpen: 'MR104', ntnZZ: 'MR104ZZ', note: 'スプール軸・サイドカップ' },
       { d: 4, D: 11, B: 4, jis: '694ZZ', nskOpen: '694', nskZZ: '694ZZ', nmbOpen: 'L-1140', nmbZZ: 'DDL-1140ZZ', ntnOpen: '694', ntnZZ: '694ZZ', note: '中型リールスプール・ギア軸' },
       { d: 5, D: 8, B: 2, jis: 'MR85', nskOpen: 'MR85', nskZZ: 'MR85ZZ', nmbOpen: 'L-850', nmbZZ: 'DDL-850ZZ', ntnOpen: 'MR85', ntnZZ: 'MR85ZZ', note: 'ウォームシャフト・メインシャフト下' },
       { d: 5, D: 8, B: 2.5, jis: 'MR85ZZ', nskOpen: 'MR85', nskZZ: 'MR85ZZ', nmbOpen: 'L-850', nmbZZ: 'DDL-850ZZ', ntnOpen: 'MR85', ntnZZ: 'MR85ZZ', note: 'ウォームシャフト・ハンドル軸定番(5×8×2.5)' },
@@ -2951,35 +3003,35 @@ function renderBearingSlotCard(slot, bb, spec, accent = 'cyan') {
           </div>
         </div>`;
 
-      const cardsHtml = SPIN_BEARING_SLOTS.map(slot => {
-        const bb = reel.bearings ? reel.bearings[slot.key] : null;
+      const spinPositionLabels = {
+        spoolSupport:'スプール支持部',spoolDrag:'スプール内部（ドラグ機構）',
+        pinionFront:'ピニオン前側',pinionRear:'ピニオン後側',
+        driveGearLeft:'ドライブギア左側',driveGearRight:'ドライブギア右側',
+        lineRoller:'ラインローラー',handleKnob:'ハンドルノブ',
+        handleShaft:'ハンドル軸',mainShaftSupport:'メインシャフト支持部',
+        wormShaftFront:'ウォームシャフト前側',wormShaftRear:'ウォームシャフト後側',
+        wormDriveGear:'ウォームシャフト駆動ギア',oscillationIntermediateGear:'オシレーション中間ギア',
+        oscillationGuideSupport:'オシレーションガイド支持部',oscillationCamShaft:'オシレーションカム軸',
+        oscillationCamGear:'オシレーションカムギア',oscillationDriveGear:'オシレーション駆動ギア',
+        oscillationSliderSupport:'オシレーションスライダー支持部'
+      };
+      const spinRecords = Array.isArray(reel.bearingRecords) ? reel.bearingRecords :
+        Object.entries(reel.bearings || {}).map(([position,b])=>({position,...b}));
+      const cardsHtml = spinRecords.length ? spinRecords.map((bb,index) => {
         const hasDim = bb && (bb.outer || bb.inner || bb.width);
         const spec = hasDim ? findBearingSpec(bb) : null;
-
+        const title = spinPositionLabels[bb.position] || bb.position || 'ベアリング位置';
+        const bearingTypeLabel = ({ballBearing:'ボールベアリング',bushing:'ブッシュ',collar:'カラー',resinBearing:'樹脂軸受け',other:'その他'})[bb.bearingType] || 'ボールベアリング';
         return `<div class="bg-slate-950/80 border ${hasDim ? 'border-slate-700/90 hover:border-cyan-500/50' : 'border-slate-800/60 opacity-75'} rounded-xl p-3 sm:p-3.5 flex flex-col justify-between gap-3">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="text-[11px] font-mono text-slate-400">${escapeHtml(slot.label)}</span>
-              <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-[10px] text-cyan-400">図番 ${slot.code}</span>
-            </div>
-            <div class="text-xs font-semibold text-slate-200 mb-2.5">${escapeHtml(slot.jp)}</div>
-            ${hasDim ? `
-              <div class="bg-slate-900/90 border border-slate-800 rounded-lg px-3 py-2 mb-2.5 flex items-center justify-between">
-                <span class="text-[11px] text-slate-400">内×外×幅</span>
-                <span class="font-mono text-sm font-bold text-white tabular-nums">${escapeHtml(formatBBDim(bb))}</span>
-              </div>
-              ${spec ? `
-                <div class="space-y-1 text-xs">
-                  <div class="flex justify-between"><span class="text-slate-400">JIS</span><span class="font-mono font-bold text-cyan-300">${escapeHtml(spec.jis)}</span></div>
-                  <div class="flex justify-between"><span class="text-slate-400">NSK</span><span class="font-mono text-slate-200">${escapeHtml(spec.nskOpen)} / ${escapeHtml(spec.nskZZ)}</span></div>
-                  <div class="flex justify-between"><span class="text-slate-400">Minebea</span><span class="font-mono text-cyan-300">${escapeHtml(spec.nmbOpen)} / ${escapeHtml(spec.nmbZZ)}</span></div>
-                  <div class="flex justify-between"><span class="text-slate-400">NTN</span><span class="font-mono text-slate-200">${escapeHtml(spec.ntnOpen)} / ${escapeHtml(spec.ntnZZ)}</span></div>
-                </div>
-              ` : ''}
-            ` : `<div class="py-4 text-center text-xs font-mono text-slate-500 border border-dashed border-slate-800/80 rounded-lg">寸法データ未登録</div>`}
+            <div class="text-xs font-semibold text-slate-200 mb-1">${escapeHtml(title)}</div>
+            <div class="text-[10px] text-slate-500 mb-2">${escapeHtml(bearingTypeLabel)} / 個体 ${escapeHtml(bb.instanceNo || 1)}</div>
+            ${hasDim ? `<div class="bg-slate-900/90 border border-slate-800 rounded-lg px-3 py-2 mb-2.5 flex items-center justify-between"><span class="text-[11px] text-slate-400">内×外×幅</span><span class="font-mono text-sm font-bold text-white tabular-nums">${escapeHtml(formatBBDim(bb))}</span></div>
+              ${spec ? `<div class="space-y-1 text-xs"><div class="flex justify-between"><span class="text-slate-400">JIS</span><span class="font-mono font-bold text-cyan-300">${escapeHtml(spec.jis)}</span></div><div class="flex justify-between"><span class="text-slate-400">NSK</span><span class="font-mono text-slate-200">${escapeHtml(spec.nskOpen)} / ${escapeHtml(spec.nskZZ)}</span></div><div class="flex justify-between"><span class="text-slate-400">Minebea</span><span class="font-mono text-cyan-300">${escapeHtml(spec.nmbOpen)} / ${escapeHtml(spec.nmbZZ)}</span></div><div class="flex justify-between"><span class="text-slate-400">NTN</span><span class="font-mono text-slate-200">${escapeHtml(spec.ntnOpen)} / ${escapeHtml(spec.ntnZZ)}</span></div></div>` : ''}`
+              : `<div class="py-4 text-center text-xs font-mono text-slate-500 border border-dashed border-slate-800/80 rounded-lg">寸法データ未登録</div>`}
           </div>
         </div>`;
-      }).join('');
+      }).join('') : '<div class="col-span-full text-center text-xs text-slate-500 py-4">ベアリング情報は未登録です。</div>';
 
       container.innerHTML = `
         <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-3.5 sm:p-6 shadow-xl space-y-4 sm:space-y-5">
@@ -3237,25 +3289,6 @@ function initTabScrollControls() {
     const ro = new ResizeObserver(updateControls);
     ro.observe(nav);
   }
-
-  // 候補機種（ベイト・スピニング）上でホイールを回すと横スクロール
-  ['bait-quick-pills', 'spin-quick-pills'].forEach(id => {
-    const container = document.getElementById(id)?.parentElement;
-    if (!container) return;
-
-    container.addEventListener('wheel', (event) => {
-      // 横スクロールできる幅がある場合のみ処理する
-      if (container.scrollWidth <= container.clientWidth) return;
-
-      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY)
-        ? event.deltaX
-        : event.deltaY;
-      if (delta === 0) return;
-
-      event.preventDefault();
-      container.scrollLeft += delta;
-    }, { passive: false });
-  });
 
   setTimeout(updateControls, 60);
 }
@@ -3813,7 +3846,7 @@ function initEventListeners() {
           <div id="cdm-submit-basic-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </div>
         <div id="cdm-submit-stage-2" class="hidden space-y-3">
-          <div class="text-xs text-slate-400 leading-relaxed">分かる箇所だけ入力してください。寸法はすべて <b class="text-slate-200">内径 → 外径 → 幅（mm）</b> の順です。カラー付き表記（例：10(7)）も入力できます。</div>
+          <div class="text-xs text-slate-400 leading-relaxed">分かる箇所だけ入力してください。寸法はすべて <b class="text-slate-200">内径 → 外径 → 幅（mm）</b> の順です。寸法は数値のみ入力できます。</div>
           <div id="cdm-submit-bearing-fields" class="space-y-3"></div>
         </div>
         <div id="cdm-submit-stage-3" class="hidden space-y-4">
@@ -3846,6 +3879,7 @@ function initEventListeners() {
     'use strict';
     const SITE_KEY = '0x4AAAAAAG3DZfx_2pVZfFL0';
     const API_URL = 'https://cdm-reel-api.necomaniafactory.workers.dev/api/submit';
+    const API_BASE = 'https://cdm-reel-api.necomaniafactory.workers.dev';
     const locations = {
       bait: [
         ['spool','スプール軸受（ハンドル側）'],['sideCover','スプール軸受（パーミング側）'],
@@ -3878,6 +3912,9 @@ function initEventListeners() {
     let type='bait', stage=1, turnstileWidget=null, turnstileToken='', submitting=false;
     let windingLengthAutoValue='', windingLengthManuallyEdited=false;
     let correctionBaseline=null;
+    let mechanismConfig=null;
+    let activeLocations=[];
+    let bearingDraftCache={};
     const modal=$('cdm-reel-submit-modal');
     const escapeHtml = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     function inputField([key,label,kind='text',opts]) {
@@ -3891,7 +3928,8 @@ function initEventListeners() {
     function renderBasic() {
       const common=[['brand','メーカー／ブランド','text','required'],['model','モデル名','text','required']];
       const fields=type==='bait' ? common.concat(baitFields) : common.concat(spinningFields);
-      $('cdm-submit-basic-fields').innerHTML=fields.map(inputField).join('');
+      $('cdm-submit-basic-fields').innerHTML=fields.map(inputField).join('')+(type==='spinning'?`<label class=\"block text-xs text-slate-400\">内部機構方式 <span class=\"text-rose-400\">必須</span><select id=\"cdm-field-mechanismId\" class=\"mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white\"><option value=\"\">方式を選択してください</option>${(mechanismConfig?.mechanisms||[]).map(m=>`<option value=\"${escapeHtml(m.mechanism_id)}\">${escapeHtml(m.name_en)}${m.name_ja?' / '+escapeHtml(m.name_ja):''}</option>`).join('')}</select></label>`:'');
+      if(type==='spinning'){const mechanism=$('cdm-field-mechanismId');if(mechanism){mechanism.disabled=false;mechanism.addEventListener('change',()=>renderBearings());}}
       bindWindingLengthAutoCalculation();
       $('cdm-submit-title').textContent=type==='bait'?'ベイトリールのデータ投稿':'スピニングリールのデータ投稿';
       $('cdm-submit-kicker').textContent=type==='bait'?'BAITCASTING REEL':'SPINNING REEL';
@@ -3924,169 +3962,127 @@ function initEventListeners() {
         if(winding.value.trim()!==windingLengthAutoValue)windingLengthManuallyEdited=true;
       });
     }
-function renderBearings() {
-  $('cdm-submit-bearing-fields').innerHTML=locations[type].map(([key,label],i)=>{
-    const collarAllowed = isCollarAllowed(key);
-    return `
-    <section class="rounded-xl border border-slate-800 bg-slate-900/60 p-3 space-y-2">
-      <div class="flex items-center justify-between gap-2">
-        <div class="text-xs font-semibold text-slate-200">${i+1}. ${escapeHtml(label)}</div>
-        <span class="text-[10px] text-slate-500">任意</span>
-      </div>
-
-      <div class="grid grid-cols-3 gap-2">
-        ${[['inner','内径'],['outer','外径'],['width','幅']].map(([part,jp])=>`
-          <label class="text-[10px] text-slate-400">
-            ${jp} (mm)
-            <input id="cdm-bearing-${key}-${part}" type="text" inputmode="decimal" maxlength="24" placeholder="mm"
-              class="mt-1 w-full min-w-0 rounded-lg border border-slate-700 bg-slate-950 px-2 py-2 text-sm text-white">
-          </label>
-        `).join('')}
-      </div>
-
-      ${collarAllowed ? `
-        <label class="flex items-center gap-2 pt-2 text-xs text-cyan-300">
-          <input
-            id="cdm-bearing-${key}-collar-present"
-            type="checkbox"
-            onchange="document.getElementById('cdm-bearing-${key}-collar-fields').classList.toggle('hidden',!this.checked)"
-            class="rounded border-slate-600 bg-slate-950"
-          >
-          カラーあり
-        </label>
-
-        <div id="cdm-bearing-${key}-collar-fields" class="hidden grid grid-cols-3 gap-2 border-t border-slate-700 pt-2">
-          ${[['collarInner','内径'],['collarOuter','外径'],['collarWidth','幅']].map(([part,jp])=>`
-            <label class="text-[10px] text-cyan-300">
-              カラー${jp} (mm)
-              <input id="cdm-bearing-${key}-${part}" type="text" inputmode="decimal" maxlength="24" placeholder="mm"
-                class="mt-1 w-full min-w-0 rounded-lg border border-cyan-800 bg-slate-950 px-2 py-2 text-sm text-white">
-            </label>
-          `).join('')}
-        </div>
-      ` : ''}
-    </section>
-  `;
+function readBearingDraft(){
+  const draft={};
+  $('cdm-submit-bearing-fields').querySelectorAll('[data-bearing-group]').forEach(group=>{
+    draft[group.dataset.position]=[...group.querySelectorAll('[data-bearing-record]')].map(card=>({
+      bearingType:card.querySelector('[data-part="bearingType"]')?.value||'ballBearing',
+      instanceNo:card.querySelector('[data-part="instanceNo"]')?.value||'1',
+      inner:card.querySelector('[data-part="inner"]')?.value.trim()||'',
+      outer:card.querySelector('[data-part="outer"]')?.value.trim()||'',
+      width:card.querySelector('[data-part="width"]')?.value.trim()||'',
+      collarPresent:card.querySelector('[data-part="collarPresent"]')?.checked||false,
+      collarInner:card.querySelector('[data-part="collarInner"]')?.value.trim()||'',
+      collarOuter:card.querySelector('[data-part="collarOuter"]')?.value.trim()||'',
+      collarWidth:card.querySelector('[data-part="collarWidth"]')?.value.trim()||''
+    }));
+  });
+  return draft;
+}
+function bearingInputMarkup(position,b={}){
+  const collarAllowed=isCollarAllowed(position);
+  const types=[['ballBearing','ボールベアリング'],['bushing','ブッシュ'],['collar','カラー'],['resinBearing','樹脂軸受け'],['other','その他']];
+  return `<div class="rounded-lg border border-slate-700 bg-slate-950/70 p-2 space-y-2" data-bearing-record>
+    <div class="grid grid-cols-2 gap-2">
+      <label class="text-[10px] text-slate-400">軸受け種類<select data-part="bearingType" class="mt-1 w-full rounded border border-slate-700 bg-slate-900 px-2 py-2 text-xs text-white">${types.map(([v,l])=>`<option value="${v}" ${((b.bearingType||'ballBearing')===v)?'selected':''}>${l}</option>`).join('')}</select></label>
+      <label class="text-[10px] text-slate-400">個体番号<input data-part="instanceNo" type="number" min="1" step="1" value="${escapeHtml(b.instanceNo??1)}" class="mt-1 w-full rounded border border-slate-700 bg-slate-900 px-2 py-2 text-xs text-white"></label>
+    </div>
+    <div class="grid grid-cols-3 gap-2">${[['inner','内径'],['outer','外径'],['width','幅']].map(([k,l])=>`<label class="text-[10px] text-slate-400">${l} (mm)<input data-part="${k}" type="text" inputmode="decimal" value="${escapeHtml(b[k]??'')}" class="mt-1 w-full min-w-0 rounded border border-slate-700 bg-slate-900 px-2 py-2 text-sm text-white"></label>`).join('')}</div>
+    ${collarAllowed?`<div data-collar-option class="${(b.bearingType||'ballBearing')==='ballBearing'?'':'hidden'}"><label class="flex items-center gap-2 text-xs text-cyan-300"><input data-part="collarPresent" type="checkbox" ${b.collarPresent&&(b.bearingType||'ballBearing')==='ballBearing'?'checked':''}> カラーあり</label><div data-collar-fields class="${b.collarPresent&&(b.bearingType||'ballBearing')==='ballBearing'?'':'hidden'} grid grid-cols-3 gap-2">${[['collarInner','カラー内径'],['collarOuter','カラー外径'],['collarWidth','カラー幅']].map(([k,l])=>`<label class="text-[10px] text-cyan-300">${l}<input data-part="${k}" type="text" inputmode="decimal" value="${escapeHtml(b[k]??(k==='collarInner'?b.outer??'':''))}" class="mt-1 w-full min-w-0 rounded border border-cyan-800 bg-slate-900 px-2 py-2 text-sm text-white"></label>`).join('')}</div></div>`:''}
+    <button type="button" data-remove-bearing class="text-[10px] text-rose-300">この軸受けを削除</button>
+  </div>`;
+}
+function renderBearings(preserve=true) {
+  if(preserve){
+    const current=readBearingDraft();
+    for(const [position,records] of Object.entries(current))bearingDraftCache[position]=records;
+  }
+  const draft=bearingDraftCache;
+  const selected=type==='spinning'?$('cdm-field-mechanismId')?.value:'';
+  activeLocations=type==='bait'?locations.bait:(mechanismConfig?.positionsByMechanism?.[selected]||[]).map(x=>[x.position,x.label]);
+  $('cdm-submit-bearing-fields').innerHTML=(type==='spinning'&&!selected?'<p class="text-xs text-amber-300">先に内部機構方式を選択してください。</p>':'')+activeLocations.map(([key,label],i)=>{
+    const entries=draft[key]?.length?draft[key]:[{}];
+    return `<section class="rounded-xl border border-slate-800 bg-slate-900/60 p-3 space-y-2" data-bearing-group data-position="${key}">
+      <div class="flex items-center justify-between gap-2"><div class="text-xs font-semibold text-slate-200">${i+1}. ${escapeHtml(label)}</div><span class="text-[10px] text-slate-500">任意・複数登録可</span></div>
+      <div data-bearing-records class="space-y-2">${entries.map(b=>bearingInputMarkup(key,b)).join('')}</div>
+      <button type="button" data-add-bearing class="rounded-lg border border-cyan-800 px-3 py-2 text-[11px] text-cyan-300">＋ 同じ位置に軸受けを追加</button>
+    </section>`;
   }).join('');
+  $('cdm-submit-bearing-fields').querySelectorAll('[data-bearing-group]').forEach(group=>{
+    group.addEventListener('click',e=>{
+      if(e.target.closest('[data-add-bearing]')){const cards=[...group.querySelectorAll('[data-bearing-record]')].filter(card=>(card.querySelector('[data-part="bearingType"]')?.value||'ballBearing')==='ballBearing');const nextNo=Math.max(0,...cards.map(card=>Number(card.querySelector('[data-part="instanceNo"]')?.value)||0))+1;group.querySelector('[data-bearing-records]').insertAdjacentHTML('beforeend',bearingInputMarkup(group.dataset.position,{instanceNo:nextNo}));}
+      if(e.target.closest('[data-remove-bearing]')){
+        const cards=group.querySelectorAll('[data-bearing-record]');
+        if(cards.length<=1){const card=cards[0];card.querySelectorAll('input').forEach(el=>{if(el.type==='checkbox')el.checked=false;else el.value='';});card.querySelector('[data-part="instanceNo"]').value='1';card.querySelector('[data-part="bearingType"]').value='ballBearing';}
+        else e.target.closest('[data-bearing-record]').remove();
+      }
+    });
+    group.addEventListener('change',e=>{
+      const card=e.target.closest('[data-bearing-record]');
+      if(e.target.matches('[data-part="collarPresent"]'))card.querySelector('[data-collar-fields]')?.classList.toggle('hidden',!e.target.checked);
+      if(e.target.matches('[data-part="bearingType"]')){
+        const option=card.querySelector('[data-collar-option]');
+        if(option){option.classList.toggle('hidden',e.target.value!=='ballBearing');if(e.target.value!=='ballBearing'){const check=option.querySelector('[data-part="collarPresent"]');if(check)check.checked=false;option.querySelector('[data-collar-fields]')?.classList.add('hidden');}}
+      }
+    });
+    group.addEventListener('input',e=>{
+      if(e.target.matches('[data-part="outer"]')){const ci=e.target.closest('[data-bearing-record]').querySelector('[data-part="collarInner"]');if(ci&&ci.dataset.manual!=='1')ci.value=e.target.value;}
+      if(e.target.matches('[data-part="collarInner"]'))e.target.dataset.manual='1';
+    });
+  });
 }
     function value(key){const el=$('cdm-field-'+key);return el?el.value.trim():'';}
     function validateBasic(){
       if(!value('brand')||!value('model')){alert('メーカー／ブランドとモデル名を入力してください。');return false;}
       if(type==='spinning'&&!value('spoolSize')){alert('スプールサイズを入力してください。');return false;}
+      if(type==='spinning'&&!value('mechanismId')){alert('内部機構方式を選択してください。');return false;}
       return true;
     }
     function validateBearings(){
-  const numeric=/^\d+(?:\.\d+)?$/;
-  const outerPattern=/^\d+(?:\.\d+)?(?:\(\d+(?:\.\d+)?\))?$/;
-
-  for(const [position,label] of locations[type]){
-    const inner=$(`cdm-bearing-${position}-inner`).value.trim();
-    const outer=$(`cdm-bearing-${position}-outer`).value.trim();
-    const width=$(`cdm-bearing-${position}-width`).value.trim();
-
-    const collarAllowed=isCollarAllowed(position);
-    const collarPresent=collarAllowed&&$(`cdm-bearing-${position}-collar-present`).checked;
-    const collarInner=collarAllowed?$(`cdm-bearing-${position}-collarInner`).value.trim():'';
-    const collarOuter=collarAllowed?$(`cdm-bearing-${position}-collarOuter`).value.trim():'';
-    const collarWidth=collarAllowed?$(`cdm-bearing-${position}-collarWidth`).value.trim():'';
-
-    if(!inner&&!outer&&!width){
-      if(collarPresent){
-        alert(`${label}：カラーを登録するにはベアリング寸法も入力してください。`);
-        return false;
+      const numeric=/^\d+(?:\.\d+)?$/;
+      const outerPattern=/^\d+(?:\.\d+)?$/;
+      for(const group of $('cdm-submit-bearing-fields').querySelectorAll('[data-bearing-group]')){
+        const label=group.querySelector('.text-xs.font-semibold')?.textContent||group.dataset.position;
+        const identities=new Set();
+        for(const card of group.querySelectorAll('[data-bearing-record]')){
+          const part=k=>card.querySelector(`[data-part="${k}"]`);
+          const bearingType=part('bearingType').value, instanceNo=part('instanceNo').value.trim();
+          const inner=part('inner').value.trim(),outer=part('outer').value.trim(),width=part('width').value.trim();
+          const collarPresent=!!part('collarPresent')?.checked;
+          if(collarPresent&&bearingType!=='ballBearing'){alert(`${label}：カラーを設定できるのはボールベアリングのみです。`);return false;}
+          if(!/^\d+$/.test(instanceNo)||Number(instanceNo)<1){alert(`${label}：個体番号は1以上の整数にしてください。`);return false;}
+          const identity=bearingType+'|'+instanceNo;
+          if(identities.has(identity)){alert(`${label}：同じ種類・個体番号が重複しています。`);return false;} identities.add(identity);
+          if(!inner&&!outer&&!width){if(collarPresent){alert(`${label}：カラーを登録するにはベアリング寸法も入力してください。`);return false;}continue;}
+          if(!inner||!outer||!width||!numeric.test(inner)||!outerPattern.test(outer)||!numeric.test(width)){alert(`${label}：ベアリングの内径・外径・幅を正しく入力してください。寸法は数値のみ入力できます。`);return false;}
+          const vals=[inner,outer,width].flatMap(v=>[...v.matchAll(/\d+(?:\.\d+)?/g)].map(m=>Number(m[0])));
+          if(vals.some(n=>!Number.isFinite(n)||n<=0)){alert(`${label}：ベアリング寸法は0より大きい数値を入力してください。`);return false;}
+          if(collarPresent){
+            const ci=part('collarInner').value.trim(),co=part('collarOuter').value.trim(),cw=part('collarWidth').value.trim();
+            if(!numeric.test(ci)||!numeric.test(co)||!numeric.test(cw)||[ci,co,cw].some(v=>Number(v)<=0)){alert(`${label}：カラーの内径・外径・幅を正しく入力してください。`);return false;}
+            if(!numeric.test(outer)||Math.abs(Number(ci)-Number(outer))>0.001){alert(`${label}：カラー内径はベアリング外径と一致させてください（外径は単独の数値）。`);return false;}
+          }
+        }
       }
-      continue;
+      return true;
     }
-
-    if(!inner||!outer||!width){
-      alert(`${label}：ベアリングの内径・外径・幅をすべて入力してください。`);
-      return false;
+    function collectPayload(){
+      const keys=type==='bait'?['brand','model',...baitFields.map(x=>x[0])]:['brand','model',...spinningFields.map(x=>x[0]),'mechanismId'];
+      const payload={}; keys.forEach(k=>{const v=value(k);if(v)payload[k]=v;});
+      payload.bearings=[];
+      for(const group of $('cdm-submit-bearing-fields').querySelectorAll('[data-bearing-group]')){
+        const position=group.dataset.position;
+        const positionLabel=activeLocations.find(x=>x[0]===position)?.[1]||position;
+        for(const card of group.querySelectorAll('[data-bearing-record]')){
+          const get=k=>card.querySelector(`[data-part="${k}"]`);
+          const inner=get('inner').value.trim(),outer=get('outer').value.trim(),width=get('width').value.trim();
+          if(!inner&&!outer&&!width)continue;
+          const collarPresent=!!get('collarPresent')?.checked;
+          payload.bearings.push({position,positionLabel,bearingType:get('bearingType').value,instanceNo:Number(get('instanceNo').value||1),inner,outer,width,collarPresent,collarInner:collarPresent?get('collarInner').value.trim():'',collarOuter:collarPresent?get('collarOuter').value.trim():'',collarWidth:collarPresent?get('collarWidth').value.trim():''});
+        }
+      }
+      return payload;
     }
-
-    if(!numeric.test(inner)||!outerPattern.test(outer)||!numeric.test(width)){
-      alert(`${label}：ベアリング寸法は数値で入力してください。外径は 10(7) の形式も使用できます。`);
-      return false;
-    }
-
-    const bearingValues=[inner,outer,width]
-      .flatMap(v=>[...v.matchAll(/\d+(?:\.\d+)?/g)].map(m=>Number(m[0])));
-
-    if(bearingValues.some(n=>!Number.isFinite(n)||n<=0)){
-      alert(`${label}：ベアリング寸法は0より大きい数値を入力してください。`);
-      return false;
-    }
-
-    if(collarPresent){
-      if(!collarInner||!collarOuter||!collarWidth){
-        alert(`${label}：カラーの内径・外径・幅をすべて入力してください。`);
-        return false;
-      }
-
-      if(!numeric.test(collarInner)||!numeric.test(collarOuter)||!numeric.test(collarWidth)){
-        alert(`${label}：カラー寸法は数値で入力してください。`);
-        return false;
-      }
-
-      if([collarInner,collarOuter,collarWidth].some(v=>Number(v)<=0)){
-        alert(`${label}：カラー寸法は0より大きい数値を入力してください。`);
-        return false;
-      }
-
-      if(!numeric.test(outer)){
-        alert(`${label}：カラーを登録する場合、ベアリング外径は単独の数値で入力してください。`);
-        return false;
-      }
-
-      if(Math.abs(Number(collarInner)-Number(outer))>0.001){
-        alert(`${label}：カラー内径はベアリング外径と一致させてください。`);
-        return false;
-      }
-    }
-  }
-
-  return true;
-}
-function collectPayload(){
-  const keys=type==='bait'
-    ?['brand','model',...baitFields.map(x=>x[0])]
-    :['brand','model',...spinningFields.map(x=>x[0])];
-
-  const payload={};
-  keys.forEach(k=>{
-    const v=value(k);
-    if(v)payload[k]=v;
-  });
-
-  payload.bearings=locations[type].map(([position,positionLabel])=>{
-    const inner=$(`cdm-bearing-${position}-inner`).value.trim();
-    const outer=$(`cdm-bearing-${position}-outer`).value.trim();
-    const width=$(`cdm-bearing-${position}-width`).value.trim();
-
-    const collarAllowed=isCollarAllowed(position);
-    const collarPresent=collarAllowed&&$(`cdm-bearing-${position}-collar-present`).checked;
-    const collarInner=collarAllowed?$(`cdm-bearing-${position}-collarInner`).value.trim():'';
-    const collarOuter=collarAllowed?$(`cdm-bearing-${position}-collarOuter`).value.trim():'';
-    const collarWidth=collarAllowed?$(`cdm-bearing-${position}-collarWidth`).value.trim():'';
-
-    if(!inner&&!outer&&!width)return null;
-
-    return {
-      position,
-      positionLabel,
-      inner,
-      outer,
-      width,
-      ...(collarAllowed ? {
-        collarPresent,
-        collarInner:collarPresent?collarInner:"",
-        collarOuter:collarPresent?collarOuter:"",
-        collarWidth:collarPresent?collarWidth:""
-      } : {})
-    };
-  }).filter(Boolean);
-
-  return payload;
-}
 function review(){
   let p;
   try{p=buildSubmissionPayload();}catch(e){p=collectPayload();}
@@ -4104,7 +4100,7 @@ function review(){
     ?p.bearings.map(b=>`
       <div class="border-b border-slate-800/70 pb-2 space-y-1">
         <div class="flex justify-between gap-3">
-          <span>${escapeHtml(b.positionLabel)}</span>
+          <span>${escapeHtml(b.positionLabel)} / ${escapeHtml(b.bearingType||'ballBearing')} #${escapeHtml(b.instanceNo||1)}</span>
           <span class="font-mono">${escapeHtml([b.inner,b.outer,b.width].join(' × '))} mm</span>
         </div>
         ${b.collarPresent?`
@@ -4139,38 +4135,40 @@ function review(){
       if(!item)return;
       correctionBaseline=JSON.parse(JSON.stringify(item.payload));
       const p=item.payload||{};
-      Object.entries(p).forEach(([key,value])=>{
-        if(key==='bearings')return;
-        const el=$('cdm-field-'+key);if(el&&value!==null&&value!==undefined)el.value=String(value);
-      });
-      (p.bearings||[]).forEach(b=>{
-        for(const key of ['inner','outer','width']){const el=$(`cdm-bearing-${b.position}-${key}`);if(el)el.value=b[key]??'';}
-        const toggle=$(`cdm-bearing-${b.position}-collar-present`);
-        if(toggle){toggle.checked=!!b.collarPresent;toggle.dispatchEvent(new Event('change'));}
-        for(const [src,dst] of [['collarInner','collarInner'],['collarOuter','collarOuter'],['collarWidth','collarWidth']]){const el=$(`cdm-bearing-${b.position}-${dst}`);if(el)el.value=b[src]??'';}
-      });
+      Object.entries(p).forEach(([key,v])=>{if(key==='bearings')return;const el=$('cdm-field-'+key);if(el&&v!==null&&v!==undefined)el.value=String(v);});
+      if(type==='spinning'&&p.mechanismId){const m=$('cdm-field-mechanismId');if(m){m.value=p.mechanismId;m.disabled=true;renderBearings(false);}}
+      const grouped={};
+      for(const b of (p.bearings||[])){(grouped[b.position]??=[]).push(b);}
+      for(const [position,rows] of Object.entries(grouped)){
+        const group=$('cdm-submit-bearing-fields').querySelector(`[data-bearing-group][data-position="${position}"]`);
+        if(!group)continue;
+        const holder=group.querySelector('[data-bearing-records]');
+        holder.innerHTML=rows.map(b=>bearingInputMarkup(position,b)).join('');
+      }
     }
     function buildSubmissionPayload(){
       const current=collectPayload();
       if($('cdm-submit-mode').value!=='correction')return current;
       if(!correctionBaseline)throw new Error('修正対象リールを選択してください');
       const patch={};
-      for(const [key,value] of Object.entries(current)){
-        if(key==='bearings')continue;
-        if(value!==''&&String(value)!==String(correctionBaseline[key]??''))patch[key]=value;
-      }
-      const oldBearings=new Map((correctionBaseline.bearings||[]).map(b=>[b.position,b]));
-      const changed=[];
-      for(const b of current.bearings||[]){
-        const old=oldBearings.get(b.position)||{};
-        const same=['inner','outer','width','collarInner','collarOuter','collarWidth'].every(k=>String(b[k]??'')===String(old[k]??''))&&!!b.collarPresent===!!old.collarPresent;
-        if(!same&&b.inner&&b.outer&&b.width)changed.push(b);
-      }
-      if(changed.length)patch.bearings=changed;
+      for(const [key,v] of Object.entries(current)){if(key==='bearings')continue;if(v!==''&&String(v)!==String(correctionBaseline[key]??''))patch[key]=v;}
+      const identity=b=>`${b.position}|${b.bearingType||'ballBearing'}|${Number(b.instanceNo||1)}`;
+      const oldBearings=new Map((correctionBaseline.bearings||[]).map(b=>[identity(b),b]));
+      const currentBearings=new Map(current.bearings.map(b=>[identity(b),b]));
+      const changed=current.bearings.filter(b=>{
+        const old=oldBearings.get(identity(b));
+        return !old||!['inner','outer','width','collarInner','collarOuter','collarWidth'].every(k=>String(b[k]??'')===String(old[k]??''))||!!b.collarPresent!==!!old.collarPresent;
+      });
+      // 削除された既存レコードも明示的な差分として送信し、管理画面で採否を選べるようにする。
+      const removed=[...oldBearings.entries()]
+        .filter(([key,b])=>!currentBearings.has(key)&&activeLocations.some(([position])=>position===b.position))
+        .map(([,b])=>({position:b.position,bearingType:b.bearingType||'ballBearing',instanceNo:Number(b.instanceNo||1),remove:true}));
+      const bearingChanges=[...changed,...removed];
+      if(bearingChanges.length)patch.bearings=bearingChanges;
       if(!Object.keys(patch).length)throw new Error('変更された項目がありません。入力内容を確認してください。');
       return patch;
     }
-    function openModal(nextType){type=nextType;stage=1;turnstileToken='';submitting=false;windingLengthAutoValue='';windingLengthManuallyEdited=false;correctionBaseline=null;renderBasic();renderBearings();$('cdm-submit-mode').value='new';$('cdm-submit-target-wrap').classList.add('hidden');$('cdm-submit-target').innerHTML='<option value="">対象リールを選択してください</option>';$('cdm-submit-target-search').value='';setStage(1);$('cdm-submit-result').classList.add('hidden');$('cdm-submit-name').value='';$('cdm-submit-contact').value='';$('cdm-submit-website').value='';modal.classList.remove('hidden');modal.setAttribute('aria-hidden','false');document.body.classList.add('overflow-hidden');setTimeout(()=>{renderTurnstile();if(window.turnstile&&turnstileWidget!==null)window.turnstile.reset(turnstileWidget);},300);}
+    async function openModal(nextType){type=nextType;bearingDraftCache={};try{if(type==='spinning'){const r=await fetch(API_BASE+'/api/mechanism-config',{cache:'no-store'});const d=await r.json();if(!r.ok||d.status!=='ok')throw new Error(d.error||'機構方式を取得できません');mechanismConfig=d;}}catch(e){alert('機構方式マスターを取得できません：'+e.message);return;}stage=1;turnstileToken='';submitting=false;windingLengthAutoValue='';windingLengthManuallyEdited=false;correctionBaseline=null;renderBasic();renderBearings(false);$('cdm-submit-mode').value='new';$('cdm-submit-target-wrap').classList.add('hidden');$('cdm-submit-target').innerHTML='<option value="">対象リールを選択してください</option>';$('cdm-submit-target-search').value='';setStage(1);$('cdm-submit-result').classList.add('hidden');$('cdm-submit-name').value='';$('cdm-submit-contact').value='';$('cdm-submit-website').value='';modal.classList.remove('hidden');modal.setAttribute('aria-hidden','false');document.body.classList.add('overflow-hidden');setTimeout(()=>{renderTurnstile();if(window.turnstile&&turnstileWidget!==null)window.turnstile.reset(turnstileWidget);},300);}
     function closeModal(){if(submitting)return;modal.classList.add('hidden');modal.setAttribute('aria-hidden','true');document.body.classList.remove('overflow-hidden');}
     async function send(){if(submitting)return;if(!turnstileToken){alert('Cloudflare認証を完了してください。');return;}let payload;try{payload=buildSubmissionPayload();}catch(e){alert(e.message);return;}const mode=$('cdm-submit-mode').value;const body={submissionType:type,submissionMode:mode,targetReelId:mode==='correction'?$('cdm-submit-target').value:null,payload,website:$('cdm-submit-website').value,idempotencyKey:crypto.randomUUID().replace(/-/g,''),turnstileToken,submitterName:$('cdm-submit-name').value.trim(),contact:$('cdm-submit-contact').value.trim()};submitting=true;$('cdm-submit-send').disabled=true;$('cdm-submit-send').textContent='送信中…';$('cdm-submit-result').classList.add('hidden');try{const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await res.json().catch(()=>({}));if(!res.ok||data.status!=='ok')throw new Error(data.error||data.message||`HTTP ${res.status}`);$('cdm-submit-result').textContent='投稿を受け付けました。管理者の確認後にデータベースへ反映されます。';$('cdm-submit-result').className='rounded-lg px-3 py-2 text-xs bg-emerald-500/10 border border-emerald-500/30 text-emerald-200';$('cdm-submit-result').classList.remove('hidden');$('cdm-submit-send').classList.add('hidden');$('cdm-submit-back').classList.add('hidden');$('cdm-submit-cancel').classList.remove('hidden');$('cdm-submit-cancel').textContent='閉じる';}catch(e){$('cdm-submit-result').textContent='送信できませんでした：'+e.message;$('cdm-submit-result').className='rounded-lg px-3 py-2 text-xs bg-rose-500/10 border border-rose-500/30 text-rose-200';$('cdm-submit-result').classList.remove('hidden');resetTurnstile();}finally{submitting=false;$('cdm-submit-send').disabled=false;$('cdm-submit-send').textContent='投稿を送信する';}}
     document.addEventListener('DOMContentLoaded',()=>{
