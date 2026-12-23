@@ -784,443 +784,7 @@
     </section>
 
 
-     <!-- TAB: マグネットブレーキ小話                                         -->
-    <!-- =================================================================== -->
-    <section id="tab-mag-brake" class="tab-panel hidden space-y-5 sm:space-y-6">
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl space-y-6 sm:space-y-8">
-        <!-- ヘッダー -->
-        <div class="pb-4 border-b border-slate-800 space-y-2.5">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono text-[11px] font-bold">MAG BRAKE GUIDE</span>
-          </div>
-          <h2 class="text-lg sm:text-xl font-bold text-white leading-snug">
-            ベイトリールのマグネットブレーキ特性まとめ
-          </h2>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            マグネットブレーキの制動力（ローレンツ力）は、回転するスプールやローター（導体）が<strong class="text-amber-300">「磁束密度の変化（磁界の出入りや極性の切り替わり）」</strong>を通過する際に発生する渦電流によって生まれます。そのため、同じサイズ・個数の磁石であっても、<strong class="text-cyan-300">配置・可動機構・作用位置・構造方式・磁石形状</strong>の組み合わせによってブレーキの性格が大きく変わります。
-          </p>
-        </div>
-
-        <!-- 1. 磁石の「配置パターン」による特性の違い -->
-        <div class="space-y-3.5">
-          <h3 class="text-base font-bold text-amber-400 flex items-center gap-2.5">
-            <span class="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/40 font-mono text-xs flex items-center justify-center shrink-0">1</span>
-            <span>磁石の「配置パターン」による特性の違い</span>
-          </h3>
-
-          <!-- スマホ用レイアウト (md未満): 説明文と配置図を交互に配置 -->
-          <div class="space-y-4 md:hidden">
-            <!-- ① 集中配置 -->
-            <div class="space-y-2.5">
-              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                  <div class="font-bold text-white text-sm">① 集中配置 <span class="text-xs font-normal text-slate-400">（5個×2対向など）</span></div>
-                  <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">メリハリ型・ピーク重視</span>
-                </div>
-                <div class="space-y-2 text-sm leading-relaxed">
-                  <div>
-                    <span class="text-[11px] font-mono text-slate-400 block">磁界の作り方</span>
-                    <span class="text-slate-200">局所的に強い「磁束の塊」と広い空白エリアを作る</span>
-                  </div>
-                  <div>
-                    <span class="text-[11px] font-mono text-slate-400 block">ブレーキの性格</span>
-                    <span class="text-slate-300">初速の立ち上がりを強く抑え、後半の空白区間で抜けが出やすい</span>
-                  </div>
-                  <div class="pt-1.5 border-t border-slate-800/60">
-                    <span class="text-[11px] font-mono text-amber-400/90 block">向いている用途・特性</span>
-                    <span class="text-slate-200">初速の暴れ抑え、遠投時のピーク制御、可動機構と組んだ強弱表現</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
-                <div class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                  <span>① 集中配置（5個×2対向）</span>
-                </div>
-                <svg viewBox="0 0 180 180" class="w-36 h-36">
-                  <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
-                  <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
-                  <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="51" cy="49" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="69" cy="38" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="90" cy="34" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="111" cy="38" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="129" cy="49" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="51" cy="131" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="69" cy="142" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="90" cy="146" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="111" cy="142" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="129" cy="131" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <text x="34" y="94" fill="#64748b" font-size="9" font-family="monospace" text-anchor="middle">空白</text>
-                  <text x="146" y="94" fill="#64748b" font-size="9" font-family="monospace" text-anchor="middle">空白</text>
-                </svg>
-                <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  強い「磁束の塊」と広い空白エリア
-                </p>
-              </div>
-            </div>
-
-            <!-- ② 全周均等配置 -->
-            <div class="space-y-2.5">
-              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                  <div class="font-bold text-white text-sm">② 全周均等配置 <span class="text-xs font-normal text-slate-400">（等間隔リング）</span></div>
-                  <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold">リニア型・フラット重視</span>
-                </div>
-                <div class="space-y-2 text-sm leading-relaxed">
-                  <div>
-                    <span class="text-[11px] font-mono text-slate-400 block">磁界の作り方</span>
-                    <span class="text-slate-200">全周に細かい磁界の出入り（エッジ）を均一に配置</span>
-                  </div>
-                  <div>
-                    <span class="text-[11px] font-mono text-slate-400 block">ブレーキの性格</span>
-                    <span class="text-slate-300">脈動がなく最初から最後まで一定の抵抗感で滑らかに減速</span>
-                  </div>
-                  <div class="pt-1.5 border-t border-slate-800/60">
-                    <span class="text-[11px] font-mono text-cyan-400/90 block">向いている用途・特性</span>
-                    <span class="text-slate-200">近〜中距離の安定キャスト、風の中での弾道安定、微調整向き</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
-                <div class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                  <span>② 全周均等配置（等間隔リング）</span>
-                </div>
-                <svg viewBox="0 0 180 180" class="w-36 h-36">
-                  <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
-                  <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
-                  <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="90" cy="34" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="123" cy="45" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="143" cy="73" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="143" cy="107" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="123" cy="135" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="90" cy="146" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="57" cy="135" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="37" cy="107" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="37" cy="73" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="57" cy="45" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                </svg>
-                <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  全周に等間隔で脈動の少ない均一磁界
-                </p>
-              </div>
-            </div>
-
-            <!-- ③ 少数均等配置 -->
-            <div class="space-y-2.5">
-              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                  <div class="font-bold text-white text-sm">③ 少数均等配置 <span class="text-xs font-normal text-slate-400">（3個3組を等間隔など）</span></div>
-                  <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">軽量・高レスポンス型</span>
-                </div>
-                <div class="space-y-2 text-sm leading-relaxed">
-                  <div>
-                    <span class="text-[11px] font-mono text-slate-400 block">磁界の作り方</span>
-                    <span class="text-slate-200">離散配置により磁界の空白（非作用区間）を広く確保</span>
-                  </div>
-                  <div>
-                    <span class="text-[11px] font-mono text-slate-400 block">ブレーキの性格</span>
-                    <span class="text-slate-300">低抵抗で立ち上がりと抜けが軽く、可変機構と組むと幅が広がる</span>
-                  </div>
-                  <div class="pt-1.5 border-t border-slate-800/60">
-                    <span class="text-[11px] font-mono text-emerald-400/90 block">向いている用途・特性</span>
-                    <span class="text-slate-200">軽量ルアーのフィネス、可変シュー等と組み合わせた広域対応</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
-                <div class="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                  <span>③ 少数均等配置（3個3組・等間隔）</span>
-                </div>
-                <svg viewBox="0 0 180 180" class="w-36 h-36">
-                  <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
-                  <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
-                  <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="71" cy="37" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="90" cy="34" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="109" cy="37" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="145" cy="100" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="138" cy="118" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="126" cy="133" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="54" cy="133" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="42" cy="118" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="35" cy="100" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <text x="90" y="156" fill="#64748b" font-size="9" font-family="monospace" text-anchor="middle">非作用区間</text>
-                </svg>
-                <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  3点等間隔で広い抜け区間を確保
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- PC用レイアウト (md以上): テーブル＋横3列SVG -->
-          <div class="hidden md:block space-y-4">
-            <div class="overflow-x-auto border border-slate-800 rounded-xl">
-              <table class="w-full text-left border-collapse text-sm">
-                <thead>
-                  <tr class="border-b border-slate-800 bg-slate-950/80 text-xs font-mono text-slate-400">
-                    <th class="py-3.5 px-4 whitespace-nowrap">配置パターン</th>
-                    <th class="py-3.5 px-4">磁界の作り方</th>
-                    <th class="py-3.5 px-4">ブレーキの性格</th>
-                    <th class="py-3.5 px-4">向いている用途・特性</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-800/70 bg-slate-950/40">
-                  <tr class="hover:bg-slate-850/60">
-                    <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">① 集中配置<br><span class="text-xs font-normal text-slate-400">（5個×2対向など）</span></td>
-                    <td class="py-3.5 px-4 text-slate-300">局所的に強い「磁束の塊」と広い空白エリアを作る</td>
-                    <td class="py-3.5 px-4 text-slate-200"><strong class="text-amber-300">メリハリ型・ピーク重視</strong><br><span class="text-xs text-slate-400">初速の立ち上がりを強く抑え、後半の空白区間で抜けが出やすい</span></td>
-                    <td class="py-3.5 px-4 text-slate-300">初速の暴れ抑え、遠投時のピーク制御、可動機構と組んだ強弱表現</td>
-                  </tr>
-                  <tr class="hover:bg-slate-850/60">
-                    <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">② 全周均等配置<br><span class="text-xs font-normal text-slate-400">（等間隔リング）</span></td>
-                    <td class="py-3.5 px-4 text-slate-300">全周に細かい磁界の出入り（エッジ）を均一に配置</td>
-                    <td class="py-3.5 px-4 text-slate-200"><strong class="text-cyan-300">リニア型・フラット重視</strong><br><span class="text-xs text-slate-400">脈動がなく最初から最後まで一定の抵抗感で滑らかに減速</span></td>
-                    <td class="py-3.5 px-4 text-slate-300">近〜中距離の安定キャスト、風の中での弾道安定、微調整向き</td>
-                  </tr>
-                  <tr class="hover:bg-slate-850/60">
-                    <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">③ 少数均等配置<br><span class="text-xs font-normal text-slate-400">（3個3組を等間隔など）</span></td>
-                    <td class="py-3.5 px-4 text-slate-300">離散配置により磁界の空白（非作用区間）を広く確保</td>
-                    <td class="py-3.5 px-4 text-slate-200"><strong class="text-emerald-300">軽量・高レスポンス型</strong><br><span class="text-xs text-slate-400">低抵抗で立ち上がりと抜けが軽く、可変機構と組むと幅が広がる</span></td>
-                    <td class="py-3.5 px-4 text-slate-300">軽量ルアーのフィネス、可変シュー等と組み合わせた広域対応</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <!-- 配置パターン SVG図例 -->
-            <div class="grid grid-cols-3 gap-4 pt-1">
-              <!-- ① 集中配置 -->
-              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
-                <div class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                  <span>① 集中配置（5個×2対向）</span>
-                </div>
-                <svg viewBox="0 0 180 180" class="w-40 h-40">
-                  <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
-                  <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
-                  <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="51" cy="49" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="69" cy="38" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="90" cy="34" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="111" cy="38" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="129" cy="49" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="51" cy="131" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="69" cy="142" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="90" cy="146" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="111" cy="142" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <circle cx="129" cy="131" r="7" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
-                  <text x="34" y="94" fill="#64748b" font-size="9" font-family="monospace" text-anchor="middle">空白</text>
-                  <text x="146" y="94" fill="#64748b" font-size="9" font-family="monospace" text-anchor="middle">空白</text>
-                </svg>
-                <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  強い「磁束の塊」と広い空白エリア
-                </p>
-              </div>
-
-              <!-- ② 全周均等配置 -->
-              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
-                <div class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                  <span>② 全周均等配置（等間隔リング）</span>
-                </div>
-                <svg viewBox="0 0 180 180" class="w-40 h-40">
-                  <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
-                  <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
-                  <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="90" cy="34" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="123" cy="45" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="143" cy="73" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="143" cy="107" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="123" cy="135" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="90" cy="146" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="57" cy="135" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="37" cy="107" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="37" cy="73" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                  <circle cx="57" cy="45" r="7" fill="#06b6d4" stroke="#a5f3fc" stroke-width="1.5" />
-                </svg>
-                <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  全周に等間隔で脈動の少ない均一磁界
-                </p>
-              </div>
-
-              <!-- ③ 少数均等配置 -->
-              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2.5">
-                <div class="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                  <span>③ 少数均等配置（3個3組・等間隔）</span>
-                </div>
-                <svg viewBox="0 0 180 180" class="w-40 h-40">
-                  <circle cx="90" cy="90" r="76" fill="#0f172a" stroke="#334155" stroke-width="2" />
-                  <circle cx="90" cy="90" r="56" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
-                  <circle cx="90" cy="90" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <circle cx="71" cy="37" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="90" cy="34" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="109" cy="37" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="145" cy="100" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="138" cy="118" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="126" cy="133" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="54" cy="133" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="42" cy="118" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <circle cx="35" cy="100" r="6.5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
-                  <text x="90" y="156" fill="#64748b" font-size="9" font-family="monospace" text-anchor="middle">非作用区間</text>
-                </svg>
-                <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                  3点等間隔で広い抜け区間を確保
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. 「固定式」と「可動式（回転数連動）」による違い -->
-        <div class="space-y-3.5">
-          <h3 class="text-base font-bold text-cyan-400 flex items-center gap-2.5">
-            <span class="w-6 h-6 rounded-lg bg-cyan-500/20 border border-cyan-500/40 font-mono text-xs flex items-center justify-center shrink-0">2</span>
-            <span>「固定式」と「可動式（回転数連動）」による違い</span>
-          </h3>
-          <p class="text-sm text-slate-400 leading-relaxed">磁石（または対向するローター）が回転数に応じて動くかどうかで、減速カーブの描き方が変わります。</p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 text-sm">
-            <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
-              <div class="font-bold text-slate-100 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                <span>固定式（エアギャップ一定）</span>
-                <span class="font-mono text-xs px-2 py-0.5 rounded bg-slate-800 text-cyan-300">F ∝ ω</span>
-              </div>
-              <ul class="space-y-2 text-slate-300 leading-relaxed">
-                <li class="flex items-start gap-2">
-                  <span class="text-cyan-400 mt-1 shrink-0">•</span>
-                  <span>ブレーキ力はスプール回転数に比例（<span class="font-mono text-cyan-300">F ∝ ω</span>）します。</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-cyan-400 mt-1 shrink-0">•</span>
-                  <span>挙動が予測しやすく安定感に優れますが、初速に合わせて強めると中〜後半の回転が落ちた領域でも抵抗が残りやすい傾向があります。</span>
-                </li>
-              </ul>
-            </div>
-            <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
-              <div class="font-bold text-amber-300 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                <span>可動式（FTB・マグフォースZ・AURORA AIR等）</span>
-                <span class="font-mono text-xs px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">回転数連動</span>
-              </div>
-              <ul class="space-y-2 text-slate-300 leading-relaxed">
-                <li class="flex items-start gap-2">
-                  <span class="text-amber-400 mt-1 shrink-0">•</span>
-                  <span>遠心力や磁力バランスによって高回転時だけ磁石（またはローター）が接近・展開し、回転が落ちるとスプリングで元の位置に戻ります。</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-amber-400 mt-1 shrink-0">•</span>
-                  <span><strong class="text-white">高回転のピークだけを抑え込み、中〜後半は直線的な減速よりも早くブレーキを抜く</strong>ことができるため、バックラッシュ防止と飛距離（後半の伸び）を両立しやすくなります。</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. 磁界を当てる「位置・面の向き」による違い -->
-        <div class="space-y-3.5">
-          <h3 class="text-base font-bold text-emerald-400 flex items-center gap-2.5">
-            <span class="w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-500/40 font-mono text-xs flex items-center justify-center shrink-0">3</span>
-            <span>磁界を当てる「位置・面の向き」による違い</span>
-          </h3>
-          <p class="text-sm text-slate-400 leading-relaxed">スプールのどの部位に、どの向きで磁束を通すかによっても効率とフィーリングが変わります。</p>
-
-          <!-- スマホ用カードレイアウト (md未満) -->
-          <div class="grid grid-cols-1 gap-3 md:hidden">
-            <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                <span class="font-bold text-white text-sm">① スプール側面</span>
-                <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-mono text-xs">軸方向（横から当てる）</span>
-              </div>
-              <div class="space-y-2 text-sm leading-relaxed">
-                <div>
-                  <span class="text-[11px] font-mono text-slate-400 block">特性・メリット</span>
-                  <span class="text-slate-200">面積を広く使いやすく、ギャップ調整による効き方の変化が素直</span>
-                </div>
-                <div class="pt-1.5 border-t border-slate-800/60">
-                  <span class="text-[11px] font-mono text-amber-400/90 block">設計上の注意点</span>
-                  <span class="text-slate-300">作用する半径位置（内周寄りか外周寄りか）でトルクが変わる</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                <span class="font-bold text-white text-sm">② スプール内側（外周方向）</span>
-                <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-xs">径方向（内→外へ当てる）</span>
-              </div>
-              <div class="space-y-2 text-sm leading-relaxed">
-                <div>
-                  <span class="text-[11px] font-mono text-slate-400 block">特性・メリット</span>
-                  <span class="text-slate-200">周速が速い外周側を狙いやすく、初速〜中速域の制動に効きやすい</span>
-                </div>
-                <div class="pt-1.5 border-t border-slate-800/60">
-                  <span class="text-[11px] font-mono text-amber-400/90 block">設計上の注意点</span>
-                  <span class="text-slate-300">内径スペースの制約と、スプール重量・慣性への配慮が必要</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                <span class="font-bold text-white text-sm">③ 最外周延長部（リム・スカート）</span>
-                <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono text-xs">径方向（最外周の内→外）</span>
-              </div>
-              <div class="space-y-2 text-sm leading-relaxed">
-                <div>
-                  <span class="text-[11px] font-mono text-slate-400 block">特性・メリット</span>
-                  <span class="text-slate-200">回転半径が最大のため<strong class="text-amber-300">制動トルク効率が最も高く</strong>、エッジ効果で立ち上がりがシャープ</span>
-                </div>
-                <div class="pt-1.5 border-t border-slate-800/60">
-                  <span class="text-[11px] font-mono text-amber-400/90 block">設計上の注意点</span>
-                  <span class="text-slate-300">延長部の剛性確保や、微小な振れ・クリアランス管理がシビア</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- PC用テーブルレイアウト (md以上) -->
-          <div class="hidden md:block overflow-x-auto border border-slate-800 rounded-xl">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr class="border-b border-slate-800 bg-slate-950/80 text-xs font-mono text-slate-400">
-                  <th class="py-3.5 px-4 whitespace-nowrap">作用位置・向き</th>
-                  <th class="py-3.5 px-4 whitespace-nowrap">磁束の向き</th>
-                  <th class="py-3.5 px-4">特性・メリット</th>
-                  <th class="py-3.5 px-4">設計上の注意点</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-800/70 bg-slate-950/40">
-                <tr class="hover:bg-slate-850/60">
-                  <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">① スプール側面</td>
-                  <td class="py-3.5 px-4 text-cyan-300 font-mono text-xs whitespace-nowrap">軸方向（横から当てる）</td>
-                  <td class="py-3.5 px-4 text-slate-300">面積を広く使いやすく、ギャップ調整による効き方の変化が素直</td>
-                  <td class="py-3.5 px-4 text-slate-400">作用する半径位置（内周寄りか外周寄りか）でトルクが変わる</td>
-                </tr>
-                <tr class="hover:bg-slate-850/60">
-                  <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">② スプール内側（外周方向）</td>
-                  <td class="py-3.5 px-4 text-emerald-300 font-mono text-xs whitespace-nowrap">径方向（内→外へ当てる）</td>
-                  <td class="py-3.5 px-4 text-slate-300">周速が速い外周側を狙いやすく、初速〜中速域の制動に効きやすい</td>
-                  <td class="py-3.5 px-4 text-slate-400">内径スペースの制約と、スプール重量・慣性への配慮が必要</td>
-                </tr>
-                <tr class="hover:bg-slate-850/60">
-                  <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">③ 最外周延長部（リム・スカート）</td>
-                  <td class="py-3.5 px-4 text-amber-300 font-mono text-xs whitespace-nowrap">径方向（最外周の内→外）</td>
-                  <td class="py-3.5 px-4 text-slate-300">回転半径が最大のため<strong class="text-amber-300">制動トルク効率が最も高く</strong>、エッジ効果で立ち上がりがシャープ</td>
-                  <td class="py-3.5 px-4 text-slate-400">延長部の剛性確保や、微小な振れ・クリアランス管理がシビア</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-       <!-- 4. ブレーキ形状・構造方式ごとの特性まとめ -->
+     <!-- 4. ブレーキ形状・構造方式ごとの特性まとめ -->
         <div class="space-y-3.5">
           <h3 class="text-base font-bold text-violet-400 flex items-center gap-2.5">
             <span class="w-6 h-6 rounded-lg bg-violet-500/20 border border-violet-500/40 font-mono text-xs flex items-center justify-center shrink-0">4</span>
@@ -1404,7 +968,7 @@
               </div>
             </div>
 
-           <!-- E. 金属板シールド／露出面積可変式 -->
+          <!-- E. 金属板シールド／露出面積可変式 -->
             <div class="space-y-2.5">
               <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
                 <div class="font-bold text-sky-300 pb-2 border-b border-slate-800/80 leading-snug">
@@ -1419,9 +983,10 @@
               <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center space-y-2">
                 <div class="text-xs font-bold text-sky-300 flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-                  <span>E. 金属板シールド／露出面積可変式（途切れたドーナツ型プレート駆動）</span>
+                  <span>E. 金属板シールド／露出面積可変式（5連帯域カットリング駆動）</span>
                 </div>
                 <svg viewBox="0 0 360 132" class="w-full max-w-[360px] h-auto">
+                  <!-- 左：遮蔽あり（5連マグネット帯域のみを覆うドーナツ片） -->
                   <g transform="translate(12, 8)">
                     <circle cx="62" cy="54" r="46" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
                     <circle cx="62" cy="54" r="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
@@ -1430,17 +995,20 @@
                     <circle cx="62" cy="12" r="6" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2" />
                     <circle cx="76" cy="15" r="6" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2" />
                     <circle cx="90" cy="24" r="6" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2" />
-                    <path d="M 94.7 87.3 A 49 49 0 1 1 107.6 33.2 L 84.5 43.5 A 25 25 0 1 0 77.9 71.2 Z"
-                          fill="#64748b" fill-opacity="0.72" stroke="#cbd5e1" stroke-width="1.4" stroke-linejoin="round" />
-                    <path d="M 112 46 A 50 50 0 0 1 111 63" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="2.5 2" />
-                    <polygon points="110,67 107,61 114,62" fill="#38bdf8" />
-                    <text x="62" y="114" fill="#94a3b8" font-size="9" font-family="sans-serif" text-anchor="middle">遮蔽あり：磁束カット（弱）</text>
+                    <!-- 遮蔽リング片（r=34..50, -141deg..-39deg） -->
+                    <path d="M 23.1 22.6 A 50 50 0 0 1 100.9 22.6 L 88.4 32.6 A 34 34 0 0 0 35.6 32.6 Z"
+                          fill="#64748b" fill-opacity="0.72" stroke="#cbd5e1" stroke-width="1.3" stroke-linejoin="round" />
+                    <path d="M 106 32 A 52 52 0 0 1 112 46" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="2.5 2" />
+                    <polygon points="113,49 109,44 115,43" fill="#38bdf8" />
+                    <text x="62" y="114" fill="#94a3b8" font-size="9" font-family="sans-serif" text-anchor="middle">遮蔽あり：[帯域カット]ブレーキ（弱）</text>
                   </g>
 
+                  <!-- 中央矢印 -->
                   <line x1="154" y1="62" x2="202" y2="62" stroke="#38bdf8" stroke-width="2" />
                   <polygon points="206,62 198,57 198,67" fill="#38bdf8" />
-                  <text x="180" y="53" fill="#7dd3fc" font-size="8.5" font-family="sans-serif" text-anchor="middle">+5°付近へ微回転</text>
+                  <text x="180" y="53" fill="#7dd3fc" font-size="8.5" font-family="sans-serif" text-anchor="middle">左端を右+5°へ</text>
 
+                  <!-- 右：全開（金属板の左端を磁石右端-47°+5°=-42°に配置） -->
                   <g transform="translate(224, 8)">
                     <circle cx="62" cy="54" r="46" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
                     <circle cx="62" cy="54" r="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
@@ -1449,13 +1017,14 @@
                     <circle cx="62" cy="12" r="6" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.4" />
                     <circle cx="76" cy="15" r="6" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.4" />
                     <circle cx="90" cy="24" r="6" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.4" />
-                    <path d="M 98.4 21.2 A 49 49 0 1 0 94.7 87.3 L 77.9 71.2 A 25 25 0 1 1 79.8 37.4 Z"
-                          fill="#475569" fill-opacity="0.52" stroke="#94a3b8" stroke-width="1.3" stroke-linejoin="round" />
-                    <line x1="62" y1="54" x2="105" y2="10" stroke="#7dd3fc" stroke-width="1.2" stroke-dasharray="2 2" />
-                    <text x="62" y="114" fill="#7dd3fc" font-size="9" font-family="sans-serif" text-anchor="middle">全開：右端+5°で露出（強）</text>
+                    <!-- 退避リング片（r=34..50, 左端-42deg〜右端+60deg・実線） -->
+                    <path d="M 99.2 20.6 A 50 50 0 0 1 86.9 97.3 L 79.0 83.5 A 34 34 0 0 0 87.3 31.3 Z"
+                          fill="#64748b" fill-opacity="0.65" stroke="#cbd5e1" stroke-width="1.3" stroke-linejoin="round" />
+                    <line x1="62" y1="54" x2="105.1" y2="15.2" stroke="#7dd3fc" stroke-width="1.2" stroke-dasharray="2 2" />
+                    <text x="62" y="114" fill="#7dd3fc" font-size="9" font-family="sans-serif" text-anchor="middle">遮蔽無し：ブレーキ（強）</text>
                   </g>
                 </svg>
-                <p class="text-[11px] text-slate-400 text-center">C字型ドーナツ板のわずかな回動で、5連マグネットの遮蔽・露出を切替</p>
+                <p class="text-[11px] text-slate-400 text-center">マグネットの遮蔽なし状態に回転駆動して全開状態に </p>
               </div>
             </div>
           </div>
