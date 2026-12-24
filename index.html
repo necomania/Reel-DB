@@ -793,16 +793,16 @@
           ベイトリールのマグネットブレーキ特性まとめ
         </h2>
         <p class="text-sm text-slate-300 leading-relaxed">
-          マグネットブレーキの制動力（ローレンツ力）は、回転するスプールやローター（導体）が<strong class="text-amber-300">「磁束密度の空間勾配・変化（磁界の出入りや極性の切り替わり）」</strong>を通過する際に発生する渦電流によって生まれます。そのため、同じサイズ・個数の磁石であっても、<strong class="text-cyan-300">配置・極性（同極／交互極）・可動機構・作用位置・構造方式・磁石形状</strong>の組み合わせによってブレーキの性格が大きく変わります。
+          マグネットブレーキの制動力（ローレンツ力）は、回転するスプールやローター（導体）が<strong class="text-amber-300">「磁束密度の空間勾配・変化（磁界の出入りや極性の切り替わり）」</strong>を通過する際に発生する渦電流によって生まれます。そのため、同じサイズ・個数のマグネットであっても、<strong class="text-cyan-300">配置・極性（同極／交互極）・可動機構・作用位置・構造方式・マグネット形状</strong>の組み合わせによってブレーキの性格が大きく変わります。
         </p>
       </div>
 
-      <!-- 1. 磁石の「配置パターン」による特性の違い（12個同一・NS交互・ベイトリール想定） -->
+      <!-- 1. マグネットの「配置パターン」による特性の違い（12個同一・NS交互・ベイトリール想定） -->
       <div class="space-y-5">
         <div class="space-y-2.5">
           <h3 class="text-base font-bold text-amber-400 flex items-center gap-2.5">
             <span class="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/40 font-mono text-xs flex items-center justify-center shrink-0">1</span>
-            <span>磁石の「配置パターン」による特性の違い <span class="text-xs font-normal text-slate-400">（12個同一・NS交互・リール想定）</span></span>
+            <span>マグネットの「配置パターン」による特性の違い <span class="text-xs font-normal text-slate-400">（12個同一・NS交互・リール想定）</span></span>
           </h3>
           <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
             ※ 一次近似の理論傾向（FEM解析前）に基づく整理です。同一品12個・NS交互配列のため、<strong class="text-slate-200">平均制動力は数%〜1割帯（②=1.00基準で0.85〜1.05程度）</strong>に収まりやすく、実際の差は<strong class="text-slate-200">トルク脈動（リップル）・偏心荷重・低回転域の癖</strong>や弾道の収まり方に出やすくなります。
@@ -1306,7 +1306,7 @@
         <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
           <li class="flex gap-2">
             <span class="text-amber-400 font-mono shrink-0">01</span>
-            <span><strong class="text-slate-100">隣接リーク（短絡）：</strong>①・④のように磁石同士が近いと磁束が隣へ逃げ、実効 dB/dt が理論より寝やすい。</span>
+            <span><strong class="text-slate-100">隣接リーク（短絡）：</strong>①・④のようにマグネット同士が近いと磁束が隣へ逃げ、実効 dB/dt が理論より寝やすい。</span>
           </li>
           <li class="flex gap-2">
             <span class="text-amber-400 font-mono shrink-0">02</span>
@@ -1327,7 +1327,7 @@
       <span>「固定式」と「可動式（回転数連動）」による違い</span>
     </h3>
     <p class="text-sm text-slate-400 leading-relaxed">
-      固定式では磁石と導体の相対位置が一定です。一方、可動式には磁石が移動する方式と、スプール側のインダクトローターが移動する方式があり、構造と制動特性を分けて考える必要があります。
+      固定式ではマグネットと導体の相対位置が一定です。一方、可動式にはマグネットが移動する方式と、スプール側のインダクトローターが移動する方式があり、構造と制動特性を分けて考える必要があります。
     </p>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 text-sm">
       <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
@@ -1348,13 +1348,13 @@
       </div>
       <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
         <div class="font-bold text-amber-300 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-          <span>可動式（磁石可動型／インダクトローター可動型）</span>
+          <span>可動式（マグネット可動型／インダクトローター可動型）</span>
           <span class="font-mono text-xs px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">回転数連動</span>
         </div>
         <ul class="space-y-2 text-slate-300 leading-relaxed">
           <li class="flex items-start gap-2">
             <span class="text-amber-400 mt-1 shrink-0">•</span>
-            <span>マグフォースZ・SVなどはスプール側のインダクトローターが回転状態に応じて動き、磁界への進入量が変わります。一方、FTB系はスプールにブレーキユニットを載せず、磁石側の作用位置や範囲を調整する構造です。両者の可動原理を同一視しないでください。</span>
+            <span>マグフォースZ・SVなどはスプール側のインダクトローターが回転状態に応じて動き、磁界への進入量が変わります。一方、FTB系はスプールにブレーキユニットを載せず、マグネット側の作用位置や範囲を調整する構造です。両者の可動原理を同一視しないでください。</span>
           </li>
           <li class="flex items-start gap-2">
             <span class="text-amber-400 mt-1 shrink-0">•</span>
@@ -1478,11 +1478,11 @@
         <!-- A説明 -->
         <div class="order-1 md:col-start-1 md:row-start-1 h-full bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
           <div class="font-bold text-cyan-300 pb-2 border-b border-slate-800/80 leading-snug">
-            A. サイドプレートマグネット＋スプール側面（シンプルマグネット式）
+            A. スプール側面ギャップ型（スプールの横にマグネットが配置されギャップ変更する方式）
           </div>
           <div class="space-y-2 text-slate-300 leading-relaxed">
-            <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>サイドカバー側に固定された磁石が、回転するスプールのアルミ側面（良導体部）に直接作用する構造。</p>
-            <p><span class="inline-block px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-xs mr-1.5">特性</span>一定の磁石・導体配置では、低速域で制動トルクが角速度にほぼ比例する近似が使えます。ただし、全周均等配置で必ず滑らかになる、集中配置で必ずピーク制動が強まるとは言えません。磁極方向・磁気回路・導体形状とともに評価する必要があります。</p>
+            <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>サイドカバー側に設置されたマグネットが、回転するスプールのアルミ側面（良導体部）に直接作用する構造。</p>
+            <p><span class="inline-block px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-xs mr-1.5">特性</span>一定のマグネット・導体配置では、低速域で制動トルクが角速度にほぼ比例する近似が使えます。ただし、全周均等配置で必ず滑らかになる、集中配置で必ずピーク制動が強まるとは言えません。磁極方向・磁気回路・導体形状とともに評価する必要があります。</p>
           </div>
         </div>
 
@@ -1490,7 +1490,7 @@
         <div class="order-2 md:col-start-1 md:row-start-2 h-full bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center justify-between space-y-2">
           <div class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-            <span>A. シンプルマグネット式（断面イメージ）</span>
+            <span>A. スプール側面ギャップ型（断面イメージ）</span>
           </div>
           <svg class="w-full max-w-[640px] h-auto" viewBox="0 0 280 120">
             <rect fill="#334155" height="84" rx="2" stroke="#94a3b8" stroke-width="1.5" width="12" x="135" y="18"></rect>
@@ -1502,22 +1502,22 @@
             <rect fill="#06b6d4" height="16" rx="2" stroke="#a5f3fc" stroke-width="1.5" width="16" x="86" y="76"></rect>
             <line stroke="#22d3ee" stroke-dasharray="3 2" stroke-width="1.5" x1="106" x2="131" y1="36" y2="36"></line>
             <line stroke="#22d3ee" stroke-dasharray="3 2" stroke-width="1.5" x1="106" x2="131" y1="84" y2="84"></line>
-            <text fill="#94a3b8" font-family="sans-serif" font-size="9" text-anchor="end" x="68" y="39">磁石</text>
+            <text fill="#94a3b8" font-family="sans-serif" font-size="9" text-anchor="end" x="68" y="39">マグネット</text>
             <text fill="#22d3ee" font-family="monospace" font-size="9" text-anchor="middle" x="118" y="14">ギャップ</text>
             <line stroke="#22d3ee" stroke-width="1" x1="103" x2="134" y1="19" y2="19"></line>
             <text fill="#cbd5e1" font-family="sans-serif" font-size="9" text-anchor="middle" x="176" y="63">スプール</text>
           </svg>
-          <p class="text-[11px] text-slate-400 text-center">磁石の磁界をスプール側面に作用させる構造の概念図</p>
+          <p class="text-[11px] text-slate-400 text-center">マグネットの磁界をスプール側面に作用させる構造の概念図</p>
         </div>
 
         <!-- B説明 -->
         <div class="order-3 md:col-start-2 md:row-start-1 h-full bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
           <div class="font-bold text-emerald-300 pb-2 border-b border-slate-800/80 leading-snug">
-            B. スプール芯内径・放射状マグネット式
+            B. インスプール式（スプール内部にマグネット入り込む方式）
           </div>
           <div class="space-y-2 text-slate-300 leading-relaxed">
             <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>スプール本体を導体として利用し、回転側にブレーキユニットはありません。回転するスプールのアルミ内周面内側（良導体部）に直接作用する構造。</p>
-            <p><span class="inline-block px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-xs mr-1.5">動作・特性</span>磁石が内側へ移動して導電性の糸巻き胴部に近づくと、磁界の作用が増して制動力が変化します。外側へ戻ると作用は小さくなります。ただし、磁石の径方向移動を生む駆動力や復帰機構、回転数に対する移動量は実機ごとに確認が必要です。以下は指定された配置を説明する概念図で、シマノFTBの特定モデルの内部構造を再現した図ではありません。</p>
+            <p><span class="inline-block px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-xs mr-1.5">動作・特性</span>マグネットが内側へ移動して導電性の糸巻き胴部に近づくと、磁界の作用が増して制動力が変化します。外側へ戻ると作用は小さくなります。ただし、マグネットの径方向移動を生む駆動力や復帰機構、回転数に対する移動量は実機ごとに確認が必要です。以下は指定された配置を説明する概念図で、シマノFTBの特定モデルの内部構造を再現した図ではありません。</p>
           </div>
         </div>
 
@@ -1525,7 +1525,7 @@
         <div class="order-4 md:col-start-2 md:row-start-2 h-full bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center justify-between space-y-2">
           <div class="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span>B. スプール芯内径・放射状マグネット式（断面図＋側面図）</span>
+            <span>B. インスプール式（断面イメージ＋側面イメージ）</span>
           </div>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" class="w-full max-w-[640px] h-auto" aria-label="スプール芯内径・放射状マグネット式の概念図。左にスプール断面、右にスプール側面。" role="img">
             <defs>
@@ -1554,7 +1554,7 @@
             <rect x="378" y="262" width="76" height="16" rx="5" fill="#6ee7b7" stroke="#a7f3d0" stroke-width="2" />
             <rect x="378" y="370" width="76" height="16" rx="5" fill="#6ee7b7" stroke="#a7f3d0" stroke-width="2" />
             <rect x="358" y="280" width="96" height="88" rx="10" fill="#1e364f" stroke="#7da1c4" stroke-width="3" />
-            <text x="518" y="352" fill="#dce7f2" font-family="'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="16" text-anchor="middle">磁石可動方向</text>
+            <text x="518" y="352" fill="#dce7f2" font-family="'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="16" text-anchor="middle">マグネット可動方向</text>
             <text x="518" y="374" fill="#a8bed6" font-family="'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="14" text-anchor="middle">（径方向可動）</text>
             <text x="634" y="114" fill="#eef4fa" font-family="'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif" font-size="22" font-weight="bold">B. スプール側面（軸垂直断面）</text>
             <circle cx="894" cy="324" r="192" fill="none" stroke="#809ab5" stroke-width="14" />
@@ -1569,7 +1569,7 @@
             <rect x="924" y="442" width="32" height="32" fill="#6ee7b7" stroke="#a7f3d0" stroke-width="2" />
 
           </svg>
-          <p class="text-[11px] text-slate-400 text-center">スプール芯（糸巻き胴部）の内面に磁石が対向し、内側から径方向外側へ放射状に作用・移動する概念図。実機寸法・磁石個数・駆動原理は模式化しています。</p>
+          <p class="text-[11px] text-slate-400 text-center">スプール芯（糸巻き胴部）の内面にマグネットが対向し、内側から径方向外側へ放射状に作用・移動する概念図。実機寸法・マグネット個数・駆動原理は模式化しています。</p>
         </div>
       </div>
 
@@ -1599,7 +1599,7 @@
             <rect fill="#334155" height="84" rx="2" stroke="#94a3b8" stroke-width="1.5" width="10" x="211" y="18"></rect>
             <!-- 中心線 -->
             <line stroke="#475569" stroke-dasharray="4 3" stroke-width="2" x1="60" x2="235" y1="60" y2="60"></line>
-            <!-- 磁石（マグネット） -->
+            <!-- マグネット（マグネット） -->
             <rect fill="#f59e0b" height="10" rx="2" stroke="#fde68a" stroke-width="1.2" width="38" x="64" y="18"></rect>
             <rect fill="#f59e0b" fill-opacity="0.2" height="10" rx="2" stroke="#fde68a" stroke-dasharray="3 2" stroke-width="1.2" width="38" x="64" y="38"></rect>
             <rect fill="#f59e0b" fill-opacity="0.2" height="10" rx="2" stroke="#fde68a" stroke-dasharray="3 2" stroke-width="1.2" width="38" x="64" y="72"></rect>
@@ -1612,13 +1612,13 @@
             <line stroke="#fbbf24" stroke-width="1.5" x1="142" x2="112" y1="24" y2="24"></line>
             <polygon fill="#fbbf24" points="109,24 115,21 115,27"></polygon>
             <!-- ラベルテキスト -->
-            <text fill="#fde68a" font-family="sans-serif" font-size="9" text-anchor="end" x="58" y="36">磁石</text>
+            <text fill="#fde68a" font-family="sans-serif" font-size="9" text-anchor="end" x="58" y="36">マグネット</text>
             <text fill="#fbbf24" font-family="sans-serif" font-size="9" text-anchor="middle" x="126" y="17">ローター突出</text>
             <text fill="#cbd5e1" font-family="sans-serif" font-size="9" text-anchor="middle" x="188" y="63">スプール</text>
           </svg>
-          <p class="text-[11px] text-slate-400 text-center">左の二重磁石方式は代表的な概念例。ローター外側のみの磁石配置も別構成としてあり得るため、すべてをこの図に当てはめないでください。</p>
+          <p class="text-[11px] text-slate-400 text-center">左の二重マグネット方式は代表的な概念例。ローター外側のみのマグネット配置も別構成としてあり得るため、すべてをこの図に当てはめないでください。</p>
           <div class="mt-3 bg-slate-900 border border-slate-700 rounded-lg p-3 text-xs text-slate-300">
-            <strong class="text-amber-300">磁石配置の違い：</strong>二重リング方式ではローター内外に磁石が位置する。外側のみの方式ではローターの外周側に磁石があり、内側磁石を持たない。どちらも磁束の戻り経路や実機の設計条件を確認する。
+            <strong class="text-amber-300">マグネット配置の違い：</strong>二重リング方式ではローター内外にマグネットが位置する。外側のみの方式ではローターの外周側にマグネットがあり、内側マグネットを持たない。どちらも磁束の戻り経路や実機の設計条件を確認する。
           </div>
         </div>
 
@@ -1661,11 +1661,11 @@
         <!-- E説明 -->
         <div class="order-1 md:col-start-1 md:row-start-1 h-full bg-slate-950/85 border border-slate-800 rounded-xl p-4 space-y-2.5">
           <div class="font-bold text-sky-300 pb-2 border-b border-slate-800/80 leading-snug">
-            E. シールド／露出面積可変式（シャッター・オフセット概念モデル）
+            E. スプール側面式シールド式（スプールの横にマグネットが配置され露出面積を可変変更する方式）
           </div>
           <div class="space-y-2 text-slate-300 leading-relaxed">
-            <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>磁石とスプールの距離を大きく変えず、遮蔽プレートの回動や磁石群のオフセット（有効重なり面積）によって、スプールへ届く有効磁束量を増減させる構造モデル。</p>
-            <p><span class="inline-block px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-mono text-xs mr-1.5">特性</span>磁界の有効作用範囲や磁気回路を変えて制動力を調整する概念方式です。遮蔽材や磁石配置によって応答は変わり、露出面積と制動力が必ず直線的な関係になるわけではありません。実在の機種の構造として説明する際は個別の裏付けが必要です。</p>
+            <p><span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-xs mr-1.5">構造</span>マグネットとスプールの距離を大きく変えず、遮蔽プレートの回動やマグネット群のオフセット（有効重なり面積）によって、スプールへ届く有効磁束量を増減させる構造モデル。</p>
+            <p><span class="inline-block px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-mono text-xs mr-1.5">特性</span>磁界の有効作用範囲や磁気回路を変えて制動力を調整する概念方式です。遮蔽材やマグネット配置によって応答は変わり、露出面積と制動力が必ず直線的な関係になるわけではありません。実在の機種の構造として説明する際は個別の裏付けが必要です。</p>
           </div>
         </div>
 
@@ -1673,7 +1673,7 @@
         <div class="order-2 md:col-start-1 md:row-start-2 h-full bg-slate-950/85 border border-slate-800 rounded-xl p-4 flex flex-col items-center justify-between space-y-2">
           <div class="text-xs font-bold text-sky-300 flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-            <span>E. シールド／露出面積可変式（帯域カット駆動）</span>
+            <span>E. スプール側面シールド式（シャッター駆動）</span>
           </div>
           <svg class="w-full max-w-[640px] h-auto" viewBox="0 0 360 132">
             <g transform="translate(12, 8)">
@@ -1691,7 +1691,7 @@
             </g>
             <line stroke="#38bdf8" stroke-width="2" x1="154" x2="202" y1="62" y2="62"></line>
             <polygon fill="#38bdf8" points="206,62 198,57 198,67"></polygon>
-            <text fill="#7dd3fc" font-family="sans-serif" font-size="8.5" text-anchor="middle" x="180" y="53">磁石遮蔽面積が変化</text>
+            <text fill="#7dd3fc" font-family="sans-serif" font-size="8.5" text-anchor="middle" x="180" y="53">マグネット遮蔽面積が変化</text>
             <g transform="translate(224, 8)">
               <circle cx="62" cy="54" fill="#0f172a" r="46" stroke="#334155" stroke-width="1.5"></circle>
               <circle cx="62" cy="54" fill="#1e293b" r="10" stroke="#64748b" stroke-width="1.5"></circle>
@@ -1710,11 +1710,11 @@
     </div>
   </div>
 
-  <!-- 5. 磁石の形状（丸型 vs 角型）による特性の違い -->
+  <!-- 5. マグネットの形状（丸型 vs 角型）による特性の違い -->
   <div class="space-y-3.5">
     <h3 class="text-base font-bold text-pink-400 flex items-center gap-2.5">
       <span class="w-6 h-6 rounded-lg bg-pink-500/20 border border-pink-500/40 font-mono text-xs flex items-center justify-center shrink-0">5</span>
-      <span>磁石の形状（丸型 vs 角型）による特性の違い</span>
+      <span>マグネットの形状（丸型 vs 角型）による特性の違い</span>
     </h3>
     <p class="text-sm text-slate-400 leading-relaxed">
       例として、同じ材質・グレード・厚み（2mm）で<strong class="text-slate-200">「直径5mmの円柱（丸型）」</strong>と<strong class="text-slate-200">「5mm四方の正方形（角型）」</strong>を比較した場合、体積・エッジ形状・作用幅によって以下の違いが生まれます（特に連続配置時は、同極密着か交互極 N-S 密着かで結果が大きく異なります）。
@@ -1873,7 +1873,7 @@
     </h3>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3 text-sm">
       <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5 space-y-1">
-        <div class="font-bold text-amber-300">1. 磁石の配置・極性・形状</div>
+        <div class="font-bold text-amber-300">1. マグネットの配置・極性・形状</div>
         <p class="text-slate-300 leading-relaxed text-xs sm:text-sm">塊でピークを作るか、均等で滑らかにするか（交互極か同極か、丸型か角型かで磁束勾配が決定）</p>
       </div>
       <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5 space-y-1">
