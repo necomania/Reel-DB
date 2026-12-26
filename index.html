@@ -3981,7 +3981,7 @@ URLを保存
       <div id="cdm-submit-stage-1" class="space-y-4">
         <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3 space-y-3">
           <label class="block text-xs text-slate-300">投稿区分<select id="cdm-submit-mode" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"><option value="new">新規リールの投稿</option><option value="correction">登録済みリールの修正・補足</option></select></label>
-          <div id="cdm-submit-target-wrap" class="hidden space-y-1"><label class="block text-xs text-slate-300">修正対象リールを検索<input id="cdm-submit-target-search" type="search" placeholder="メーカー名・機種名・ID" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"><select id="cdm-submit-target" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"><option value="">対象リールを選択してください</option></select></label><p class="text-[11px] text-slate-500">選択したリールの現在値が入力欄に読み込まれます。空欄は変更扱いになりません。</p></div>
+          <div id="cdm-submit-target-wrap" class="hidden space-y-2"><label class="block text-xs text-slate-300">修正対象メーカー<select id="cdm-submit-target-brand" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"><option value="">メーカーを選択してください</option></select></label><label class="block text-xs text-slate-300">修正対象機種<select id="cdm-submit-target-model" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" disabled><option value="">先にメーカーを選択してください</option></select></label><p class="text-[11px] text-slate-500">機種を選択すると、対象リールの現在のスペック・BB情報が入力欄に読み込まれます。空欄は変更扱いになりません。</p></div>
         </div>
         <div class="text-xs text-slate-400">メーカー名・機種名は必須です。分かる範囲の情報だけ入力してください。</div>
         <div id="cdm-submit-basic-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -4055,6 +4055,8 @@ URLを保存
     let type='bait', stage=1, turnstileWidget=null, turnstileToken='', submitting=false;
     let windingLengthAutoValue='', windingLengthManuallyEdited=false;
     let correctionBaseline=null;
+    let reelCandidates=[];
+    let candidatesLoadedForType=null;
     let mechanismConfig=null;
     let activeLocations=[];
     let bearingDraftCache={};
@@ -4065,6 +4067,7 @@ URLを保存
         const id='cdm-field-'+key;
         let control='';
         if(kind==='select') control=`<select id="${id}" name="${key}" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white">${(opts||[]).map((v,i)=>`<option value="${escapeHtml(v)}">${i===0?'選択してください':escapeHtml(v)}</option>`).join('')}</select>`;
+        else if(key==='brand'||key==='model') control=`<input id="${id}" name="${key}" type="text" list="cdm-submit-${key}-options" ${required?'required':''} maxlength="160" autocomplete="off" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white" placeholder="既存候補から選択、または自由入力"><datalist id="cdm-submit-${key}-options"></datalist>`;
         else control=`<input id="${id}" name="${key}" type="text" ${required?'required':''} maxlength="160" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white" placeholder="${key==='gearRatio'?'例：7.0':key==='windingLength'?'自動計算・手入力可':key==='lineCapacity'?'例：#0.6-100m':''}">`;
         return `<label class="block text-xs text-slate-400">${escapeHtml(label)}${required?' <span class="text-rose-400">必須</span>':''}${control}</label>`;
       }
@@ -4263,16 +4266,41 @@ URLを保存
         function setStage(n){stage=n;[1,2,3].forEach(i=>{$('cdm-submit-stage-'+i).classList.toggle('hidden',i!==n);const el=document.querySelector(`[data-step-indicator="${i}"]`);el.className='rounded-lg px-2 py-2 text-center text-[11px] sm:text-xs '+(i===n?'bg-emerald-500/15 border border-emerald-400/50 text-emerald-200':'bg-slate-900 border border-slate-800 text-slate-500');});$('cdm-submit-back').classList.toggle('hidden',n===1);$('cdm-submit-cancel').classList.toggle('hidden',n===3);$('cdm-submit-next').classList.toggle('hidden',n===3);$('cdm-submit-send').classList.toggle('hidden',n!==3);$('cdm-submit-next').textContent=n===1?'ベアリング入力へ':'入力内容を確認する';if(n===3)review();}
         function resetTurnstile(){turnstileToken='';$('cdm-submit-turnstile-status').textContent='認証を完了してください。';if(window.turnstile){if(turnstileWidget!==null)window.turnstile.reset(turnstileWidget);else renderTurnstile();}}
         function renderTurnstile(){if(!window.turnstile||turnstileWidget!==null)return;turnstileWidget=window.turnstile.render('#cdm-submit-turnstile',{sitekey:SITE_KEY,callback:t=>{turnstileToken=t;$('cdm-submit-turnstile-status').textContent='認証済み';$('cdm-submit-turnstile-status').className='mt-2 text-[11px] text-emerald-400';},'expired-callback':()=>{turnstileToken='';$('cdm-submit-turnstile-status').textContent='認証の有効期限が切れました。再認証してください。';},'error-callback':()=>{$('cdm-submit-turnstile-status').textContent='認証を読み込めません。ページを再読み込みしてください。';}});}
+        function uniqueBrands(items){return [...new Set(items.map(x=>String(x.brand||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja'));}
+        function renderNewModelSuggestions(){
+          const brandEl=$('cdm-field-brand'), modelEl=$('cdm-field-model');
+          const brandList=$('cdm-submit-brand-options'), modelList=$('cdm-submit-model-options');
+          if(!brandEl||!modelEl||!brandList||!modelList)return;
+          const brands=uniqueBrands(reelCandidates);
+          brandList.innerHTML=brands.map(v=>`<option value="${escapeHtml(v)}"></option>`).join('');
+          const selectedBrand=brandEl.value.trim();
+          const models=reelCandidates.filter(x=>!selectedBrand||String(x.brand||'').trim()===selectedBrand).map(x=>String(x.model||'').trim()).filter(Boolean);
+          modelList.innerHTML=[...new Set(models)].sort((a,b)=>a.localeCompare(b,'ja')).map(v=>`<option value="${escapeHtml(v)}"></option>`).join('');
+        }
+        async function loadReelCandidates(){
+          if(candidatesLoadedForType===type&&reelCandidates.length)return reelCandidates;
+          const res=await fetch(API_BASE+'/api/reel-candidates?type='+encodeURIComponent(type),{cache:'no-store'});
+          const data=await res.json().catch(()=>({}));
+          if(!res.ok||data.status!=='ok'||!Array.isArray(data.items))throw new Error(data.error||`候補取得に失敗しました（HTTP ${res.status}）`);
+          reelCandidates=data.items;candidatesLoadedForType=type;return reelCandidates;
+        }
+        function resetCorrectionModelSelect(){
+          const brandSelect=$('cdm-submit-target-brand'), modelSelect=$('cdm-submit-target-model');
+          const brand=brandSelect.value;
+          const items=reelCandidates.filter(x=>x.brand===brand);
+          modelSelect.disabled=!brand;
+          modelSelect.innerHTML='<option value="">機種を選択してください</option>'+items.map(x=>`<option value="${escapeHtml(x.reel_id)}">${escapeHtml(x.model)}${items.filter(y=>y.model===x.model).length>1?' ['+escapeHtml(x.reel_id)+']':''}</option>`).join('');
+          modelSelect.value='';correctionBaseline=null;
+        }
         async function loadCorrectionTargets(){
-          const select=$('cdm-submit-target');
-          select.innerHTML='<option value="">対象リールを読み込んでいます…</option>';
+          const brandSelect=$('cdm-submit-target-brand'), modelSelect=$('cdm-submit-target-model');
+          brandSelect.innerHTML='<option value="">メーカー候補を読み込んでいます…</option>';
+          modelSelect.innerHTML='<option value="">先にメーカーを選択してください</option>';modelSelect.disabled=true;
           try{
-            const res=await fetch(API_URL.replace('/api/submit','/api/reel-candidates')+'?type='+encodeURIComponent(type));
-            const data=await res.json();
-            if(!res.ok||data.status!=='ok')throw new Error(data.error||'候補を取得できません');
-            select.innerHTML='<option value="">対象リールを選択してください</option>'+data.items.map(x=>`<option value="${escapeHtml(x.reel_id)}">${escapeHtml(x.brand)} / ${escapeHtml(x.model)} (${escapeHtml(x.reel_id)})</option>`).join('');
-            select._items=data.items;
-          }catch(e){select.innerHTML='<option value="">候補取得に失敗しました：'+escapeHtml(e.message)+'</option>';}
+            await loadReelCandidates();
+            brandSelect.innerHTML='<option value="">メーカーを選択してください</option>'+uniqueBrands(reelCandidates).map(v=>`<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+            brandSelect.disabled=false;
+          }catch(e){brandSelect.innerHTML='<option value="">候補取得に失敗しました：'+escapeHtml(e.message)+'</option>';brandSelect.disabled=true;}
         }
         function applyCorrectionTarget(item){
           if(!item)return;
@@ -4311,9 +4339,9 @@ URLを保存
           if(!Object.keys(patch).length)throw new Error('変更された項目がありません。入力内容を確認してください。');
           return patch;
         }
-        async function openModal(nextType){type=nextType;bearingDraftCache={};try{if(type==='spinning'){const r=await fetch(API_BASE+'/api/mechanism-config',{cache:'no-store'});const d=await r.json();if(!r.ok||d.status!=='ok')throw new Error(d.error||'機構方式を取得できません');mechanismConfig=d;}}catch(e){alert('機構方式マスターを取得できません：'+e.message);return;}stage=1;turnstileToken='';submitting=false;windingLengthAutoValue='';windingLengthManuallyEdited=false;correctionBaseline=null;renderBasic();renderBearings(false);$('cdm-submit-mode').value='new';$('cdm-submit-target-wrap').classList.add('hidden');$('cdm-submit-target').innerHTML='<option value="">対象リールを選択してください</option>';$('cdm-submit-target-search').value='';setStage(1);$('cdm-submit-result').classList.add('hidden');$('cdm-submit-name').value='';$('cdm-submit-contact').value='';$('cdm-submit-website').value='';modal.classList.remove('hidden');modal.setAttribute('aria-hidden','false');document.body.classList.add('overflow-hidden');setTimeout(()=>{renderTurnstile();if(window.turnstile&&turnstileWidget!==null)window.turnstile.reset(turnstileWidget);},300);}
+        async function openModal(nextType){type=nextType;bearingDraftCache={};try{if(type==='spinning'){const r=await fetch(API_BASE+'/api/mechanism-config',{cache:'no-store'});const d=await r.json();if(!r.ok||d.status!=='ok')throw new Error(d.error||'機構方式を取得できません');mechanismConfig=d;}}catch(e){alert('機構方式マスターを取得できません：'+e.message);return;}stage=1;turnstileToken='';submitting=false;windingLengthAutoValue='';windingLengthManuallyEdited=false;correctionBaseline=null;renderBasic();renderBearings(false);$('cdm-submit-mode').value='new';$('cdm-submit-target-wrap').classList.add('hidden');$('cdm-submit-target-brand').innerHTML='<option value="">メーカーを選択してください</option>';$('cdm-submit-target-model').innerHTML='<option value="">先にメーカーを選択してください</option>';$('cdm-submit-target-model').disabled=true;setStage(1);$('cdm-submit-result').classList.add('hidden');$('cdm-submit-name').value='';$('cdm-submit-contact').value='';$('cdm-submit-website').value='';modal.classList.remove('hidden');modal.setAttribute('aria-hidden','false');document.body.classList.add('overflow-hidden');loadReelCandidates().then(renderNewModelSuggestions).catch(e=>console.warn('メーカー・機種候補を取得できません:',e));setTimeout(()=>{renderTurnstile();if(window.turnstile&&turnstileWidget!==null)window.turnstile.reset(turnstileWidget);},300);}
         function closeModal(){if(submitting)return;modal.classList.add('hidden');modal.setAttribute('aria-hidden','true');document.body.classList.remove('overflow-hidden');}
-        async function send(){if(submitting)return;if(!turnstileToken){alert('Cloudflare認証を完了してください。');return;}let payload;try{payload=buildSubmissionPayload();}catch(e){alert(e.message);return;}const mode=$('cdm-submit-mode').value;const body={submissionType:type,submissionMode:mode,targetReelId:mode==='correction'?$('cdm-submit-target').value:null,payload,website:$('cdm-submit-website').value,idempotencyKey:crypto.randomUUID().replace(/-/g,''),turnstileToken,submitterName:$('cdm-submit-name').value.trim(),contact:$('cdm-submit-contact').value.trim()};submitting=true;$('cdm-submit-send').disabled=true;$('cdm-submit-send').textContent='送信中…';$('cdm-submit-result').classList.add('hidden');try{const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await res.json().catch(()=>({}));if(!res.ok||data.status!=='ok')throw new Error(data.error||data.message||`HTTP ${res.status}`);$('cdm-submit-result').textContent='投稿を受け付けました。管理者の確認後にデータベースへ反映されます。';$('cdm-submit-result').className='rounded-lg px-3 py-2 text-xs bg-emerald-500/10 border border-emerald-500/30 text-emerald-200';$('cdm-submit-result').classList.remove('hidden');$('cdm-submit-send').classList.add('hidden');$('cdm-submit-back').classList.add('hidden');$('cdm-submit-cancel').classList.remove('hidden');$('cdm-submit-cancel').textContent='閉じる';}catch(e){$('cdm-submit-result').textContent='送信できませんでした：'+e.message;$('cdm-submit-result').className='rounded-lg px-3 py-2 text-xs bg-rose-500/10 border border-rose-500/30 text-rose-200';$('cdm-submit-result').classList.remove('hidden');resetTurnstile();}finally{submitting=false;$('cdm-submit-send').disabled=false;$('cdm-submit-send').textContent='投稿を送信する';}}
+        async function send(){if(submitting)return;if(!turnstileToken){alert('Cloudflare認証を完了してください。');return;}let payload;try{payload=buildSubmissionPayload();}catch(e){alert(e.message);return;}const mode=$('cdm-submit-mode').value;const body={submissionType:type,submissionMode:mode,targetReelId:mode==='correction'?$('cdm-submit-target-model').value:null,payload,website:$('cdm-submit-website').value,idempotencyKey:crypto.randomUUID().replace(/-/g,''),turnstileToken,submitterName:$('cdm-submit-name').value.trim(),contact:$('cdm-submit-contact').value.trim()};submitting=true;$('cdm-submit-send').disabled=true;$('cdm-submit-send').textContent='送信中…';$('cdm-submit-result').classList.add('hidden');try{const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await res.json().catch(()=>({}));if(!res.ok||data.status!=='ok')throw new Error(data.error||data.message||`HTTP ${res.status}`);$('cdm-submit-result').textContent='投稿を受け付けました。管理者の確認後にデータベースへ反映されます。';$('cdm-submit-result').className='rounded-lg px-3 py-2 text-xs bg-emerald-500/10 border border-emerald-500/30 text-emerald-200';$('cdm-submit-result').classList.remove('hidden');$('cdm-submit-send').classList.add('hidden');$('cdm-submit-back').classList.add('hidden');$('cdm-submit-cancel').classList.remove('hidden');$('cdm-submit-cancel').textContent='閉じる';}catch(e){$('cdm-submit-result').textContent='送信できませんでした：'+e.message;$('cdm-submit-result').className='rounded-lg px-3 py-2 text-xs bg-rose-500/10 border border-rose-500/30 text-rose-200';$('cdm-submit-result').classList.remove('hidden');resetTurnstile();}finally{submitting=false;$('cdm-submit-send').disabled=false;$('cdm-submit-send').textContent='投稿を送信する';}}
         document.addEventListener('DOMContentLoaded',()=>{
           $('cdm-submit-mode').addEventListener('change',async()=>{
             const correction=$('cdm-submit-mode').value==='correction';
@@ -4321,19 +4349,16 @@ URLを保存
             correctionBaseline=null;
             renderBasic();renderBearings();
             if(correction)await loadCorrectionTargets();
+            else {try{await loadReelCandidates();renderNewModelSuggestions();}catch(e){console.warn('メーカー・機種候補を取得できません:',e);}}
           });
-          $('cdm-submit-target').addEventListener('change',()=>{
-            const item=($('cdm-submit-target')._items||[]).find(x=>x.reel_id===$('cdm-submit-target').value);
+          $('cdm-submit-target-brand').addEventListener('change',resetCorrectionModelSelect);
+          $('cdm-submit-target-model').addEventListener('change',()=>{
+            const item=reelCandidates.find(x=>x.reel_id===$('cdm-submit-target-model').value);
             if(item){renderBasic();renderBearings();applyCorrectionTarget(item);}else correctionBaseline=null;
           });
-          $('cdm-submit-target-search').addEventListener('input',()=>{
-            const q=$('cdm-submit-target-search').value.trim().toLowerCase();
-            const items=($('cdm-submit-target')._items||[]).filter(x=>!q||[x.brand,x.model,x.reel_id].some(v=>String(v||'').toLowerCase().includes(q)));
-            const selected=$('cdm-submit-target').value;
-            $('cdm-submit-target').innerHTML='<option value="">対象リールを選択してください</option>'+items.map(x=>`<option value="${escapeHtml(x.reel_id)}">${escapeHtml(x.brand)} / ${escapeHtml(x.model)} (${escapeHtml(x.reel_id)})</option>`).join('');
-            if(items.some(x=>x.reel_id===selected))$('cdm-submit-target').value=selected;
-            else correctionBaseline=null;
-          });
+          $('cdm-submit-basic-fields').addEventListener('input',e=>{if(e.target?.id==='cdm-field-brand')renderNewModelSuggestions();});
+          $('cdm-submit-basic-fields').addEventListener('change',e=>{if(e.target?.id==='cdm-field-brand'){const model=$('cdm-field-model');if(model)model.value='';renderNewModelSuggestions();}});
+          $('cdm-submit-basic-fields').addEventListener('focusin',e=>{if(e.target?.id==='cdm-field-model')renderNewModelSuggestions();});
           [['header-form-link','bait'],['bait-google-form-btn','bait'],['header-spinning-form-link','spinning'],['spinning-google-form-btn','spinning']].forEach(([id,t])=>{const el=$(id);if(el)el.addEventListener('click',e=>{e.preventDefault();openModal(t);});});
           document.querySelectorAll('[data-submit-close]').forEach(el=>el.addEventListener('click',closeModal));
           $('cdm-submit-next').addEventListener('click',()=>{if(stage===1){if(!validateBasic())return;setStage(2);}else if(stage===2){if(!validateBearings())return;setStage(3);}});
